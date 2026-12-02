@@ -1,10 +1,11 @@
 /* 모바일 킷 — 폰 화면 안 컴포넌트 (폰 안은 늘 밝은 앱 화면으로 그린다) */
 .kit-intro h1 { margin-top: 8px; }
-.kit h2.kg { font-size: 19px; margin: 40px 0 12px; }
+.kit h2.kset { font-size: 24px; margin: 48px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.kit h3.kg { font-size: 18px; margin: 28px 0 12px; }
 .kit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 .kcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow); }
-.kcard h3 { margin: 0; font-size: 16px; }
-.kcard h3 small { display: block; font-weight: 400; color: var(--text-3); font-size: 12px; margin-top: 2px; }
+.kcard h4 { margin: 0; font-size: 16px; }
+.kcard h4 small { display: block; font-weight: 400; color: var(--text-3); font-size: 12px; margin-top: 2px; }
 .kcard p.d { margin: 0; color: var(--text-2); font-size: 14px; }
 .kcard .pr { background: var(--code-bg); border-radius: var(--r-md); padding: 10px 12px; font-size: 13px; color: var(--text-2); position: relative; padding-right: 64px; }
 .kcard .pr b { display: block; font-size: 11px; color: var(--text-3); letter-spacing: .04em; margin-bottom: 2px; }

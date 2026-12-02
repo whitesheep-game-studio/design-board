@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const TABS = ['dictionary', 'prompting', 'mobile-kit'];
+  const TABS = ['dictionary', 'prompting', 'kit'];
   const loaded = {};
 
   /* ---------- 밝기 ---------- */
@@ -134,19 +134,24 @@
   /* ---------- 모바일 킷 ---------- */
   function buildKit() {
     const box = $('#kit');
-    window.KIT.forEach(g => {
-      const h = document.createElement('h2'); h.className = 'kg'; h.textContent = g.group; box.append(h);
+    const sets = [['kit-mobile', '모바일 킷', window.KIT, 'ph'], ['kit-web', '웹 킷 (KRDS 기준)', window.KIT_WEB, 'br']];
+    sets.forEach(([id, title, data, frame]) => {
+    const top = document.createElement('h2'); top.className = 'kg kset'; top.id = id; top.textContent = title; box.append(top);
+    data.forEach(g => {
+      const h = document.createElement('h3'); h.className = 'kg'; h.textContent = g.group; box.append(h);
       const grid = document.createElement('div'); grid.className = 'kit-grid'; box.append(grid);
       g.items.forEach(it => {
-        const c = document.createElement('article'); c.className = 'kcard';
-        c.innerHTML = `<h3>${it.name}<small>${it.en}</small></h3>
-          <div class="ph" aria-label="${it.name} 예시"><div class="scr">${it.html}</div></div>
+        const c = document.createElement('article'); c.className = 'kcard' + (frame === 'br' ? ' web' : '');
+        c.innerHTML = `<h4>${it.name}<small>${it.en}</small></h4>
+          <div class="${frame}" aria-label="${it.name} 예시"><div class="scr">${it.html}</div></div>
           <p class="d">${it.desc}</p>
           <div class="pr"><b>지시 예</b><span>${it.prompt}</span><button type="button" class="btn">복사</button></div>`;
         $('.pr .btn', c).addEventListener('click', () => copy(it.prompt));
         grid.append(c);
       });
     });
+    });
+    $$('.kit-intro a[href^="#kit-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView(); }));
     box.addEventListener('click', ev => {
       const t = ev.target.closest('[data-act]'); if (!t) return;
       const ph = t.closest('.ph'); const act = t.dataset.act;
@@ -161,18 +166,19 @@
       }
     });
     $$('[data-act="dec"]', box).forEach(b => { b.disabled = true; });
-    loaded['mobile-kit'] = true;
+    loaded.kit = true;
   }
 
   /* ---------- 탭 ---------- */
   async function show() {
-    const name = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dictionary';
+    const h0 = location.hash.slice(1) === 'mobile-kit' ? 'kit' : location.hash.slice(1);
+    const name = TABS.includes(h0) ? h0 : 'dictionary';
     $$('.pane').forEach(p => { p.hidden = p.dataset.pane !== name; });
     $$('.tabs a').forEach(a => { if (a.dataset.tab === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (!loaded[name]) {
       if (name === 'dictionary') await loadDoc('dictionary', 'dictionary.md');
       if (name === 'prompting') await loadDoc('prompting', 'prompting.md');
-      if (name === 'mobile-kit') buildKit();
+      if (name === 'kit') buildKit();
     }
     buildToc(name);
     window.scrollTo(0, 0);
