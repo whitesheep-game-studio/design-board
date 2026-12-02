@@ -120,16 +120,48 @@
 
   /* ---------- 목차 ---------- */
   function buildToc(name) {
-    const toc = $('#toc'); toc.innerHTML = '';
+    const toc = $('#toc'); toc.innerHTML = ''; tocItems = []; spyOn = null;
     const pane = $('#tab-' + name);
     $$('h2, h3', pane).filter(h => !h.closest('.hide')).forEach(h => {
       const label = (h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.data : h.textContent);
       const a = document.createElement('a'); a.href = '#'; a.textContent = label.replace(/^\d+(-\d+)?\.\s*/, '');
       if (h.tagName === 'H3') a.className = 'lv3';
       a.addEventListener('click', ev => { ev.preventDefault(); h.scrollIntoView(); });
-      toc.append(a);
+      toc.append(a); tocItems.push({ h, a });
     });
+    spy();
   }
+
+  /* ---------- 스크롤 위치에 맞춰 목차 강조 ---------- */
+  let tocItems = [], spyTick = false, spyOn = null;
+  function spy() {
+    spyTick = false;
+    const line = 120; // 고정 헤더 아래 기준선
+    let cur = null;
+    for (const it of tocItems) {
+      if (!it.h.offsetParent) continue; // 검색·필터로 숨은 제목
+      if (it.h.getBoundingClientRect().top <= line) cur = it; else break;
+    }
+    if (!cur) cur = tocItems.find(it => it.h.offsetParent) || null;
+    if (cur === spyOn) return;
+    spyOn = cur;
+    let parent = null;
+    if (cur && cur.a.classList.contains('lv3')) {
+      for (const it of tocItems) { if (it === cur) break; if (!it.a.classList.contains('lv3')) parent = it; }
+    }
+    tocItems.forEach(it => {
+      it.a.classList.toggle('on', it === cur); it.a.classList.toggle('in', it === parent);
+      if (it === cur) it.a.setAttribute('aria-current', 'location'); else it.a.removeAttribute('aria-current');
+    });
+    if (cur) { // 목차 상자 안에서만 따라 스크롤
+      const box = $('.toc-in'), a = cur.a;
+      const top = a.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop, bottom = top + a.offsetHeight;
+      if (top < box.scrollTop + 24) box.scrollTop = top - 24;
+      else if (bottom > box.scrollTop + box.clientHeight - 24) box.scrollTop = bottom - box.clientHeight + 24;
+    }
+  }
+  window.addEventListener('scroll', () => { if (!spyTick) { spyTick = true; setTimeout(spy, 50); } }, { passive: true });
+  window.addEventListener('resize', () => { spyOn = null; spy(); });
 
   /* ---------- 모바일 킷 ---------- */
   function buildKit() {

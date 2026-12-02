@@ -101,3 +101,5 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
   .doc h1 { font-size: 23px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.toc-in a.on { color: var(--accent); background: var(--accent-soft); font-weight: 700; box-shadow: inset 3px 0 var(--accent); }
+.toc-in a.in { color: var(--text); font-weight: 700; }
