@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Board · UI/UX 사전</title>
+<meta name="description" content="웹·모바일 화면 요소의 표준 이름 사전, AI 지시문 작성법, 모바일 UI 킷">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/kit.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#dictionary"><span class="logo" aria-hidden="true">▦</span> Design Board</a>
+    <nav class="tabs" aria-label="문서">
+      <a href="#dictionary" data-tab="dictionary">UI/UX 사전</a>
+      <a href="#prompting" data-tab="prompting">지시문 작성법</a>
+      <a href="#mobile-kit" data-tab="mobile-kit">모바일 킷</a>
+    </nav>
+    <button class="theme" type="button" aria-label="밝기 전환" title="밝기 전환">◐</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc" aria-label="목차"><div class="toc-in" id="toc"></div></aside>
+  <main id="main" tabindex="-1">
+    <section id="tab-dictionary" class="pane" data-pane="dictionary">
+      <div class="tools">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="q" type="search" placeholder="이름·뜻으로 찾기 (예: 바텀시트, toast, 스와이프)" autocomplete="off">
+        </label>
+        <div class="chips" role="group" aria-label="플랫폼">
+          <button type="button" class="chip on" data-pf="">전체</button>
+          <button type="button" class="chip" data-pf="공통">공통</button>
+          <button type="button" class="chip" data-pf="웹">웹</button>
+          <button type="button" class="chip" data-pf="모바일">모바일</button>
+          <button type="button" class="chip" data-pf="iOS">iOS</button>
+          <button type="button" class="chip" data-pf="Android">Android</button>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+      <article class="doc" id="doc-dictionary"><p class="loading">불러오는 중…</p></article>
+    </section>
+    <section id="tab-prompting" class="pane" data-pane="prompting" hidden>
+      <article class="doc" id="doc-prompting"><p class="loading">불러오는 중…</p></article>
+    </section>
+    <section id="tab-mobile-kit" class="pane" data-pane="mobile-kit" hidden>
+      <div class="doc kit-intro">
+        <h1>모바일 킷 — 이름과 모양을 함께 보기</h1>
+        <p>사전의 모바일 요소를 실제 모양으로 모았습니다. 카드의 <b>지시 예</b>를 복사해 AI 에게 그대로 붙여 넣으세요. 일부는 눌러 볼 수 있습니다.</p>
+      </div>
+      <div class="kit" id="kit"></div>
+    </section>
+  </main>
+</div>
+<div class="copied" id="copied" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
