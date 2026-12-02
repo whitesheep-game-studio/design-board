@@ -53,13 +53,14 @@
     <section id="tab-kit" class="pane" data-pane="kit" hidden>
       <div class="doc kit-intro">
         <h1>UI 킷 — 이름과 모양을 함께 보기</h1>
-        <p>사전의 요소를 실제 모양으로 모았습니다. <b>모바일 킷</b>은 앱 화면, <b>웹 킷</b>은 <a href="https://www.krds.go.kr" target="_blank" rel="noopener">KRDS(범정부 UI/UX 디자인 시스템)</a>의 컴포넌트 목록을 기준으로 했습니다. 카드의 <b>지시 예</b>를 복사해 AI 에게 그대로 붙여 넣으세요. 일부는 눌러 볼 수 있습니다.</p>
-        <p class="chips" role="group" aria-label="킷 종류"><a class="chip" href="#kit-mobile">모바일 킷</a> <a class="chip" href="#kit-web">웹 킷 (KRDS 기준)</a></p>
+        <p>사전의 요소를 실제 모양으로 모았습니다. <b>모바일 킷</b>은 앱 화면, <b>웹 킷</b>은 <a href="https://www.krds.go.kr" target="_blank" rel="noopener">KRDS(범정부 UI/UX 디자인 시스템)</a>의 컴포넌트 목록을 기준으로 하고, KRDS에 없는 것은 <a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">일본 디지털청 디자인 시스템(DADS)</a>에서 더했습니다. 두 곳에 다 있는 것은 <b>KRDS·DADS</b> 표시를 붙였습니다. 카드의 <b>지시 예</b>를 복사해 AI 에게 그대로 붙여 넣으세요. 일부는 눌러 볼 수 있습니다.</p>
+        <p class="chips" role="group" aria-label="킷 종류"><a class="chip" href="#kit-mobile">모바일 킷</a> <a class="chip" href="#kit-web">웹 킷 (KRDS 기준)</a> <a class="chip" href="#kit-dads">DADS에서 더한 것</a></p>
       </div>
       <div class="kit" id="kit"></div>
     </section>
     <footer class="site-foot">
-      웹 킷과 사전 일부는 행정안전부에서 2024년 작성하여 공공누리 제1유형으로 개방한 「범정부 UI/UX 디자인시스템(KRDS)」을 이용하였으며, 해당 저작물은 <a href="https://www.krds.go.kr" target="_blank" rel="noopener">KRDS 디자인시스템 홈페이지(www.krds.go.kr)</a>에서 무료로 내려받을 수 있습니다. 웹 킷의 모양은 KRDS 를 그대로 옮긴 것이 아니라 구조를 보여 주는 예시입니다.
+      웹 킷과 사전 일부는 행정안전부에서 2024년 작성하여 공공누리 제1유형으로 개방한 「범정부 UI/UX 디자인시스템(KRDS)」을 이용하였으며, 해당 저작물은 <a href="https://www.krds.go.kr" target="_blank" rel="noopener">KRDS 디자인시스템 홈페이지(www.krds.go.kr)</a>에서 무료로 내려받을 수 있습니다. 웹 킷의 모양은 KRDS 를 그대로 옮긴 것이 아니라 구조를 보여 주는 예시입니다.<br>
+      「DADS에서 더한 것」과 사전·지시문의 DADS 표시 부분은 디지털청 디자인 시스템 웹사이트 <a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">https://design.digital.go.jp/dads/</a> 및 디지털청 웹 콘텐츠·사용성 가이드라인·UI 체크리스트(<a href="https://www.digital.go.jp/" target="_blank" rel="noopener">www.digital.go.jp</a>, 공공데이터 이용규약 제1.0판·CC BY 4.0)의 콘텐츠를 가공하여 Design Board가 한국어로 작성했습니다. 디지털청이 작성한 것이 아니며, 원문은 각 출처에서 확인하세요.
     </footer>
   </main>
 </div>
@@ -68,6 +69,7 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="assets/kit.js"></script>
 <script src="assets/kit-web.js"></script>
+<script src="assets/kit-dads.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ window.KIT = [
     { name: '앱 바', en: 'App bar', desc: '맨 위 뒤로·제목·동작 버튼 줄.',
       prompt: '상단에 앱 바: 왼쪽 뒤로(‹), 가운데 제목, 오른쪽 공유·케밥 아이콘 버튼. 스크롤하면 그림자.',
       html: `<div class="k-appbar"><span class="ic">‹</span><b>상품 상세</b><span class="ic">↑</span><span class="ic">⋮</span></div><div class="k-body"><div class="k-ph-img"></div><div class="k-line w70"></div><div class="k-line w40"></div></div>` },
-    { name: '하단 탭 바', en: 'Tab bar · Bottom navigation', desc: '맨 아래 주요 메뉴 3~5개. 선택 탭은 채운 아이콘 + 굵은 글자.',
+    { name: '하단 탭 바', en: 'Tab bar · Bottom navigation', desc: '맨 아래 주요 메뉴 3~5개. 선택 탭은 채운 아이콘 + 굵은 글자. 네이티브 앱용 — 모바일 웹에서는 DADS 가 비권장(브라우저 제스처와 겹침)하므로 햄버거 메뉴로.',
       prompt: '하단 탭 바 4개(홈·검색·찜·마이). 선택 탭은 아이콘 채움 + 포인트 색 + 글자 굵게, 홈 인디케이터 영역 피하기.',
       html: `<div class="k-body"><div class="k-line w70"></div><div class="k-line w50"></div><div class="k-line w60"></div></div><nav class="k-tabbar" data-group="tab"><button class="on" data-act="pick">⌂<i>홈</i></button><button data-act="pick">⌕<i>검색</i></button><button data-act="pick">♡<i>찜</i></button><button data-act="pick">☺<i>마이</i></button></nav>` },
     { name: '플로팅 버튼', en: 'FAB', desc: '오른쪽 아래 떠 있는 둥근 주 버튼. 화면당 하나.',

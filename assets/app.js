@@ -134,7 +134,7 @@
   /* ---------- 모바일 킷 ---------- */
   function buildKit() {
     const box = $('#kit');
-    const sets = [['kit-mobile', '모바일 킷', window.KIT, 'ph'], ['kit-web', '웹 킷 (KRDS 기준)', window.KIT_WEB, 'br']];
+    const sets = [['kit-mobile', '모바일 킷', window.KIT, 'ph'], ['kit-web', '웹 킷 (KRDS 기준)', window.KIT_WEB, 'br'], ['kit-dads', '웹 킷 — DADS에서 더한 것', window.KIT_DADS || [], 'br']];
     sets.forEach(([id, title, data, frame]) => {
     const top = document.createElement('h2'); top.className = 'kg kset'; top.id = id; top.textContent = title; box.append(top);
     data.forEach(g => {
@@ -142,7 +142,7 @@
       const grid = document.createElement('div'); grid.className = 'kit-grid'; box.append(grid);
       g.items.forEach(it => {
         const c = document.createElement('article'); c.className = 'kcard' + (frame === 'br' ? ' web' : '');
-        c.innerHTML = `<h4>${it.name}<small>${it.en}</small></h4>
+        c.innerHTML = `<h4>${it.name}${it.src ? `<span class="src">${it.src}</span>` : ''}<small>${it.en}</small></h4>
           <div class="${frame}" aria-label="${it.name} 예시"><div class="scr">${it.html}</div></div>
           <p class="d">${it.desc}</p>
           <div class="pr"><b>지시 예</b><span>${it.prompt}</span><button type="button" class="btn">복사</button></div>`;
