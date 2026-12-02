@@ -103,3 +103,7 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .toc-in a.on { color: var(--accent); background: var(--accent-soft); font-weight: 700; box-shadow: inset 3px 0 var(--accent); }
 .toc-in a.in { color: var(--text); font-weight: 700; }
+@media (max-width: 560px) {
+  .tabs { gap: 0; }
+  .tabs a { padding: 8px 6px; font-size: 13px; letter-spacing: -0.02em; }
+}

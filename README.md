@@ -10,6 +10,7 @@
 | `prompting.md` | 지시문 작성법 — 원칙 · 틀 · 바꿔 말하기 · 고칠 때 쓰는 말 · CLAUDE.md/AGENTS.md · 점검표 |
 | `assets/kit.js` | 모바일 킷 카드 데이터(모양 · 설명 · 지시 예) |
 | `assets/kit-web.js` | 웹 킷 카드 — KRDS 컴포넌트 목록 기준 |
+| `assets/tokens-data.js` · `tokens.js` | 토큰 킷 — KRDS·DADS 색상·간격·서체·모양 토큰(공식 값), 색 칸 눌러 복사 |
 | `sources.md` | 참고한 디자인 시스템 37곳·표준·이용 조건 (사이트 「출처」 탭) |
 | `assets/kit-more.js` | 웹 킷 추가분 — 여러 디자인 시스템에 공통으로 있는 것 |
 | `assets/kit-vars.js` | 킷 카드 아래 배리에이션 칩 |

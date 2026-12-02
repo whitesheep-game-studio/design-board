@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const TABS = ['dictionary', 'prompting', 'kit', 'sources'];
+  const TABS = ['dictionary', 'prompting', 'kit', 'tokens', 'sources'];
   const loaded = {};
 
   /* ---------- 밝기 ---------- */
@@ -19,7 +19,7 @@
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); }
     catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-    note.textContent = '복사했어요'; note.classList.add('show');
+    note.textContent = text.length <= 40 ? `복사했어요 · ${text}` : '복사했어요'; note.classList.add('show');
     clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove('show'), 1800);
   }
 
@@ -212,6 +212,10 @@
       if (name === 'prompting') await loadDoc('prompting', 'prompting.md');
       if (name === 'sources') await loadDoc('sources', 'sources.md');
       if (name === 'kit') buildKit();
+      if (name === 'tokens') {
+        window.buildTokens($('#tokens'), copy); loaded.tokens = true;
+        $$('#tab-tokens .kit-intro a[href^="#tk-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView(); }));
+      }
     }
     buildToc(name);
     window.scrollTo(0, 0);
