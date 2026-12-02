@@ -140,5 +140,5 @@
 @keyframes wspin { to { transform: rotate(360deg); } } @keyframes wlin { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
 @media (prefers-reduced-motion: reduce) { .w-ring, .w-lin i { animation: none; } }
 .w-no { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 8px; background: #fdefec; border: 1px solid #f5c2b6; } .w-no b { color: #c4320a; } .w-no span { color: var(--t2); font-size: 11.5px; }
-.kcard .src { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: var(--chip-bg, #eef1f4); color: var(--muted, #58616a); vertical-align: 2px; }
+.kcard .src { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: var(--surface-2); color: var(--text-2); vertical-align: 2px; }
 .w-drop span b { padding: 0; color: var(--a); }

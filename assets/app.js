@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const TABS = ['dictionary', 'prompting', 'kit'];
+  const TABS = ['dictionary', 'prompting', 'kit', 'sources'];
   const loaded = {};
 
   /* ---------- 밝기 ---------- */
@@ -134,7 +134,7 @@
   /* ---------- 모바일 킷 ---------- */
   function buildKit() {
     const box = $('#kit');
-    const sets = [['kit-mobile', '모바일 킷', window.KIT, 'ph'], ['kit-web', '웹 킷 (KRDS 기준)', window.KIT_WEB, 'br'], ['kit-dads', '웹 킷 — DADS에서 더한 것', window.KIT_DADS || [], 'br']];
+    const sets = [['kit-mobile', '모바일 킷', window.KIT, 'ph'], ['kit-web', '웹 킷 (KRDS 기준)', window.KIT_WEB, 'br'], ['kit-dads', '웹 킷 — DADS에서 더한 것', window.KIT_DADS || [], 'br'], ['kit-more', '웹 킷 — 여러 디자인 시스템에서 더한 것', window.KIT_MORE || [], 'br']];
     sets.forEach(([id, title, data, frame]) => {
     const top = document.createElement('h2'); top.className = 'kg kset'; top.id = id; top.textContent = title; box.append(top);
     data.forEach(g => {
@@ -144,7 +144,7 @@
         const c = document.createElement('article'); c.className = 'kcard' + (frame === 'br' ? ' web' : '');
         c.innerHTML = `<h4>${it.name}${it.src ? `<span class="src">${it.src}</span>` : ''}<small>${it.en}</small></h4>
           <div class="${frame}" aria-label="${it.name} 예시"><div class="scr">${it.html}</div></div>
-          <p class="d">${it.desc}</p>
+          <p class="d">${it.desc}</p>${(() => { const v = (window.KIT_VARS || {})[it.name]; return v && v.length ? `<p class="vars"><b>배리에이션</b>${v.map(x => `<span>${x}</span>`).join('')}</p>` : ''; })()}
           <div class="pr"><b>지시 예</b><span>${it.prompt}</span><button type="button" class="btn">복사</button></div>`;
         $('.pr .btn', c).addEventListener('click', () => copy(it.prompt));
         grid.append(c);
@@ -178,6 +178,7 @@
     if (!loaded[name]) {
       if (name === 'dictionary') await loadDoc('dictionary', 'dictionary.md');
       if (name === 'prompting') await loadDoc('prompting', 'prompting.md');
+      if (name === 'sources') await loadDoc('sources', 'sources.md');
       if (name === 'kit') buildKit();
     }
     buildToc(name);

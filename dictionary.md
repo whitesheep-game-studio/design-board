@@ -481,3 +481,763 @@ AI 는 「전환율 높여 줘」에 다크패턴을 섞어 넣기도 한다. �
 - 간격은 **4의 배수**로만 쓴다: 2 · 4 · 8 · 12 · 16 · 20 · 24 · 32px. 「여백 넓게」 대신 「카드 안쪽 패딩 16px, 카드 사이 갭 12px」.
 - 모서리: 2 · 4 · 8 · 12 · 16px · 알약(999px). 「버튼 8px, 카드 12px, 칩은 알약」처럼 요소별로 정한다.
 - 색은 배경색·글자색·포인트색·경고색처럼 **역할 이름**을 붙여 두고 그 이름으로 지시한다(디자인 토큰).
+
+## 18. 화면 패턴 — 여러 디자인 시스템에서
+
+컴포넌트 하나가 아니라 **화면 하나·흐름 하나를 어떻게 짜는가**에 붙은 이름이다. 공공(KRDS·DADS·GOV.UK 등), 업무용(Fiori·Carbon·Ant 등), 플랫폼(M3·HIG·Fluent), SaaS(Cloudscape·Primer·Polaris 등) 시스템의 패턴 문서를 훑어 겹치는 것은 한 줄로 합쳤다. 앞 절(§10 화면 상태, §12-9 신청·입력 패턴)에 이미 있는 것은 뺐다.
+「출처」는 그 패턴을 문서로 둔 시스템 약칭이다. 지시문에는 「목록 보고서 배치로」「작업 목록 배치로」처럼 **이름을 그대로** 쓰면 된다.
+
+### 18-1. 양식·입력 흐름
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 한 쪽에 질문 하나 Question page | 한 화면에 질문 하나, 그 질문이 곧 제목, 아래 「계속」 | 처음 쓰는 사람이 많은 신청·민원 흐름 | GOV.UK |
+| 가로막기 쪽 Interruption page | 흐름 중간에 꼭 알아야 할 것 하나만 보여 주고 「계속」 버튼 하나 | 놓치면 손해 보는 안내가 있을 때만, 드물게 | GOV.UK |
+| 이용 대상 확인 Check suitability | 몇 가지 질문으로 쓸 수 있는 서비스인지 먼저 가림, 안 되면 이유와 다른 길 | 자격 요건이 있는 신청(수당·지원금) | GOV.UK, Italia |
+| 할 일 목록 Task list | 여러 일을 목록으로 늘어놓고 일마다 「완료·진행 중·시작 전」을 글로 표시 | 순서 없이 여러 묶음을 채우는 긴 신청 | GOV.UK |
+| 단계 양식·그룹 양식 Multi-step and grouped form | 항목이 많으면 그룹 제목으로 묶고, 더 많거나 갈래가 있으면 단계로 나눠 진행 표시, 뒤로 가도 값 유지 | 항목 10개 넘음(그룹)·20개 넘음(단계) | USWDS, SGDS, Ant, SmartHR, freee, Fiori |
+| 유체 양식 Fluid form | 라벨을 칸 안 위쪽에 넣고 칸끼리 간격 없이 붙여 표처럼 촘촘하게 | 입력 칸이 아주 많은 업무 화면 | Carbon |
+| 여러 칸 입력 묶음 Multi-input field | 기간 시작·끝, 자릿수로 나눈 번호를 묶음 라벨 + 칸별 라벨로 | 범위·분할 입력 | SmartHR, GOV.UK |
+| 기본값 정하기 Default value | 가장 많이 고르고 가장 안전한 값을 미리 채움 | 선택 항목이 있는 모든 양식 | SmartHR, HIG |
+| 입력 줄이기·다시 묻지 않기 Minimize and no redundant entry | 직접 치는 대신 선택지·자동 채움, 앞 단계 값은 미리 채우거나 「위와 같음」 | 모바일·반복 입력·같은 절차 두 번째 주소 | HIG, WCAG, DSFR |
+| 이름·이메일 칸 Names and email | 이름은 한 칸 또는 성·이름, 칭호는 묻지 않음, 자동완성·맞춤법 검사 끔, 이메일은 흔한 오타 알림 | 사람·연락처 입력 | GOV.UK, USWDS, DSFR |
+| 주소 묻기 Addresses | 우편번호 찾기·여러 칸·한 덩어리 글상자 중 선택, 해외 주소는 글상자 | 주소 입력 | GOV.UK, USWDS |
+| 형식 자유 번호 칸 Free-format numbers | 전화·식별번호·계좌·카드번호에 공백·하이픈을 허용하고 왜 묻는지 밝힘, 카드는 숫자 자판 | 번호 입력 전부 | GOV.UK, USWDS, DSFR |
+| 날짜 종류 나누기 Dates | 기억하는 날짜·서류의 날짜·대략 날짜·상대 날짜를 다르게 받음 | 날짜 칸을 설계할 때 | GOV.UK, USWDS, DSFR |
+| 민감 정보와 신뢰 Sensitive questions | 성별·인종 등은 꼭 필요할 때만, 칸 옆에 묻는 이유·쓰는 곳, 「답하지 않음」 선택지 | 통계·평등 정보·개인정보 수집 | USWDS, GOV.UK, DSFR |
+| 회사·연락 수단 Company and contact preferences | 사업자 번호로 회사 정보 자동 채움, 연락 방법을 고르면 그 칸만 보여 줌 | 법인 신청·회신 받을 곳 | DSFR, USWDS |
+| 검증 시점·우선순위 Validation timing and priority | 입력 중·칸 떠날 때·제출 때 중 하나로 정하고, 한 칸엔 메시지 하나(오류 > 경고 > 정보 > 유효) | 모든 양식 | iX, GOV.UK |
+| 제출 방식 Submit strategy | 미리 비활성·항상 활성·칸 떠나면 제출·엔터 제출 비교, 기본은 막지 않는 제출(처리 중에만 막고 첫 오류 칸으로 포커스) | 제출 버튼 동작을 정할 때 | iX, Geist, GOV.UK |
+| 저장·이탈 확인 Saving and unsaved changes | 수동·자동 저장 구분, 자동이면 「저장됨 ○시 ○분」, 고치면 저장 막대, 떠날 때 저장·버리기 확인 | 편집 화면·설정 | Cloudscape, Polaris, Pajamas, Primer, HIG |
+| 초안 Draft handling | 편집 시작 때 서버에 초안을 만들어 자동 저장, 다른 사람 편집은 잠금, 닫을 때 유지·버리기 | 여럿이 쓰는 업무 문서(전표 등) | Fiori |
+| 미리보기 Preview | 설정이 많으면 버튼으로 전체 미리보기, 적으면 옆에서 실시간 | 문서·메일·인쇄물 설정 | TDesign |
+| 데이터 가져오기 Import wizard | 올리기 → 확인 → 실행 → 완료 4단계, 파일 하나와 여러 파일 일괄 구분 | CSV·엑셀 일괄 등록 | TDesign, freee, SmartHR |
+| 계정 만들기·비밀번호 Accounts and passwords | 계정 없이 되면 강요하지 않음, 이름은 나중에 바꿀 수 있게, 비밀번호는 길이 위주·주기 변경 강요 없음·생성 제안 | 회원 가입·변경 | GOV.UK, DSFR, HIG, PatternFly |
+| 이메일·휴대폰 확인 Confirm email or phone | 링크·코드로 소유 확인, 만료 시간·다시 보내기·다른 방법 | 가입·2단계 인증 | GOV.UK |
+
+### 18-2. 업무 화면 배치 (floorplan·템플릿)
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 목록 보고서 List report | 위 필터 바(저장된 보기 포함) + 표 툴바 + 큰 표, 행을 누르면 상세로 | 많은 건 중에서 찾고 고르는 업무 목록 | Fiori, Ant, SmartHR, freee |
+| 작업 목록 Worklist | 필터 바 없이 상태 탭(전체·대기·완료) + 표, 처리 버튼은 표 툴바 | 찾기보다 「처리할 일」을 하나씩 끝내는 화면(승인함) | Fiori |
+| 오브젝트 페이지 Object page | 접히는 머리(제목·상태·핵심 수치) + 섹션 앵커 바 + 섹션들, 편집 때 바닥 툴바에 저장·취소 | 한 건(전표·거래처)을 보고·만들고·고치는 상세 | Fiori, Ant, Cloudscape |
+| 개요 페이지 Overview page | 역할별 카드(목록·차트·지표) 격자, 카드를 누르면 해당 목록으로 | 역할별 현황과 할 일 입구 | Fiori |
+| 업무 홈 Workbench | 위 내 할 일 개수, 가운데 바로가기, 아래 최근 처리 | 담당자가 매일 처음 여는 화면 | Ant, Polaris |
+| 분석 목록 Analytical list page | 위 차트 + 아래 표, 차트 막대를 누르면 표가 걸러짐, 차트·표·혼합 보기 전환 | 추세를 보며 원인 건을 찾는 분석 | Fiori |
+| 시작 페이지 Initial page | 가운데 입력 하나(번호), 결과가 1건이면 바로 상세 | 번호를 알고 한 건으로 바로 들어갈 때 | Fiori |
+| 마법사 Wizard | 위 단계 표시, 단계를 마치면 다음이 열림, 마지막은 전체 검토 + 제출 | 갈래가 있거나 긴 생성 작업만 | Fiori, SmartHR, freee, Cloudscape |
+| 동적 페이지 Dynamic page | 제목 · 접히는 머리(핀 고정 가능) · 본문 · 바닥 툴바 — 모든 업무 화면의 뼈대 | 업무 화면 공통 골격 | Fiori, Carbon, Atlassian |
+| 유연 열 배치 Flexible column layout | 목록 → 상세 → 하위 상세를 1~3열로 열고, 각 열을 전체 화면으로 키움 | 넓은 화면의 마스터-디테일 확장 | Fiori |
+| 옆 창 고르기 Side panes | 고른 항목 상세는 분할 패널, 도움은 도구 패널, 큰 화면 보조 정보는 오른쪽 창, 짧은 편집은 드로어·인라인으로 쪽 이동 없이 | 본문 옆에 무엇을 열지 정할 때 | Cloudscape, M3, Ant |
+| 막대·레일·창 Layout scaffold | 화면을 상단 막대·내비게이션 레일·본문 창으로 나누고, 카드 피드는 좁음 1열·중간 2열·넓음 3열 | 반응형 앱 골격 | M3 |
+| 관리 화면 틀 Admin frame | 메뉴 위치를 상하형·좌우형·혼합형 중 먼저 고름 | 관리자 화면을 새로 짤 때 | TDesign |
+| 업무용 앱 셸 Application shell | 앱 헤더 + 접이식 사이드바 + 작업 영역, 헤더 오른쪽은 검색·알림·도움·사용자·앱 전환 순 | 내부 업무 도구·콘솔 | SGDS, LeafyGreen, Spectrum, Carbon |
+| 표준 쪽 종류 Page templates | 대시보드·목록·양식·상세·결과·사용자·로그인 쪽을 표준 틀로, 상세는 설명 목록 묶음을 카드·탭으로 | 새 화면이 어느 종류인지 먼저 정할 때 | TDesign, Polaris, SGDS, Ant |
+| 설정 쪽 Settings page | 왼쪽 설명 + 오른쪽 카드 2단, 하위 설정은 카드 속 링크, 중첩 한 단계, 위험 동작은 오른쪽 끝, 설명 3줄 이하 | 앱 설정 | Polaris, Pajamas, LeafyGreen |
+| 신청 관리 Application management | 신청 건 목록 + 상태 배지 + 필터 + 상세 | 접수 건을 처리하는 내부 화면 | SGDS |
+| 카탈로그 Catalogue | 왼쪽 필터 체크박스 + 카드 격자 | 서비스·자료를 훑어보는 화면 | SGDS |
+| 빌더·캔버스 Builder canvas | 왼쪽 부품 팔레트 · 가운데 캔버스 · 오른쪽 속성, 확대·화면 맞춤·미니맵 고정 | 노드·흐름을 끌어 놓아 만드는 편집기 | SLDS, PatternFly, Pajamas |
+| 소개형 쪽 Landing · About | 히어로 → 기능 블록 → 수치 → 끝에 한 문장 + 버튼 1~2개 행동 유도 띠 | 기관·서비스 소개 | SGDS, NSW |
+| 공공 정보 쪽 Content page | 제목 · 요약 · 본문 · 관련 링크 카드, 끝에 수정일 | 안내문·정책 설명 | Ágora, GCDS |
+| 연합 서비스 단계 Federated steps | 다른 기관 서비스도 시작·중간·완료 화면 틀을 같게 | 여러 기관 서비스를 한 포털에 모을 때 | Ágora |
+| 업종·서비스 모델 Sector and service models | 기관 종류별 메뉴 구조·쪽 틀 꾸러미, 순위 배정·정액 납부·허가·유료 서비스·수당 신청 흐름 틀 | 지자체·학교 같은 정형 사이트, 공공 신청 | Italia |
+| 콘텐츠 밀도 Content density | 같은 화면을 넉넉함(Cozy)·촘촘함(Compact)으로 전환 | 데스크톱 업무는 촘촘, 터치는 넉넉 | Fiori, Spectrum, Carbon, Cloudscape, M3 |
+| 반응형·적응형 Responsive vs adaptive | 크기만 줄이는가, 폭마다 배치·우선순위를 바꾸는가, 큰 화면에선 칸을 늘이지 않고 바텀시트 대신 메뉴·사이드 시트 | 지원 폭 범위를 정할 때 | iX, SmartHR, M3 |
+| 화면 크기 기준 Screen size baseline | 최소 폭·본문 폭·첫 화면 높이를 정해 두고 그 안에서 안 깨지게 | 업무용 데스크톱 화면 | freee |
+
+### 18-3. 목록·표·일괄 동작
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 흔한 목록·표 Common list and table | 제목 · 표 조작 영역 · 선택 시 뜨는 일시 조작 영역 · 표 · 쪽 나누기, 초기·결과 없음 상태 포함 | 업무 목록 화면의 기본형 | SmartHR, Ant, freee |
+| 일괄 동작·선택 범위 Bulk actions | 행을 고르면 「N건 선택」과 일괄 버튼이 나타남, 「이 쪽 n건」과 「전체 N건」을 구분 | 여러 건을 한꺼번에 처리 | TDesign, SmartHR, EUI, Cloudscape, PatternFly, Polaris |
+| 선택 모드 Selection mode | 길게 눌러 선택 모드에 들어가고 상단에 선택 개수 | 모바일 여러 개 선택 | M3 |
+| 쪽 나누기·더 표시 Pagination and load more | 데이터 표는 쪽당 10·25·50·100에 선택 유지, 모바일 목록은 「더 표시」로 이어 붙임 | 목록 길이가 긴 화면 | EUI, Pajamas, SmartHR, Fiori |
+| 표 개인화 Table personalization | 열 표시·순서·정렬·묶음·쪽당 개수를 사용자가 바꾸고 저장 | 열이 많은 업무 표 | Fiori, Cloudscape, PatternFly |
+| 표 안 편집 Inline edit | 칸을 눌러(더블클릭) 그 자리에서 고침 | 한두 칸만 고칠 때 | Cloudscape, SLDS, Ant, Atlassian |
+| 동작 자리·이름 Action placement | 전역 동작은 쪽 머리, 선택 항목 동작은 표 툴바, 마무리는 바닥 오른쪽, 같은 동작은 같은 이름·같은 자리 | 버튼 위치를 정할 때 | Fiori, Cloudscape, Ant, Carbon |
+| 행 동작 드러내기 Reveal on hover | 행 동작 버튼을 마우스 올릴 때 보이고, 터치 기기는 늘 보임 | 행마다 버튼이 많은 표 | Ant |
+| 상세 안 목록 Embedded list | 상세 화면 속 작은 목록은 개수 제한 + 「모두 보기」 | 하위 항목 미리 보기 | Pajamas |
+| 상태 전환 Status transition | 상태 바꾸기는 상세 화면이나 목록 행 중 한 곳에 일관되게 | 승인·마감 같은 상태 변경 | TDesign |
+| 값 없음 표기 Empty value | 표·설명 목록의 빈 값에 정해진 표시(「-」 등) | 선택 항목이 많은 표 | SmartHR |
+| 넘치는 내용 Overflow content | 글 말줄임 + 전체 보기, 태그는 「+N」, 버튼은 넘침 메뉴 | 좁은 칸·툴바 | Carbon, Fiori, Primer, Geist |
+| 상태·심각도 표시 Status and severity | 색 + 아이콘 모양 + 글자로 상태를 구분, 단계표 하나를 공통으로 | 상태 열·알림·대시보드 | Carbon, Atlassian, Spectrum, PatternFly, Cloudscape, EUI |
+| 끌어 놓기 Drag and drop | 손잡이·놓을 곳 강조·실패 시 원위치, 키보드·버튼 대체, 트리처럼 복잡하면 「이동」 메뉴 | 순서 바꾸기·칸반·폴더 | SmartHR, HIG, Cloudscape, Pajamas, Primer, EUI, WCAG |
+| 삭제 확인 강도·실행 취소 Delete levels and undo | 되돌릴 수 있으면 즉시 삭제 + 되돌리기, 중요하면 확인 창, 대량·치명이면 이름 직접 입력 | 삭제 버튼마다 | Cloudscape, Pajamas, Carbon, Geist, HIG |
+| 만들기·고치기 흐름 Resource management | 짧은 생성은 한 쪽, 긴 생성은 마법사, 저장 후 보기 모드로 돌아가 토스트 | 레코드 생성·편집 | Cloudscape, Fiori, Primer |
+
+### 18-4. 검색·필터
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 조회 적용 방식 Apply vs live filter | 조건을 다 고르고 「조회」를 누르는가, 고를 때마다 바로 바뀌는가 | 조건이 정해져 있으면 조회 버튼, 자주 바꾸면 즉시 | TDesign |
+| 조건 접기 Collapsed filters | 주요 조건만 펼치고 나머지는 「더보기」에 접음 | 조회 조건이 많을 때 | TDesign, Fiori |
+| 저장된 보기 Saved views | 필터·열 설정을 이름 붙여 저장하고 탭·메뉴로 다시 엶 | 같은 조건을 반복할 때 | Fiori, Cloudscape, Polaris, TDesign |
+| 필터 유지 Filter persistence | 다른 화면을 다녀와도·새로고침해도 필터·탭·쪽 번호가 남음(URL 에 담음) | 목록 화면 전부 | Cloudscape, Geist, EUI |
+| 검색 결과 배치 Search results layout | 결과 위에 결과 수·정렬, 왼쪽(모바일은 버튼)에 필터 | 검색 결과 쪽 | NSW, GOV.UK |
+| 전역·맥락 검색 Global vs in-context search | 사이트 전체 검색과 그 영역 안 검색을 나누고, 영역 검색은 바로 위에 | 검색이 두 종류일 때 | SLDS, Pajamas, Primer |
+| 즉시 검색 Search as you type | 한 자리에 두고 치는 동안 결과·최근·제안을 보여 줌 | 빠른 찾기 | HIG, Ant |
+| 글자로 찾기 Type-ahead | 목록·메뉴·트리에서 글자를 치면 그 글자로 시작하는 항목으로 이동 | 항목이 많은 목록·메뉴 | APG |
+| 조건식 화면 Rules builder | 「필드 · 연산자 · 값」 한 줄씩 쌓는 조건 편집 | 자동화 규칙·고급 필터 | SLDS |
+| 지도 + 목록 Map with list | 지도 결과를 목록 보기로도 제공 | 위치 검색 | NSW |
+
+### 18-5. 알림·오류·메시지
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 알림 형태 고르기 Messaging pattern | 방금 한 행동의 결과는 누른 곳 가까이 인라인·토스트, 시스템 상태는 배너, 낭독 순서까지 고려 | 메시지를 어디에 띄울지 정할 때 | Atlassian, Pajamas, Primer, SLDS, Ant, SmartHR |
+| 메시지 처리 Message handling | 오류 수에 따라 칸 상태 · 메시지 목록 팝오버(눌러 해당 칸으로) · 메시지 상자 · 토스트 | 저장 실패가 여러 칸일 때 | Fiori |
+| 오류 문구 3요소 Error message anatomy | 무슨 일인지 · 왜인지 · 어떻게 하면 되는지, 사용자 탓 없이 | 오류 문구 전부 | SmartHR, Spectrum, EUI, WCAG |
+| 오류 종류 체계 Error taxonomy | 주 오류(배너)·부 오류(쪽 전체)·검증 오류(칸)·무관 경고로 나눔 | 오류 화면을 체계적으로 정할 때 | EUI |
+| 백그라운드 작업 Background jobs | 시작 알림 → 완료 알림 → 결과 목록·상세로 돌려줌 | 오래 걸리는 일괄 처리·내보내기 | SmartHR, Ant |
+| 확인 단계 Confirmation step | 되돌리기 어려운 조작에만 확인 창, 그 전에 설명·덜 눈에 띄게를 먼저 검토 | 위험 동작 | SmartHR, HIG |
+| 모드 화면 Modal UI types | 대화상자·쪽 전체 모드·쪽 일부 모드·단계 모드 중 고르고, 모드 제목과 나가기를 늘 보임 | 다른 일을 막고 한 일만 시킬 때 | SmartHR, HIG |
+| 기능 저하 Degraded experience | 일부 서비스가 죽어도 남은 기능은 쓰게, 그 영역만 대체 문구 | 여러 데이터 원천을 쓰는 화면 | Primer |
+| 기다림 단계 Wait UX | 시간대별로 스피너·진행 바·스켈레톤·문구를 바꾸고, 표시는 잠깐 늦게 띄워 최소 시간 유지 | 응답 시간이 들쭉날쭉한 기능 | Fluent, HIG, Geist, SmartHR |
+| 쪽 단위 빈 상태 Page empty states | 처음 쓰는 경우·정보 안내·권한 없음·불러오기 실패·잠긴 기능(이점 + 시작 버튼)을 각각 다르게 | 쪽 전체가 비었을 때 | EUI, Geist, Cloudscape, LeafyGreen |
+| 권한·비활성·읽기 전용 Access and read-only | 권한이 없을 때 숨김·막음·이유 표시 중 판정, 비활성은 흐림, 읽기 전용은 선택·복사 가능 | 역할별로 버튼·값이 달라지는 화면 | SmartHR, Carbon, Cloudscape, NSW, EUI |
+| 새 기능 안내 Feature discovery | 막지 않는 말풍선 안내 기본, 막는 안내는 최소, 다시 볼 입구, 베타는 배지 + 피드백 링크 | 신규 사용자·새 기능 | TDesign, Pajamas, SLDS, Primer, Cloudscape |
+| 도움말 단계 Help system | 라벨 옆 정보 링크 → 오른쪽 도움 패널 → 문서, 용어·설정·참고자료 아이콘 구분 | 설명이 필요한 업무 화면 | Cloudscape, EUI, HIG |
+| 알림 권한 묻기 Notification permission | 첫 실행이 아니라 알림 가치가 보이는 순간에 물음 | 푸시 알림을 쓰는 앱 | HIG |
+| 모바일 비권장 띠 Mobile not supported | 모바일에서 쓰기 어려운 화면에 그 사실을 띠로 알림 | 데스크톱 전용 업무 화면 | SmartHR |
+
+### 18-6. 페이지 유형 (시작·결과·오류)
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 완료 쪽 Confirmation page | 끝났음 · 참조번호 · 다음에 일어날 일 · 다음 할 일 버튼 · 제출 내용 사본 | 신청·결제·업무 처리 완료 | GOV.UK, USWDS, Ant, TDesign |
+| 결과 쪽 Result page | 아이콘 · 제목 · 설명 · 주 버튼 · 보조 버튼, 성공·실패 공통 틀 | 처리 결과를 쪽 하나로 보여 줄 때 | Ant, TDesign |
+| 작업 전 안내 Before the task | 시작 전에 준비물·걸리는 시간을 알림 | 업무 흐름의 처음 | TDesign |
+| 상태별 오류 쪽 Error pages by status | 404 홈·검색 링크(사과문 늘어놓지 않음) / 401·403 로그인·권한 요청 길 / 500 사용자 탓 아님·입력 저장 여부·연락처 | 오류 종류마다 문구와 출구를 다르게 | GOV.UK, DSFR, Ágora, EUI |
+| 서비스 중단 503 | 언제 다시 되는지, 대체 수단 | 점검·장애 | GOV.UK, DSFR |
+| 로그인 쪽 Sign-in page | 통합 로그인 버튼 + 아이디·비밀번호 한 화면, 또는 아이디 먼저 받고 다음 단계에서 비밀번호·SSO | 로그인 | DSFR, Carbon |
+| 회사 고르기 Account selection | 여러 회사에 속한 사용자가 들어갈 회사를 고름 | 멀티 테넌트 업무 앱 | SmartHR |
+| 쿠키 설정 쪽 Cookies page | 쓰는 쿠키 목록과 종류별 허용·거부 | 쿠키를 쓰는 사이트 | GOV.UK |
+| 연락처 쪽 Contact page | 전화 · 운영 시간 · 요금 · 대기 시간 | 문의 안내 | GOV.UK |
+| 빠르게 나가기 Exit quickly | 한 번 눌러 안전한 다른 사이트로, 기록 지우기 안내 | 폭력·위기 지원처럼 민감한 서비스 | GOV.UK, NSW |
+| 실행 화면 Launch screen | 첫 화면의 빈 틀처럼 그려 이어지게, 광고·로고 화면 없음 | 앱 시작 | HIG |
+
+### 18-7. 탐색·정보 구조
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 머리 요소 쌓기 Navigate a service | 범위가 넓은 것(전체 공통)부터 위에, 서비스 공통, 쪽별 순으로 | 헤더·내비게이션 계획 | GOV.UK |
+| 현재 위치 표시 You are here | 메인 메뉴와 사이드 내비에서 현재 쪽을 함께 강조 | 깊은 메뉴 사이트 | NSW, KRDS |
+| 내비게이션 종류 Navigation types | 전역 · 하위 사이트 · 쪽 안 · 드릴다운 · 뒤로 · 연관 이동 구분, 드릴다운엔 뒤로 + 브레드크럼 | 메뉴 구조 설계 | Ant |
+| 탭과 주소 Tabs and URL | 주요 탭 선택을 URL 과 맞추고, 전역 이동에는 탭을 쓰지 않음, 쪽 이동형과 패널형 탭 구분 | 탭이 있는 상세 화면 | EUI, Primer, ECL |
+| 언어 선택 Select a language | 언어 두 개면 바로 바뀌는 버튼, 셋 이상이면 목록, 일부만 번역이면 표시 | 다국어 사이트 | USWDS |
+| 일관된 도움 위치 Consistent help | 문의·채팅·FAQ 링크를 모든 쪽 같은 자리에 | 여러 쪽짜리 서비스 | WCAG |
+| 작업 넘김 Handoff | 다른 화면·앱으로 넘어갈 때 작업 내용과 다음 행동을 같이 넘김 | 앱 사이 이동 | Fluent |
+| 예측형 뒤로 Predictive back | 뒤로 스와이프 도중 이전 화면을 미리 보여 주고 취소 가능 | Android 시트·검색 | M3 |
+| 사이트 등급별 푸터 Footer tiers | 사이트 소속 등급에 따라 푸터 구성을 달리함 | 기관 산하 여러 사이트 | ECL, NSW |
+| 긴 쪽 나누기 Split long pages | 리드문 · 묶음 · 너무 긴 쪽은 내비로 쪼갬, 모바일 2차원 스크롤 금지 | 정보가 많은 쪽 | SmartHR |
+| 묶기·시선 유도 Grouping and visual flow | 여백·상자·선 중 한 방식으로 2단까지 묶고, 위→아래·큰 것→작은 것·Z형, 안쪽 여백을 바깥보다 작게 | 배치 순서·여백 결정 | SmartHR |
+| 주의 위계 Attention hierarchy | 강조 단계를 나눠 화면당 가장 센 강조는 하나 | 버튼·배지 강조 배분 | Spectrum, Atlassian |
+| 정보 구조 산출물 IA outputs | 개념 모델 · 객체 모델 · 메인 내비 · 화면 관계도 · 조작 기술서 | 화면 설계 전 단계 | SmartHR |
+
+### 18-8. AI 화면
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| AI 라벨·되돌리기 AI label and revert | AI 가 채우거나 만든 값 옆 표시, 누르면 근거 요약, 사람이 고치면 AI 값으로 되돌리기 | AI 가 관여한 모든 칸·결과 | Carbon, SmartHR, Fluent, Cloudscape |
+| AI 사용 고지 Acknowledgement | 처음 쓸 때 AI 라는 사실·데이터 취급·품질 한계를 알림 | AI 기능 첫 사용 | Fiori, SmartHR, Fluent |
+| 준비된 지시 Quick prompt | 자주 쓰는 지시를 버튼·칩으로, 단계 안내형·자유 지시와 구분, 고른 글에 AI 도움 띄우기 | 지시문 쓰기가 낯선 사용자·편집기 | Fiori, Cloudscape |
+| 다시 생성·피드백 Regenerate and feedback | 결과 옆에 다시 생성·되돌리기·좋아요/싫어요 | 모든 AI 결과 | Fiori, Fluent, Cloudscape |
+| 실행 전 승인 Approval before action | AI 가 대신 실행하는 동작은 실행 전에 사람이 승인, 진행 단계 표시 | 에이전트형 기능 | Cloudscape, Pajamas, PatternFly |
+| 작성 주체 표시 Actor attribution | 사람과 에이전트 중 누가 무엇을 바꿨는지 표시 + 되돌리기, 자율 수준 조절 | 여럿이·AI 와 함께 쓰는 문서 | Atlassian |
+| 과신 막기 Overreliance guard | 출처·확신도를 보여 주고 부정확·편향 가능성을 알림 | 판단에 쓰이는 AI 답 | Fluent |
+| AI 진입점 스타일 AI entry style | AI 기능 버튼·태그만 전용 스타일(그라데이션 등)로 구분 | AI 기능이 섞인 화면 | Semi |
+| 슬래시 명령·대화 기록 Slash commands and history | 입력창에서 「/」 로 명령 목록, 지난 대화는 옆 서랍에서 검색·이어가기 | 대화형 입력·챗봇 | Pajamas, Cloudscape, PatternFly |
+| 대화 설계 단계 Conversational design | 인사 · 의도 파악 · 좁히기 · 확인 · 사람에게 넘기기 · 오류 · 종료 | 상담 챗봇 | iX, SLDS |
+
+### 18-9. 데이터 시각화
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 접근 가능한 차트 Accessible chart | 차트마다 한 문장 요약 + 같은 데이터 표 + 비텍스트 대비 | 모든 차트 | USWDS, NSW, HIG, WCAG |
+| 한 차트 한 메시지 One message per chart | 차트 하나는 말하려는 것 하나 | 보고용 차트 | HIG |
+| 대시보드 구성 Dashboard practice | 위에서 아래로 요약 → 세부, 행 단위 묶음, 같은 행 차트 높이·숫자 서식 통일 | 대시보드 | EUI, Ant |
+| 보여주기용·분석용 대시보드 Presentation vs analysis | 발표용은 큰 숫자 위주, 분석용은 필터 + 차트 연동 | 대시보드 목적 정할 때 | Ant |
+| 지표 타일 Metric chart | 값 · 비교(추세) · 데이터 없음 상태를 한 세트로 | KPI 표시 | EUI, Fiori |
+
+### 18-10. 문구·표기
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 목소리와 어조 Voice and tone | 늘 같은 목소리, 상황에 따라 바뀌는 어조를 나눠 정함 | 문구 지침을 만들 때 | Semi, SmartHR |
+| UI 문구·용어 고정 UI text and terminology | 제목·항목명은 명사, 버튼은 동작 동사, 같은 조작은 화면 전체에서 한 단어로 | 모든 라벨·버튼 | SmartHR, Semi, Carbon |
+| 버튼 문구 짝 Save vs apply and matching verbs | 영구 반영은 「저장」·임시 반영은 「적용」, 확인 창 제목과 확인 버튼은 같은 동사 | 설정·필터·확인 창 버튼 | EUI, Fluent |
+| 숫자·데이터 형식 Numbers and data format | 반각 숫자, 원 숫자 금지, 기간은 물결표, 천 단위 구분, 금액 오른쪽 정렬·통화, 개인정보 가운데 가림 | 표·상세의 숫자·금액 | SmartHR, Ant, iX |
+| 날짜·시각 표기 Date and time | 최근은 상대 시간, 오래된 것은 날짜, 툴팁에 절대 시각, 시각엔 시간대 | 기록·이력 | Atlassian, Cloudscape, LeafyGreen, iX |
+| 사람 표기 Person display | 동명이인 대비 사번 병기, 경칭, 업무용 이름과 법적 이름 구분 | 담당자·결재자 표시 | SmartHR |
+| 상태어 Status labels | 시작 전 · 진행 중 · 완료 · 문제 발생 4단계 어휘에서 고름 | 상태 배지 | SmartHR |
+| 메시지별 문구 틀 Message wording | 오류·경고·빈 상태·토스트·툴팁·진행 메시지마다 틀을 정함 | 메시지 문구 | iX |
+| 파일명·시스템 메일 File names and emails | 내려받는 파일에 내용·날짜, 시스템 메일은 종류별 제목·본문·바닥글 틀 | 내보내기·알림 메일 | SmartHR, iX |
+| 도움말·변경 공지 Help and release notes | 도움말은 개요·조작 순서·사양·문제 해결·용어 5유형, 변경 공지는 할 수 있게 된 일·못 하게 된 일로 | 도움말 센터·기능 변경 안내 | SmartHR |
+| 쉬운 읽기판 Easy Read | 짧은 문장 + 문장마다 그림 하나로 바꾼 판 | 꼭 전해야 하는 공공 안내 | NSW |
+| 현지화·방향 Localization and RTL | 번역으로 길어질 글자를 감안한 폭, 형식 현지화, 오른쪽→왼쪽 언어는 배치·방향 아이콘 반전 | 다국어 화면 | SLDS, PatternFly, BaseWeb |
+
+### 18-11. 플랫폼·조작 일반
+
+| 이름 | 이런 것 | 언제 쓰나 | 출처 |
+|---|---|---|---|
+| 상태 레이어·누를 수 있음 State layer and affordance | 호버·포커스·눌림·끌림·선택을 반투명 덧칠로 표시, 모양·커서로 누를 수 있음을 보임 | 누를 수 있는 모든 요소 | M3, Pajamas, Ant |
+| 제스처·외부 입력 대체 Gestures and external inputs | 제스처 기능마다 보이는 버튼 대체, 마우스·키보드를 붙이면 우클릭 메뉴·호버·단축키로 응답 | 모바일·태블릿 | M3, HIG, WCAG |
+| 단축키 Keyboard shortcuts | 정하기 · 목록 창으로 알리기 · 한 글자 단축키는 끌 수 있게 | 숙련자용 업무 앱 | Pajamas, Primer, Blueprint |
+| 포커스 다루기 Focus management | 키보드 이동 때만 포커스 링, 묶음형(라디오·탭·도구 모음·그리드)은 Tab 정지점 하나 + 화살표 | 포커스 스타일·키보드 설계 | Blueprint, APG, WCAG |
+| 가림 표시 Obfuscation | 토큰·비밀번호를 기본 가림, 보기·복사 버튼 따로 | 비밀 값 표시 | Pajamas |
+| 배경 위 고정색 Static color | 사진·색 배경 위 버튼은 테마와 상관없이 흑·백 고정 | 히어로 이미지 위 버튼 | Spectrum |
+| 재질·등장 순서 Materials and choreography | 오래 떠 있는 창·잠깐 뜨는 표면·모달 뒤를 다른 재질로, 여러 요소는 위계 순서대로 시간차 등장 | 데스크톱 앱 표면·전환 | Fluent, HIG, M3 |
+| 앱 관례 App conventions | 자동 저장·버전, 창 크기 변화에도 상태 유지, 인쇄는 정해진 메뉴, 리뷰 요청은 일 마친 직후·횟수 제한, 공동 편집은 참여자 아바타 | 네이티브 앱 | HIG |
+| 설정 자리 Settings placement | 자주 바꾸는 것은 화면 안에, 거의 안 바꾸는 것만 설정 화면에 | 설정 설계 | HIG, Pajamas |
+| 접힌 내용 남기기 Collapsed content in HTML | 아코디언·탭의 닫힌 내용도 페이지 소스에 렌더 | 검색 노출이 중요한 쪽 | BaseWeb |
+
+## 19. 새로 더한 컴포넌트 — 여러 디자인 시스템에서
+
+앞 절들에 없던 요소를 세계 공공·기업 디자인 시스템 37곳과 표준(APG·Open UI)에서 모아 한 줄씩 합쳤다. 「출처」는 그 요소를 가진 시스템 약칭(풀이는 [출처](#sources) 탭). 출처가 여럿일수록 널리 쓰이는 이름이다. 「기타(watchOS·tvOS·visionOS)」는 애플 기기 전용.
+
+### 19-1. 겹쳐 뜨는 것
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 말풍선 확인 Popconfirm | 웹 | 누른 버튼 바로 옆에 작은 말풍선으로 「정말 할까요?」를 묻는다 — 종류: 기본·경고·위험, 위치 지정, 설명 문구 | 컨펌은 화면 가운데 모달, 이건 요소에 붙은 가벼운 확인 | TDesign, Semi |
+| 큰 작업 시트 Tearsheet | 웹 | 화면 대부분을 덮고 여러 칸을 채우는 큰 작업 창 — 종류: 생성용(단계 포함), 넓은·좁은 | 전면 화면 모달은 모바일 전체 덮기, 이건 데스크톱 작업 흐름용 | Carbon, PatternFly |
+| 설정 대화상자 Settings dialog | 웹 | 왼쪽 목록·오른쪽 설정 화면으로 된 큰 개인 설정 창 — 종류: 계정·모양·알림·사용자 정의 보기 | 일반 모달보다 크고 안에 내비게이션이 있음 | Fiori |
+| 보기 설정 창 View settings dialog | 웹 | 표의 정렬·필터·묶음을 탭으로 한 창에서 바꾼다 — 종류: 정렬·필터·묶음 탭, 초기화 | 상세검색은 조건 입력, 이건 표시 방식 일괄 설정 | Fiori |
+| 값 도움 창 Value help dialog | 웹 | 거래처·계정 같은 코드값을 조건 검색해 고르는 큰 선택 창 — 종류: 단일·다중, 조건 정의 탭 | 콤보박스는 짧은 목록, 이건 대량 데이터 검색 | Fiori |
+| 정보 창 About modal | 웹 | 제품 이름·버전·저작권·라이선스를 보여 주는 창 — 종류: 단일 화면, 탭 여러 개(법적 고지 포함) | 푸터 법적 링크와 달리 앱 안 창 | PatternFly, iX |
+| 새 소식 팝오버 What's new popover | 웹 | 업데이트 내용을 메뉴 옆 카드로 띄워 알린다 — 종류: 이미지, 더 보기 링크 | 인앱 알림은 개인 소식, 이건 제품 공지 | iX |
+| 알림 서랍 Notification drawer | 웹 | 헤더 종 아이콘에서 여는 알림 목록 패널 — 종류: 묶음, 모두 읽음, 가벼운 형 | 인앱 알림은 낱개 메시지, 이건 모아 보는 서랍 | PatternFly, SLDS |
+| 명령 팔레트 Command palette | 웹 | 단축키(⌘K)로 띄워 검색어로 화면 이동·명령 실행을 바로 한다 — 종류: 묶음 구분선, 단축키 표시, 최근 항목 | 검색창은 콘텐츠 찾기, 이건 앱 전체 이동·실행 | Geist, Blueprint, EUI |
+| 단축키 목록 창 Hotkeys dialog | 웹 | ? 키 등으로 띄워 단축키 전체를 표로 보여 준다 — 종류: 전역·화면 한정 묶음 | 단축키 표시는 낱개 키캡, 이건 전체 목록 | Blueprint, PatternFly |
+| 이미지 크게 보기 Image viewer (Lightbox) | 공통 | 사진을 누르면 화면 가득 키워 넘기고 돌리고 확대한다 — 종류: 모달·비모달, 앨범, 회전·확대 도구 | 이미지 슬라이더는 쪽 안에서 넘김, 이건 덮개 위 크게 보기 | TDesign, Semi, ECL |
+| 파일 미리보기 File viewer | 웹 | PDF 등 파일을 내려받지 않고 화면 안에서 연다 — 종류: 문서 안 검색 | 이미지 크게 보기는 그림만 | SmartHR |
+| 바코드 스캐너 Barcode scanner | 모바일 | 카메라로 바코드·QR 을 읽는 창 — 종류: 성공·실패 안내 | QR 코드는 보여 주기, 이건 읽기 | Fiori |
+| 편집 메뉴 Edit menu | iOS | 글자를 고르면 뜨는 잘라내기·복사·붙여넣기 줄 — 종류: 가로 말풍선, 세로 펼침 | 컨텍스트 메뉴의 텍스트 선택 전용판 | HIG |
+| 보조 창 Panel (utility window) | macOS | 본 창 위에 떠 있는 작은 비모달 창(찾기·검사기) — 종류: 일반, 어두운 반투명 | 시트는 끝날 때까지 막음, 패널은 막지 않음 | HIG |
+| 창 Window | 데스크톱 | 크기를 바꾸고 여러 개 띄우는 앱 창 — 종류: 주·활성·비활성 창, 3D 볼륨(visionOS) | 모달·시트와 달리 독립 | HIG |
+| 포커스 가두기 Focus trap | 웹 | 대화상자가 열린 동안 Tab 이 그 안에서만 돈다 — 종류: 순환, 첫 포커스 지정 | 겹침 자체가 아니라 키보드 동작 규칙 | freee |
+
+### 19-2. 알리는 것
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 영역 알림 Inline alert | 웹 | 본문 특정 구역 안에 붙는 색 상자 알림 — 종류: 정보·성공·경고·오류, 연한·진한, 동작 버튼, 닫기 | 배너는 페이지 맨 위 전체, 인라인 오류는 칸 하나 | Cloudscape, SLDS, Primer, PatternFly |
+| 경고 문구 Warning text | 웹 | 느낌표 아이콘 + 굵은 글로 본문 속에서 법적 결과 등을 경고 | 영역 알림보다 작고 상자가 없음 | GOV.UK |
+| 완료 패널 Confirmation panel | 웹 | 신청 끝에 큰 색 상자로 결과·접수번호를 보여 준다 — 종류: 완료, 가로막기 | 「완료」 상태 화면 안에 놓는 부품 | GOV.UK |
+| 서비스 단계 표시 Phase banner | 웹 | 서비스가 알파·베타임을 알리고 의견 링크를 단 얇은 띠 — 종류: 알파, 베타 | 공식 배너는 신뢰 표시, 알림 배너는 소식 | GOV.UK |
+| 체험판 상태 줄 Trial bar | 웹 | 남은 체험 기간과 업그레이드 버튼을 맨 위에 보여 준다 | 배너는 공지, 이건 계정 상태 | SLDS |
+| 쿠키 동의 배너 Cookie consent | 웹 | 처음 방문 때 쿠키 허용·거부를 묻고 결과를 저장하는 띠 + 설정 창 — 종류: 필수만, 서비스별 동의 창, 상단·하단 | 일반 배너와 달리 선택을 받아 저장하고 확인 문구로 바뀜 | GOV.UK, DSFR, Italia, NSW |
+| 미터 Meter | 공통 | 저장 공간 사용량처럼 현재 수준을 막대로 보여 준다 — 종류: 정보·긍정·주의·부정, 크기 4단 | 진행 바는 작업 진척, 미터는 양·수준 | Spectrum |
+| 남은 시간 Countdown | 모바일 | 마감까지 남은 시간을 줄여 가며 보여 준다 — 종류: 크기 3단, 기본·둥금·사각 | 카운트 업은 숫자가 늘어나는 연출 | TDesign |
+| 라이브 영역 Live region | 웹 | 눈에 안 보여도 바뀐 내용을 화면낭독기가 읽게 하는 영역 — 종류: 정중(polite)·긴급(assertive) | 토스트는 보이는 알림 | Cloudscape, Primer, SmartHR |
+| 의견 보내기 Feedback widget | 웹 | 페이지 끝·화면 구석에서 쓸모·만족과 짧은 의견을 받는 작은 폼 — 종류: 예/아니오, 이모지·별점, 자유 의견, 팝오버형 | 별점·평가 태그는 상품 평가, 이건 서비스 개선 의견 | GOV.UK, Cloudscape, SLDS, PatternFly, Geist, Semi, Ágora |
+| 티커 News ticker | 웹 | 짧은 소식·문구가 한 줄에서 자동으로 넘어가거나 흐른다 — 종류: 뉴스형(건수·넘기기), 문구형(흐름·정지) | 캐러셀은 큰 카드, 티커는 한 줄 글 | ECL |
+
+### 19-3. 고르는 것
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 시간 선택 Time picker | 공통 | 시·분(·초)을 입력하거나 목록·시계판에서 고른다 — 종류: 입력칸·목록·시계판·휠, 12·24시간, 분 간격, 범위 | 데이트 피커는 날짜, 휠 피커는 모바일 표현 방식 하나 | M3, HIG, Fluent, Ant, Carbon, Atlassian, Fiori, SLDS, Cloudscape, PatternFly, BaseWeb, Blueprint, EUI, iX, TDesign, Semi, SmartHR, freee, USWDS, KoliBri, Italia, Ágora, SGDS, OpenUI |
+| 시간대 선택 Timezone picker | 웹 | 세계 시간대를 검색해 고른다 — 종류: 시차 표시, 지역명 표시 | 언어 변경과 다름 | BaseWeb, Blueprint, Geist |
+| 상대 기간 선택 Relative time range | 웹 | 「지난 15분」처럼 지금 기준 기간을 고르고 자동 새로고침을 붙인다 — 종류: 빠른 선택, 앞뒤 이동, 새로고침 간격 | 기간 선택은 절대 날짜 둘 | EUI |
+| 단계 선택 Cascader | 공통 | 시·도 → 시·군·구처럼 열이 옆으로 생기며 층층이 고른다 — 종류: 단일·다중, 검색, 지연 로드, 중간 단계 선택 허용 | 셀렉트는 한 층, 트리 선택은 위아래 트리 | Ant, TDesign, Semi, OpenUI |
+| 트리 선택 Tree select | 공통 | 드롭다운 안의 접고 펴는 트리에서 골라 입력칸에 넣는다 — 종류: 단일·다중(체크), 검색, 태그 접기 | 단계 선택은 열로 펼침, 이건 트리로 펼침 | Ant, TDesign, Semi |
+| 이동 목록 Transfer list | 웹 | 왼쪽 후보 목록에서 골라 오른쪽 선택 목록으로 옮긴다 — 종류: 검색, 전체 옮기기, 트리·표형, 순서 바꾸기 | 다중 선택은 한 칸 안, 이건 두 목록 사이 이동 | Ant, Carbon, SLDS, PatternFly, TDesign, Semi, Italia, APG |
+| 리스트박스 Listbox | 웹 | 늘 펼쳐진 목록에서 하나·여럿을 고르는 상자 — 종류: 단일·다중, 묶음, 순서 바꾸기 | 셀렉트는 접혀 있다 펼침, 체크박스 목록과 달리 Tab 정지점 하나 | APG |
+| 색 선택 Color picker | 공통 | 색을 판·막대·견본·코드로 고른다 — 종류: 스펙트럼·팔레트·값 입력(HEX·RGB), 투명도, 스포이트, 최근 색 | 색 견본은 정해진 색 중 고르기 | HIG, Fluent, Ant, Fiori, Spectrum, SLDS, Polaris, EUI, TDesign, Semi, KoliBri, OpenUI |
+| 색 견본 Swatch picker | 공통 | 미리 정한 색·무늬 칸 격자에서 하나를 고른다 — 종류: 원·둥근·사각, 크기, 한 줄·격자 | 색 선택은 임의 색 | Fluent, Spectrum, Fiori |
+| 다이얼 Dial | 데스크톱 | 돌려서 값을 정하는 원형 손잡이 — 종류: 크기 | 슬라이더의 원형판 | Spectrum |
+| 선택 카드 Selection card | 공통 | 그림·제목·설명이 있는 큰 카드 전체를 눌러 고른다(요금제 등) — 종류: 단일·다중, 가로·세로, 펼쳐 설정하는 형 | 라디오·라디오 칩보다 크고 설명이 풍부 | Carbon, Spectrum, SLDS, Cloudscape, PatternFly, BaseWeb, Blueprint, Geist, LeafyGreen, iX |
+| 사람 선택 People picker | 웹 | 이름을 치면 사람 후보(얼굴+이름)가 뜨고 골라 칩으로 쌓는다 — 종류: 단일·다중, 최근 사람, 그룹 포함 | 태그 입력은 자유 글자, 이건 명부에서 고름 | Fluent, OpenUI |
+| 멘션 입력 Mentions | 웹 | 글 중간에 @ 를 치면 사람·항목 후보를 띄워 끼워 넣는다 — 종류: 트리거 문자 지정, 비동기 | 자동완성은 칸 전체 값, 멘션은 글 중간 삽입 | Ant |
+| 상태 바꾸기 버튼 Status selector | 웹 | 지금 상태를 보여 주면서 눌러 다른 상태로 바꾼다 | 상태 배지는 보기만 | freee |
+| 검색 범위 막대 Scope bar | iOS | 검색 결과를 정해진 범주 하나로 좁히는 세그먼트 막대 | 필터 칩은 여러 조건, 범위 막대는 범주 하나 | HIG |
+| 선택 입력 껍데기 Select input | 웹 | 누르면 원하는 아무 패널이나 띄우는 입력칸 — 종류: 단일·다중, 넘친 태그 접기 | 셀렉트는 목록 고정, 이건 패널 자유 | TDesign |
+| 테마 전환 Theme switcher | 웹 | 밝게·어둡게·시스템을 고르는 작은 세그먼트 | 다크 모드는 스타일, 이건 조작 부품 | Geist |
+
+### 19-4. 입력하는 것
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 입력 앞뒤 붙임 Input group (Prefix·Suffix) | 공통 | 입력칸 앞뒤에 ₩·kg·% 같은 단위나 버튼·드롭다운을 붙여 한 칸처럼 — 종류: 글자 단위, 아이콘, 버튼, 드롭다운, 복사 | 마스크 입력은 값 형식 강제, 이건 붙임만 | USWDS, GOV.UK, DSFR, Cloudscape, PatternFly, Pajamas, Polaris |
+| 숫자 입력 Number input | 웹 | 천 단위 구분·소수 자리를 맞춰 주는 숫자 칸 — 종류: 금액·정수·소수 | 스테퍼는 ± 버튼으로 늘림 | SmartHR, freee |
+| 범위 입력 Range input | 웹 | 시작값·끝값을 한 칸에 나란히 넣는다(금액 범위 등) | 기간 선택은 날짜 전용 | TDesign, freee |
+| 시간 길이 입력 Duration input | 웹 | 「3시간 20분」처럼 걸린 시간을 넣는다 | 시간 선택은 시각, 이건 길이 | freee |
+| 전화번호 입력 Phone input | 공통 | 국가번호 선택 + 번호 입력을 한 칸에 — 종류: 국기, 국가 검색, 초기 국가 | 마스크 입력은 모양만, 이건 국가 선택 포함 | BaseWeb, Ágora |
+| 카드번호 입력 Payment card input | 공통 | 카드 번호를 끊어 보여 주고 카드 회사를 자동 판별 | 마스크 입력보다 브랜드 판별이 더 있음 | BaseWeb |
+| 이름 입력 Name field | 웹 | 성과 이름을 두 칸으로 나눠 받는다 | — | freee |
+| 연호 날짜 입력 Japanese era date | 웹 | 일본 연호로 날짜를 넣고 서기와 바꿔 보여 준다 | 분리형 날짜 입력은 서기 | SmartHR, freee |
+| 읽기 전용 필드 Read-only field | 웹 | 폼 안에서 값만 보여 주고 고치지 못하게 한다 | 비활성 칸과 달리 읽기용 모양(흐리지 않음) | freee |
+| 질문 묶음 Fieldset | 웹 | 관련 칸들을 범례(legend) 제목과 함께 묶는 틀 — 종류: 범례를 쪽 제목으로 겸용, 오류 묶음, 비활성 묶음 | 라벨은 칸 하나, 필드셋은 묶음 전체 제목 | GOV.UK, USWDS, GCDS, ECL |
+| 폼 배치 Form layout | 공통 | 라벨·칸을 열·그룹으로 놓는 틀 — 종류: 라벨 왼쪽·위·인라인, 반응형 열 수, 보기·편집 모드 | 입력 부품이 아니라 배치 규칙 | Ant, Carbon, Atlassian, Fiori |
+| 제자리 편집 Inline edit | 웹 | 읽기 글자를 누르면 그 자리에서 입력칸으로 바뀐다 — 종류: 확인·취소 버튼 유무, 여러 줄, 제목용 | 폼 전체 편집 모드와 달리 칸 하나만 | Ant, Carbon, Atlassian, Blueprint, EUI |
+| 반복 입력 행 Attribute editor (Repeater) | 웹 | 같은 칸 묶음(키·값 등)을 행 단위로 추가·삭제 — 종류: 개수 제한, 행별 오류 | 태그 입력은 값 하나씩 | Cloudscape, PatternFly |
+| 조건 작성기 Condition builder | 웹 | 「필드·연산자·값」 줄을 그리고/또는로 묶어 규칙을 만든다 — 종류: 묶음(괄호), 문장형·트리형, 수식 | 토큰 필터 막대는 검색용 한 줄 | Carbon, Spectrum, SLDS, EUI |
+| 토큰 필터 막대 Filter bar (Property filter) | 웹 | 검색창 하나에 「상태: 실패」 같은 조건을 토큰으로 쌓아 거른다 — 종류: 그리고·또는, 자유 글자, 저장된 필터, 고정 조건, 자연어 | 상세검색은 펼친 폼 여러 칸 | Cloudscape, Polaris, PatternFly, Pajamas, Geist, EUI, iX, LeafyGreen |
+| 저장된 보기 Saved views (Variant management) | 웹 | 필터·열 설정을 이름 붙여 저장하고 다시 부른다 — 종류: 기본 보기, 공유, 수정됨(*) 표시 | 최근 검색어는 검색어만, 이건 화면 설정 전체 | Fiori |
+| 서식 편집기 Rich text editor | 웹 | 굵게·목록 등 서식 도구가 달린 편집 칸 — 종류: 도구 막대 위·아래, 미리보기 전환 | 텍스트 영역은 서식 없음 | SLDS, Primer |
+| 마크다운 편집기 Markdown editor | 웹 | 마크다운을 쓰고 미리보기로 바꿔 본다 — 종류: 높이 조절, 플러그인 | 서식 편집기는 보이는 대로 편집 | Primer, EUI |
+| 이미지 자르기 Image cropper | 웹 | 사진에서 남길 영역을 상자로 정한다 — 종류: 비율 고정, 회전·확대, 미리보기 | 파일 첨부는 고르기만 | Semi |
+| 이미지 칸 Image well | macOS | 이미지를 끌어 놓거나 붙여 넣는 미리보기 칸 | 파일 첨부는 목록, 이건 한 장 미리보기 | HIG |
+| 뉴스레터 구독 Newsletter signup | 웹 | 이메일 한 칸 + 구독 버튼을 묶은 띠 — 종류: 버튼형·입력형, 카드형 | 텍스트 필드+버튼과 달리 한 덩어리 위젯 | DSFR, Ágora |
+
+### 19-5. 누르는 것
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 툴바 Toolbar | 공통 | 지금 화면에서 쓰는 동작 버튼·토글을 한 줄로 모으고 넘치면 「…」로 접는다 — 종류: 붙박이·떠 있는, 가로·세로, 구분선, 크기 3단 | 앱 바는 제목·이동, 툴바는 동작 묶음 | M3, HIG, Fluent, Carbon, Fiori, Spectrum, Primer, SLDS, PatternFly, Italia, KoliBri, APG |
+| 버튼 그룹 Button group | 공통 | 관련 버튼을 정해진 간격·순서로 붙여 한 덩어리로 — 종류: 띄움·붙음, 가로·세로, 좁으면 세로 쌓기 | 세그먼트는 하나를 「고름」, 버튼 그룹은 각각 「실행」 | M3, Carbon, Spectrum, Atlassian, Ant, Primer, SLDS, Cloudscape, Polaris, Pajamas, USWDS, GOV.UK, DSFR, Italia, Ágora, TDesign, Semi, freee |
+| 토글 버튼 Toggle button | 공통 | 눌린 상태가 유지되는 버튼(굵게·필터 켜기) — 종류: 글자형·아이콘형, 눌림 글자 바꾸기, 혼합 상태 | 스위치는 설정값, 토글 버튼은 도구 상태 | M3, HIG, Fluent, Fiori, Spectrum, SLDS, Cloudscape, PatternFly, Polaris, BaseWeb, Blueprint, iX, Ágora, freee |
+| 메뉴 버튼 Menu button | 공통 | 누르면 동작 목록이 펼쳐지는 버튼(▾ 표시, 현재 값은 안 보임) — 종류: 글자·아이콘 | 셀렉트는 선택값 표시, 분할 버튼은 주 동작이 따로 | M3, HIG, Fluent, BaseWeb, Blueprint, iX |
+| 설명 붙은 버튼 Compound button | 웹 | 제목 아래 설명 한 줄이 붙은 큰 버튼 — 종류: 기본·주·테두리·조용한, 크기 3단 | 카드보다 단순, 리스트 항목이 아님 | Fluent |
+| 선택 작업 바 Bulk action bar | 웹 | 목록에서 여럿을 고르면 나타나 「N개 선택」과 일괄 버튼·전체 선택을 보여 준다 — 종류: 반전색·기본, 쪽 전체·모두 선택 | 툴바는 늘 있음, 이건 선택했을 때만 | Spectrum, Carbon, Ant, Polaris, Primer, PatternFly |
+| 복사 버튼 Copy button | 공통 | 값 옆 버튼으로 클립보드에 넣고 「복사됨」을 잠깐 보여 준다 — 종류: 아이콘만, 읽기 전용 칸 붙임, 글 속 | 공유는 다른 앱으로 보냄 | Carbon, Ant, Cloudscape, PatternFly, Pajamas, Geist, LeafyGreen, EUI, TDesign, Semi |
+| 공유 버튼 묶음 Share buttons | 웹 | 페이지를 SNS·메일·링크 복사로 퍼뜨리는 버튼 줄 — 종류: 쿠키 거부 시 비활성 | 공유 시트는 OS 창, 이건 페이지 안 버튼 | DSFR |
+| 페이지 도구 목록 Utility list | 웹 | 공유·인쇄·링크 복사 같은 페이지 동작 모음 — 종류: 가로·세로 | 유틸리티 메뉴(로그인 등 헤더 링크)와 다름 | NSW |
+| 일정에 추가 Add to calendar | 공통 | 행사 정보를 사용자 달력 앱에 넣는 버튼 묶음 | 일정 달력은 보여 주기, 이건 내보내기 | ECL |
+| 빠른 나가기 Quick exit | 웹 | 누르면(또는 Shift 3번) 즉시 무해한 사이트로 바꾸는 비상 고정 버튼 | 닫기·로그아웃이 아니라 위험에 처한 사용자 보호용 | GOV.UK, NSW |
+| 밀어서 확인 Slide to confirm | 모바일 | 손잡이를 끝까지 밀어야 실행되는 버튼(오조작 방지) | 컨펌 창 대신 쓰는 제스처 | BaseWeb |
+| 시간 제한 버튼 Timed button | 모바일 | 카운트다운이 끝나면 자동 실행되는 버튼 | 남은 시간은 표시만 | BaseWeb |
+| 측면 고정 도구 Sticky tool | 웹 | 화면 옆에 붙은 작은 세로 버튼 묶음(문의·맨 위로) — 종류: 위치 6곳, 사각·둥금 | FAB 는 버튼 하나 | TDesign |
+| 아래 섹션 이동 Scroll-to-section | 웹 | 누르면 지정한 아래 섹션으로 부드럽게 스크롤하는 화살표 버튼 | 건너뛰기 링크는 키보드용 숨김 링크 | Italia |
+| 저장 막대 Save bar | 웹 | 바꾼 것이 생기면 나타나 저장·버리기를 고정해 준다 — 종류: 떠나기 확인 | 하단 고정 버튼은 늘 보임 | Polaris, SLDS |
+| 하단 도구 막대 Utility bar | 웹 | 화면 아래 고정 도구 버튼, 누르면 작은 패널이 튀어나옴 | 하단 탭 바는 이동용 | SLDS |
+| 공공 통합 로그인 버튼 Federated sign-in | 웹 | 정부 인증 수단으로 로그인하는 정해진 모양 버튼 — 종류: 일반·강화 인증·기관 직원용 | 소셜 로그인과 달리 모양을 바꿀 수 없음 | DSFR, GOV.UK |
+
+### 19-6. 이동·구조
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 내비게이션 레일 Navigation rail | 공통 | 화면 옆에 아이콘 위주로 서 있는 좁은 세로 메뉴 — 종류: 접힘·펼침, FAB 포함, 오른쪽 | 사이드 내비는 넓은 글자 목록, 하단 탭 바의 큰 화면판 | M3, Ágora |
+| 하위 메뉴 줄 Sub navigation | 웹 | 메인 메뉴 아래 붙는 2단 가로 링크 줄(탭 모양) — 종류: 현재 항목 표시 | 탭은 같은 화면 내용 전환, 이건 페이지 이동 | SGDS, DSFR |
+| 뒤로 링크 Back link | 웹 | 신청 화면 왼쪽 위에 두는 「‹ 뒤로」 글 링크 — 종류: 링크·버튼, 어두운 배경용 | 브레드크럼은 사이트 위치, 이건 직전 화면 | GOV.UK, Italia |
+| 페이지 머리 Page header | 웹 | 그 쪽의 제목·경로·주요 버튼·요약 정보를 모은 머리 영역 — 종류: 스크롤 시 접힘, 탭 결합, 지표 포함, 뒤로 링크 | 사이트 헤더는 모든 쪽 공통, 이건 쪽마다 | Carbon, Atlassian, Fiori, Primer, SLDS, Cloudscape, Polaris, PatternFly, EUI, iX, LeafyGreen, ECL, SGDS, SmartHR, freee |
+| 앱 전환기 App switcher | 웹 | 와플 아이콘으로 여는 제품·앱 격자 — 종류: 즐겨찾기, 검색, 현재 앱 표시 | 메가 메뉴는 한 사이트 안 메뉴 | Carbon, Fiori, SLDS, PatternFly, EUI, iX |
+| 사용자 메뉴 User menu | 웹 | 헤더의 내 사진·이름을 누르면 계정·설정·로그아웃이 나오는 판 — 종류: 여러 계정 전환 | 유틸리티 링크보다 계정 중심 | Carbon, Fiori, GOV.UK, DSFR |
+| 작업 범위 선택기 Context selector | 웹 | 계정·프로젝트·지역 등 지금 다루는 범위를 바꾼다 — 종류: 검색, 즐겨찾기 | 언어 변경과 위치는 비슷하나 데이터 범위가 바뀜 | Cloudscape, PatternFly |
+| 메뉴 막대 Menu bar | 데스크톱 | 「파일·편집·보기」처럼 가로 메뉴 줄, 항목마다 하위 메뉴 — 종류: 체크·라디오 항목 | 사이트 GNB 와 겉은 같지만 앱 명령용 | HIG, APG |
+| 트리 Tree view | 공통 | 폴더처럼 접고 펴는 여러 단계 계층 목록 — 종류: 파일 트리, 내비 트리, 체크박스, 연결선, 끌어 옮기기, 지연 로드 | 트리 그리드는 열 있는 표, 아코디언은 한 단계 | Fluent, HIG, Carbon, Ant, Fiori, Spectrum, SLDS, Cloudscape, Primer, Pajamas, PatternFly, BaseWeb, Blueprint, EUI, iX, Geist, TDesign, Semi, KoliBri, APG |
+| 열 탐색 Miller columns | 데스크톱 | 고를 때마다 오른쪽에 다음 단계 열이 생기는 본문 탐색 — 종류: 마지막 열 미리보기 | 단계 선택은 입력용 팝업, 트리는 들여쓰기 | HIG, Spectrum, SmartHR |
+| 패널 쌓기 Panel stack | 웹 | 한 영역 안에서 다음 패널로 밀고 들어가고 「‹」로 나온다 | 푸시 전환은 화면 전체, 이건 영역 안 | Blueprint, EUI |
+| 넘침 목록 Overflow list | 웹 | 폭이 모자라면 덜 중요한 항목부터 「+3」·「…」로 접는다 — 종류: 앞·뒤 접기, 우선순위, 스크롤형 | 케밥 메뉴는 늘 숨김, 이건 폭에 따라 | Fluent, Blueprint, Semi |
+| 할 일 목록 Task list | 웹 | 긴 신청을 여러 일로 나누고 각 일의 상태를 보여 준다 — 종류: 상태 태그, 묶음 | 단계 표시는 순서대로, 이건 순서 자유 | GOV.UK |
+| 마법사 Wizard | 웹 | 단계 목록 + 단계별 폼 + 이전·다음으로 긴 입력을 나눈다 — 종류: 선택 단계, 검토 단계, 모달 안 | 단계 표시는 표시 부품, 마법사는 흐름 전체 | Carbon, Ant, Fiori, Cloudscape, PatternFly, Pajamas |
+| 설정 가이드 Setup guide | 웹 | 처음 할 일을 체크 목록 + 진행률로 보여 준다 — 종류: 펼침 단계, 완료 체크, 닫기 | 온보딩은 소개 슬라이드 | SLDS, Polaris, Cloudscape |
+| 진행 경로 막대 Path (stage bar) | 웹 | 단계 이름이 화살표 막대로 이어지고 눌러 단계를 바꾼다 — 종류: 코칭 영역 | 단계 표시는 읽기용 | SLDS, Pajamas |
+| 이동 타일 Tile | 웹 | 그림 + 짧은 제목이 통째로 눌려 다른 쪽으로 보내는 상자 — 종류: 가로·세로, 1·2·4장 | 카드는 내용 미리보기, 타일은 이동 입구 | DSFR, freee |
+| 아이콘 격자 메뉴 Grid menu | 모바일 | 아이콘+이름 칸을 격자로 깐 바로가기 메뉴 — 종류: 열 수, 배지, 가로 스크롤 | 카드 그리드는 콘텐츠, 이건 메뉴 | TDesign |
+| 세로 분류 탭 Category sidebar | 모바일 | 왼쪽 세로 분류를 누르면 오른쪽 목록이 바뀐다(쇼핑 분류) — 종류: 연동 스크롤 | LNB 는 페이지 이동, 이건 한 화면 안 전환 | TDesign |
+| 색인 Index (A–Z) | 공통 | 글자 색인을 눌러 목록·용어집의 그 위치로 점프 — 종류: 옆 세로 색인, 가로 글자 줄 | 쪽 나누기는 번호 | TDesign, Ágora |
+| 범주 트리 필터 Category filter | 웹 | 여러 단계 범주를 펼쳐 고르는 목록형 필터 | 상세검색은 여러 조건 | ECL |
+| 결과 바 Results bar | 웹 | 결과 수 + 정렬 선택을 목록 위 한 줄로 | 정렬 셀렉트는 컨트롤 하나 | NSW |
+| 소셜 링크 Social media follow | 웹 | 기관 SNS 계정 아이콘 링크 묶음 — 종류: 뉴스레터와 함께 | 공유는 이 쪽을 퍼뜨림, 이건 계정 팔로 | ECL, DSFR |
+| 언어 선택 첫 화면 Language splash page | 웹 | 들어오자마자 언어부터 고르게 하는 전용 화면 | 앱 스플래시(로딩 그림)와 다름 | ECL |
+
+### 19-7. 데이터 보여주기
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 댓글 Comment | 공통 | 아바타·작성자·시간·본문·답글·수정이 있는 댓글 한 건 — 종류: 중첩 답글, 편집됨·저장 중·오류 | 채팅 말풍선과 달리 문서 아래 토론 | Atlassian, EUI, TDesign |
+| 활동 피드 Activity feed | 웹 | 사람 글과 시스템 이벤트를 시간순으로 쌓은 목록 — 종류: 아바타 축, 상태색 띠, 첨부·답글 | 타임라인보다 항목마다 동작·상태가 있음 | SLDS, EUI, iX |
+| 퍼소나 Persona | 웹 | 아바타 + 이름 + 직함 등 1~3줄을 묶은 사람 표시 — 종류: 글 위치, 크기, 상태 점만 | 아바타는 사진만 | Fluent |
+| 아바타 그룹 Avatar group | 공통 | 여러 사람 아바타를 겹쳐 묶고 넘치면 「+N」 — 종류: 겹침·나열·한 원 안 나눔 | 단일 아바타와 다름 | Fluent |
+| 사람 칩 Person chip | 웹 | 얼굴·이름을 칩으로 보이고 ✕로 뺀다 | 칩 태그는 글자만 | Semi, freee |
+| 엔터티 행 Entity row | 웹 | 리소스 하나를 아이콘·이름·메타·동작으로 보여 주는 한 줄 — 종류: 체크박스, 스켈레톤, 태그 | 리스트 항목보다 메타·동작이 많음 | Blueprint, Geist |
+| 아이콘 타일 Icon tile | 웹 | 둥근 사각 안 아이콘으로 문서·작업 같은 종류를 표시 — 종류: 크기, 색, 진한·연한 | 아바타는 사람, 타일은 사물·유형 | Atlassian |
+| 날짜 라벨 Date label | 웹 | 마감일 같은 날짜를 상태색과 함께 작게 보여 준다 — 종류: 중립·경고·위험 | 상태 배지에 날짜가 붙은 꼴 | Atlassian |
+| 날짜 블록 Date block | 웹 | 일·월을 달력 종이처럼 굵게 쌓은 날짜 하나 — 종류: 진행 중·지남·취소 | 일정 달력은 달 전체 | ECL |
+| 시간 표시 Timestamp (Relative time) | 공통 | 「3분 전」이나 정해진 형식 날짜를 보여 주고 툴팁에 정확한 시각 — 종류: 상대·절대, 짧게, 시간대 | 데이트 피커는 입력 | Primer, Cloudscape, PatternFly, Geist, LeafyGreen, SmartHR |
+| 말줄임 Truncate | 공통 | 넘치는 글을 …로 자르고 전체는 툴팁이나 「더 보기」로 — 종류: 끝·가운데·앞, 줄 수, 제자리 펼침 | 더보기는 목록 추가 로드, 이건 글 한 덩어리 | Carbon, Ant, Fiori, Primer, Cloudscape, PatternFly, Blueprint, Geist, EUI, TDesign, Semi, SmartHR, freee |
+| 상태 카드 Status card | 웹 | 신청 건 진행 상태를 아이콘·상태 알약과 함께 보여 주는 카드 | 상태 배지는 표시만, 카드는 건 단위 요약+링크 | Ágora |
+| 카탈로그 보기 Catalog view | 웹 | 앱·서비스를 타일 격자 + 왼쪽 필터로 보여 준다 | 상품 카드 그리드와 비슷하나 업무 도구 목록 | PatternFly |
+| 책 표지 카드 Book cover card | 웹 | 문서·가이드를 입체 책 표지처럼 보여 주는 카드 | 일반 카드보다 장식적 | Geist |
+| 갤러리 Gallery | 공통 | 사진 여러 장을 격자나 「큰 그림 + 썸네일 줄」로 보이고 눌러 크게 본다 — 종류: 격자·모자이크, 썸네일 줄, 전체 화면 | 이미지 슬라이더는 한 장씩, 갤러리는 전체를 먼저 | Fiori, ECL, Italia |
+| 동영상 재생기 Video player | 공통 | 재생·자막·장(chapter)·배속을 갖춘 영상 영역 — 종류: 자막·해설 트랙, 외부 영상 동의 덮개, 조작부 없음 | 이미지·캡션과 달리 재생 조작이 있음 | ECL, Italia, Geist, Semi |
+| 오디오 재생기 Audio player | 웹 | 소리 파일 재생 막대 | 음성 듣기(TTS)는 글을 읽어 줌 | Semi |
+| 대본 펼치기 Transcription | 웹 | 영상·음성 아래 전체 대본을 펼치거나 창으로 본다 — 종류: 펼침형, 모달형 | 디스클로저의 미디어 전용판 | DSFR |
+| 내려받기 파일 항목 File download | 웹 | 파일 이름·형식·크기·번역본을 보여 주고 내려받게 하는 줄 | 파일 첨부는 올리기, 이건 내리기 | ECL |
+| 출처 표기 Source credit | 웹 | 표·그림·인용 아래 출처를 정해진 모양으로 | 캡션은 설명, 출처는 근거 | ECL |
+| 페이지 요약문 Lead | 웹 | 제목 아래 핵심을 한두 문장 큰 글자로 | 본문 첫 문단과 달리 키운 요약 | ECL |
+| 페이지 정보·수정일 Page information | 웹 | 쪽 아래에 최종 수정일·버전·담당을 표시 | 효력 상실 표시는 무효 경고 | GCDS, ECL |
+| 아이콘 목록 Icon list | 웹 | 항목마다 앞에 의미 아이콘·그림·번호를 단 목록 — 종류: 크기 3단, 가로·세로 | 텍스트 목록은 글머리 기호만 | USWDS, SGDS, ECL |
+| 용어 풀이 Inline definition | 웹 | 점선 밑줄 용어·약어에 올리면 뜻이 뜬다 | 툴팁의 본문 속 용어 전용판 | LeafyGreen, KoliBri |
+| 단축키 표시 Keyboard key (Kbd) | 웹 | 단축키를 키캡 모양 글자로 보여 준다 — 종류: 조합(⌘+K), 작게 | 버튼 아님(누를 수 없음) | Primer, Polaris, Pajamas, Geist, Semi |
+| QR 코드 QR code | 공통 | 값을 QR 그림으로 — 종류: 가운데 아이콘, 만료·로딩 상태, 내려받기 | 바코드 스캐너는 읽기 | Ant, TDesign |
+| 선 차트 Line chart | 공통 | 시간에 따른 변화를 선으로 — 종류: 여러 선, 임계선, 확대 | 스파크라인은 축 없음 | Cloudscape, PatternFly, Pajamas |
+| 영역 차트 Area chart | 공통 | 선 아래를 채운 누적량 — 종류: 쌓기 | 선 차트는 채움 없음 | Cloudscape, PatternFly, Pajamas |
+| 산점도 Scatter chart | 공통 | 점으로 두 값의 관계 | — | PatternFly, Pajamas |
+| 불릿 차트 Bullet chart | 공통 | 목표 대비 실적을 막대 하나와 구간 띠로 | 게이지는 원형 | PatternFly |
+| 특수 차트 Box plot·Sankey·Threshold | 공통 | 분포(상자 수염)·흐름(생키)·임계선 강조 차트 | — | PatternFly |
+| 차트 범례·툴팁 Chart legend·tooltip | 공통 | 계열 이름표와 값 풍선 — 종류: 위치, 눌러 계열 끄기 | 일반 툴팁은 설명 글 | PatternFly, Cloudscape |
+| 파이프라인 Pipeline | 웹 | 처리 단계를 화살표로 이은 칸·상태 아이콘 줄 — 종류: 축약형, 넘치면 개수로 접기 | 단계 표시는 진행 상태, 이건 구조 나열 | LeafyGreen, Pajamas |
+| 관계도 Topology (Graph canvas) | 웹 | 노드·연결선 그래프를 확대·이동·미니맵으로 본다 | 간트·칸반과 다름 | PatternFly, Pajamas |
+| 지도 Map | 공통 | 위치를 지도에 표시 — 종류: 단일·여러 마커, 경로 라벨, 내 위치 점 | 12-5 지도 절은 패턴, 이건 부품 | SLDS, BaseWeb |
+| 스프레드시트 표 Spreadsheet table | 웹 | 열 글자·행 번호가 붙은 시트 모양 표 | 데이터 그리드와 달리 파일 내용 보기용 | SmartHR |
+| 퀴즈·투표 Quiz / Poll | 웹 | 답하면 바로 정답·결과를 보여 주는 블록 — 종류: 정답 공개형·투표형 | 설문 폼과 달리 즉시 결과 | ECL, Ágora |
+
+### 19-8. 화면 배치
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 레이아웃 격자 Layout grid | 웹 | 12·24칸 행·열로 화면을 나누는 틀 — 종류: 간격, 오프셋, 반응형 열 수 | 카드 그리드는 결과물, 이건 틀 | Carbon, Ant, Atlassian, Polaris, PatternFly, Cloudscape, TDesign, Semi, freee |
+| 쌓기 틀 Stack | 웹 | 자식 사이 간격·방향만 정하는 보이지 않는 상자 — 종류: 가로·세로, 줄바꿈, 정렬, 음수 여백 | 카드 그리드는 2차원 격자, 스택은 1차원 줄 | Atlassian, Carbon, Ant, Primer, Polaris, Cloudscape, PatternFly, TDesign, Semi, SmartHR, freee, OpenUI |
+| 비율 상자 Aspect ratio box | 공통 | 폭이 바뀌어도 가로세로 비율을 지키는 틀 | 썸네일 크기 규칙의 바탕 | Carbon, BaseWeb, EUI |
+| 크기 조절 패널 Resizable panels | 웹 | 경계선(분할 막대)을 끌거나 화살표 키로 영역 크기를 바꾼다 — 종류: 가로·세로, 접기, 최소 크기 | 스플릿 화면은 고정 배치 | Semi, EUI, LeafyGreen, iX, APG |
+| 묶음 상자 Group box | 공통 | 제목 달린 테두리·배경 상자로 관련 설정을 묶는다 | 카드는 독립 항목, 이건 구획 | HIG, SmartHR |
+| 설정 묶음 카드 Settings section | 웹 | 제목·설명·입력·하단 저장 줄을 카드 하나로 묶은 설정 단위 — 종류: 위험 동작형, 바닥 없음 | 폼 전체가 아니라 설정 한 덩어리 | Geist, LeafyGreen, iX |
+| 구성형 대시보드 판 Configurable dashboard | 웹 | 위젯을 끌어 놓고 크기를 바꾸는 판 — 종류: 위젯 팔레트, 키보드 이동 | 대시보드 레이아웃은 고정 | Cloudscape |
+| 섹션 띠 Section band | 웹 | 쪽을 배경색·배경 이미지 띠로 나누는 큰 구획 — 종류: 옅은·주색·반전 | 구분선은 선 한 줄 | Italia, NSW |
+| 콘텐츠 블록 Content block | 웹 | 제목·짧은 글·링크 목록으로 된 테두리 없는 소개 묶음 | 카드는 상자·누르는 단위 | NSW, ECL |
+| 글+미디어 블록 Text and media | 웹 | 한쪽 사진·영상, 다른 쪽 제목·글·버튼을 나란히 — 종류: 미디어 좌·우, 강조형 | 스플릿 화면은 화면 분할, 이건 본문 속 블록 | ECL, SGDS |
+| 히어로 검색 Hero search | 웹 | 첫 화면 큰 띠 안에 검색창을 크게 — 종류: 밝은·어두운, 가운데·왼쪽 | 검색창 자체가 아니라 히어로와 결합한 배치 | NSW, ECL |
+| 브랜드 띠 Brand band | 웹 | 쪽 위 장식용 배경 띠 | 히어로는 내용 영역 | SLDS |
+| 고정 요소 Affix (Sticky) | 웹 | 스크롤해도 위·아래에 붙어 있는 아무 블록 | 스티키 헤더는 머리글 전용 | Italia |
+| 스크롤 영역 Scroll area | 웹 | 화면 일부만 따로 스크롤되게 한다 — 종류: 가로·세로·양쪽 | 가로 스크롤 목록은 콘텐츠 형식 | SmartHR, freee |
+| 랜드마크 Landmarks | 웹 | 머리·본문·메뉴·보조·바닥·검색 구역에 이름을 붙여 보조기기가 건너뛰게 한다 — 종류: banner·main·navigation·complementary·contentinfo | 건너뛰기 링크는 한 곳으로 가는 링크 하나 | APG, SmartHR |
+
+### 19-9. 화면 상태
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 오래된 데이터 경고 Stale data warning | 웹 | 보이는 데이터가 최신이 아닐 수 있음을 알리고 새로고침을 권한다 | 오프라인은 연결 끊김 | PatternFly, Primer |
+| 점검·없는 쪽 Maintenance / 404 | 웹 | 점검 중·쪽 없음·서비스 불가 전용 화면 | 오류 상태는 화면 안 일부 | PatternFly |
+| 기능 잠금 안내 Feature wall | 웹 | 유료·미활성 기능 자리에 소개와 시작 버튼 — 종류: 카드·아이콘·이미지형 | 빈 상태는 데이터 없음, 이건 기능 잠김 | LeafyGreen |
+| 로그인 화면 Login page | 웹 | 로그인 폼·소셜 로그인·하단 링크를 가진 화면 틀 | 12-4 는 인증 방식 목록 | PatternFly |
+
+### 19-10. 움직임
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 스크롤 그림자 Scroll shadow | 공통 | 더 스크롤할 내용이 있으면 가장자리를 흐리게 덮는다 — 종류: 위·아래·좌·우, 부드러운·딱딱한 | 스크롤 진행 바는 위치, 이건 「더 있음」 신호 | Carbon, HIG |
+| 로티 재생 Lottie | 웹 | 로티 애니메이션 파일을 재생·정지 | 움직임 규칙이 아니라 재생 부품 | Semi |
+
+### 19-11. 아이콘·제스처·OS 화면
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 끌어 순서 바꾸기 Reorderable list (Drag and drop) | 공통 | 손잡이를 끌면 놓일 자리를 선으로 보여 주고 순서를 바꾼다 — 종류: 목록 간 이동, 키보드 「이동」 메뉴 대체 | 스와이프 액션은 줄 밀기 | Ant, Atlassian, Fiori, Spectrum, BaseWeb, EUI, iX |
+| 끌어 옮기기 Drag move | 웹 | 요소를 마우스로 끌어 자유 위치로 옮긴다 — 종류: 범위 제한, 손잡이 지정 | 순서 바꾸기는 목록 안 | Semi |
+| 홈 화면 빠른 동작 Home Screen quick actions | iOS | 앱 아이콘을 길게 눌러 바로 가는 동작 목록 | 앱 안 컨텍스트 메뉴와 다름 | HIG |
+| 앱 단축어 App Shortcuts | iOS | 음성 비서·검색에서 앱 기능을 바로 실행 | 딥 링크와 달리 음성·검색 진입 | HIG |
+| 결과 스니펫 Snippet | iOS | 단축어 실행 결과를 보여 주는 작은 카드 | 위젯은 상시, 스니펫은 실행 직후 | HIG |
+| 제어 센터 컨트롤 Control | iOS | 제어 센터·잠금 화면에 놓는 앱 버튼·토글 | 위젯보다 단순한 단일 동작 | HIG |
+| 상태 표시줄 Status bar | 모바일 | 화면 맨 위 시각·배터리 영역 — 종류: 밝은·어두운 글자, 숨김 | 앱 바와 다름(앱은 색만 맞춤) | HIG |
+| 독 메뉴 Dock menu | macOS | 독 아이콘을 우클릭하면 뜨는 앱 바로가기 메뉴 | 컨텍스트 메뉴와 같은 모양, 위치가 독 | HIG |
+| 웹 뷰 Web view | 모바일 | 앱 안에 웹 쪽을 띄우는 영역 | 외부 사이트 표시는 링크 표시 | HIG |
+| 컴플리케이션 Complication | 기타(watchOS) | 시계 화면에 붙는 작은 정보 조각 — 종류: 원형·모서리·인라인·사각 | 위젯의 시계판 | HIG |
+| 시계 화면 Watch face | 기타(watchOS) | 앱이 시계 화면 구성을 만들어 공유 | — | HIG |
+| 활동 링 Activity ring | iOS | 움직이기·운동·서기 목표를 겹친 세 원으로 | 원형 진행은 작업 진행 | HIG |
+| 록업 Lockup | 기타(tvOS) | 이미지 + 글자를 한 덩어리로 리모컨 포커스 이동 — 종류: 카드·포스터·모노그램 | 카드와 비슷하나 포커스 전제 | HIG |
+| 상단 선반 Top Shelf | 기타(tvOS) | TV 홈 맨 윗줄에 앱 콘텐츠를 크게 | 캐러셀의 TV 홈판 | HIG |
+| 오너먼트 Ornament | 기타(visionOS) | 창 가장자리 밖에 떠서 붙는 컨트롤 묶음 | 툴바와 비슷하나 창 밖 공간 | HIG |
+| 응시 스크롤 Look to scroll | 기타(visionOS) | 눈길을 가장자리에 두면 스크롤 | — | HIG |
+| 앱 스토어 배지 App store badge | 웹 | 앱 내려받기 공식 배지 | — | freee |
+| 로고 Logo | 웹 | 브랜드 표식을 크기·색 규칙대로 — 종류: 글자·기호·조합, 검정·흰색 | 운영기관 식별자는 공공기관 표시 | Atlassian, SmartHR |
+
+### 19-12. 모양·스타일
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 아이콘 Icon | 공통 | 정해진 아이콘 세트를 크기 단계·색으로 쓰는 부품, 장식이면 숨기고 의미면 대체 글 — 종류: 크기 단계, 글자 크기 연동, 반전 | 12-1 은 뜻 구분, 이건 부품 규격 | USWDS, DSFR, KoliBri, GCDS, SGDS, ECL, Ágora, OpenUI |
+| 글자 스타일 Text (Prose) | 공통 | 본문·캡션·강조 글을 정해진 단계로만, 긴 글 블록엔 줄 길이·간격을 한 번에 — 종류: 크기 단계, 굵기, 줄 길이 | 제목 계층은 h1~h6 구조 | USWDS, TDesign, Semi, SmartHR, freee, OpenUI |
+| 워터마크 Watermark | 공통 | 화면 위에 사용자명·로고를 흐리게 반복해 깐다(유출 억제) — 종류: 글자·이미지, 여러 줄 | 배경 이미지와 달리 지우기 어렵게 함 | Ant, TDesign |
+| 장식 그래픽 Decorative graphics | 웹 | 브랜드 느낌을 주는 손그림·선 장식 | 일러스트는 내용 전달 | NSW, Ágora |
+| 기기 틀 Device frame | 웹 | 스크린샷을 브라우저·휴대폰 틀에 넣어 보여 준다 | 이미지·캡션과 달리 장식 틀 | Geist |
+| 화면낭독 전용 글 Visually hidden | 웹 | 눈엔 안 보이고 화면낭독기만 읽는 글 | display:none 은 낭독도 안 됨 | Atlassian, GCDS, ECL, SmartHR, freee |
+| 전역 설정 Config provider | 공통 | 언어·기본값을 화면 전체 부품에 한 번에 준다 | 화면 요소가 아님 | TDesign, Semi |
+
+### 19-13. 전문 도구·AI 화면
+
+| 이름 | 플랫폼 | 이런 것 | 헷갈리는 것과 차이 | 출처 |
+|---|---|---|---|---|
+| 코드 블록 Code block | 웹 | 코드·명령을 고정폭 글꼴, 문법 색, 줄 번호, 복사 버튼으로 — 종류: 글 속 코드, 한 줄 명령($), 여러 줄 펼침, 추가·삭제 줄, 비밀값 가림 | 인용 블록은 사람 말 | Carbon, Atlassian, Cloudscape, PatternFly, Pajamas, Geist, LeafyGreen, EUI, Semi |
+| 코드 편집기 Code editor | 웹 | 화면 안에서 코드를 직접 고치는 편집 칸 — 종류: 언어 선택, 오류 표시, 읽기 전용 | 코드 블록은 읽기 전용 | Cloudscape, PatternFly, LeafyGreen |
+| 로그 보기 Log viewer | 웹 | 긴 로그를 줄 번호·검색·실시간 따라가기로 | 코드 블록은 짧은 조각 | PatternFly |
+| JSON 보기 JSON viewer | 웹 | JSON 을 들여쓰기·접기로 읽는다 — 종류: 검색, 줄바꿈 | 코드 블록과 달리 노드 접기 | Geist, Semi |
+| 글 차이 비교 Text diff | 웹 | 두 글의 추가·삭제를 색으로 비교 | — | Geist, EUI |
+| 마크다운 표시 Markdown render | 웹 | 마크다운 글을 화면 요소로 바꿔 보여 준다 | 마크다운 편집기는 입력 | TDesign, Semi |
+| 대화 말풍선 Chat message | 공통 | 사람·AI 메시지를 말풍선으로 — 종류: 보냄·받음, 연속, 첨부, 전송 실패, 근거 표시 | 12-6 은 AI 채팅 기능 목록, 이건 메시지 부품 | Carbon, SLDS, Cloudscape, PatternFly, iX, LeafyGreen, TDesign, Semi |
+| 프롬프트 입력창 Prompt input | 공통 | 지시문을 쓰고 보내는 입력 막대(보내기·중지·첨부) — 종류: 자동 높이, / 바로가기 메뉴, 모델 설정 | 검색창은 검색어, 텍스트 영역은 폼 입력 | Carbon, Fiori, SLDS, Cloudscape, PatternFly, iX, TDesign, Semi |
+| 첨부 파일 카드 Attachment card | 웹 | 올린 파일을 작은 카드로 — 종류: 기본·올리는 중·실패 | 파일 첨부 목록과 비슷, 대화 안 표시 | TDesign, iX |
+| AI 표시 라벨 AI label | 공통 | AI 가 만든 값임을 알리는 작은 표식, 누르면 근거 — 종류: 크기, 설명 팝오버, 원래 값 되돌리기 | AI 고지는 문서 전체, 라벨은 칸·카드 단위 | Carbon, Atlassian, Fiori |
+| AI 스타일 변형 AI presence style | 공통 | 기존 부품에 AI 전용 테두리·배경을 입힌다 — 종류: 켜짐·꺼짐 | 별도 부품이 아니라 공통 변형 | Carbon |
+| 생성 테두리 Generative border | 웹 | 테두리를 따라 빛줄기가 도는 AI 영역 강조 — 종류: 올렸을 때만, 속도·굵기 | 포커스 링·오류 테두리를 대신하면 안 됨 | Atlassian, Ant |
+| AI 작성 도우미 AI writing assistant | 웹 | 입력칸 안에서 다듬기·요약을 고르고 버전을 넘겨 본다 | 프롬프트 입력은 대화, 이건 칸 내용 개선 | Fiori |
+| AI 작업 사이드바 AI sidebar | 웹 | AI 대화 옆에 참조·코드·파일을 여는 패널 | 일반 사이드 패널과 달리 AI 전용 구획 | Semi |
+
+## 20. 배리에이션 — 같은 이름, 여러 모양
+
+사전에 이미 있는 요소를 세계 디자인 시스템 37곳과 표준(APG·Open UI)이 **어떤 종류로 나누는지** 모은 표. 「버튼은 테두리형, 크기는 작게」처럼 배리에이션 이름으로 지시하면 결과가 정확해진다. 괄호는 그 배리에이션을 가진 시스템 약칭이며, 약칭 풀이는 [출처](#sources) 탭에 있다. 「주의」는 시스템마다 규칙이 반대이거나 같은 이름이 다른 뜻인 경우다.
+
+### 20-1. 겹쳐 뜨는 것 (Overlay)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 모달 Modal (대화상자 Dialog) | **종류** 기본·안내형(Carbon, Spectrum 외 4) · 확인·거래형(Carbon, NSW 외 3) · 위험형(Carbon, Atlassian 외 3) · 상태색(정보·성공·경고·오류)(Fiori, TDesign 외 2) · 폼 포함형(SmartHR, Italia 외 3) · 여러 단계형(Carbon, Blueprint 외 3) · 비모달·모드리스(TDesign, SmartHR 외 6) · 강제 선택형(닫기 없음)(USWDS, NSW) · 커버 이미지·삽화형(Spectrum, TDesign 외 2) · 마케팅형(LeafyGreen) · 짧은 팝업·팝컨펌(Ágora, Italia) · 링크 목록형(Italia) · 날짜 선택 대화상자(APG) · 모서리 대화상자·프롬프트(OpenUI) · 토글 대화상자(freee) · 머리·바닥 없음(SLDS, PatternFly) / **크기** 소·중·대(Carbon, Atlassian 외 15) · 특대·XXL(Cloudscape, SmartHR 외 2) · 전체화면(M3, Semi 외 7) · 자동·임의 폭(BaseWeb, PatternFly 외 3) · 높이 small·large·auto(Primer) · 안쪽 여백 없음(Polaris, Geist) / **상태** 로딩·비동기 확인(Ant, TDesign 외 1) · 확인 버튼 비활성(Geist) / **배치** 가운데·위쪽(TDesign, Cloudscape 외 3) · 좌·우 측면(Primer, Italia) · 모서리 7곳(BaseWeb) · 좁은 화면에서 아래·시트로 전환(Primer, Geist 외 2) · iOS 높이 단계·손잡이(HIG) / **특수 용도** 본문 스크롤 안쪽·바깥(Atlassian, Ágora 외 4) · 고정 머리·바닥(Geist) · 드래그 이동(TDesign, Semi 외 1) · 크기 조절(Fiori) · 함수·훅 호출형(Ant, Semi 외 2) · 중첩 모달(BaseWeb) · 애니메이션 없음(Italia, PatternFly) · 밝은·어두운 배경(NSW) · 버튼 가로·세로 배치(TDesign) · 하단 버튼 꽉 채움(Semi) · 도움말·머리 동작 버튼(PatternFly, Cloudscape) · AI presence(Carbon) | Dialog(M3, Fluent 외 다수) · Modale(DSFR, Italia) · Sheet(HIG) · Modal dialog(Atlassian, Serendie) · Standard dialog(Spectrum) · ActionDialog·FormDialog·MessageDialog(SmartHR) · TaskDialog(freee) · ComposedModal(Carbon) · Popup Dialog(Ágora) · Overlay2(Blueprint) | GOV.UK 는 모달 없음(한 페이지 한 질문). 동시 2개·중첩 금지(SmartHR, HIG, Fluent) ↔ BaseWeb 은 중첩 지원. Ant 정적 함수는 테마 미반영이라 훅 권장. Polaris 레거시 React Modal 폐기. SLDS 머리·바닥 둘 다 없는 형태 비권장. Fluent 는 Dialog=짧은 결정·Modal=긴 내용으로 구분, Ágora 는 3개로 나눔. HIG 시트는 iOS 만 비모달 가능. Spectrum 커버 이미지가 있으면 닫기 버튼 없음. APG: 포커스 가둠·Esc 닫기·연 버튼으로 복귀 |
+| 컨펌 Confirm | **종류** 모달형(Ant, Primer 외 3) · 말풍선·팝 확인(Ant, Italia) · 위험·파괴적(Carbon, Spectrum 외 6) · 이름 입력 확인(Carbon, Cloudscape 외 2) · 체크박스 확인(SmartHR, PatternFly) · 단순 확인(Cloudscape, EUI) · 단건·일괄 분리(EUI) · 되돌릴 수 있음 표시(Geist) · 작업창 위 겹침(freee) · 삭제 대화상자 패턴(SmartHR) / **크기** small~xlarge(Primer) / **상태** 로딩·비동기 닫기(Ant, Geist) · 오류 표시(Geist) / **배치** 12방향 위치(Ant) · 트리거 옆(Italia, Ant) / **특수 용도** 버튼 역할 일반·기본·취소·파괴(HIG, Primer) · 초기 포커스 지정(Primer, APG) · 아이콘 교체(Ant) · 훅 한 줄 호출(Primer) · 위험 단계 3단(PatternFly, Cloudscape) | Popconfirm(Ant) · Modal.confirm(Ant) · Danger modal(Carbon) · Alert dialog(Spectrum, APG) · ConfirmationDialog(Primer) · Warning modal(PatternFly) · Confirmation Modal(LeafyGreen) · Destructive Action Modal(Geist) · Confirm modal(EUI) · Message modal(iX) · MessageDialogConfirm(freee) | 가벼운 확인=말풍선, 무거운 확인=모달(Ant). SmartHR 은 삭제 확인과 취소 확인 구성을 분리. HIG: 파괴 동작에 기본 역할(Return) 금지. APG 첫 포커스는 가장 덜 파괴적인 버튼 ↔ Primer 는 확인·취소 중 선택 가능. EUI 머리말·버튼에 같은 동사, Fluent 버튼은 질문에 답하는 동사 |
+| 알럿 Alert | **종류** 정보(Spectrum, Fiori 외 5) · 성공(Fiori, Ant 외 3) · 경고(Spectrum, Fiori 외 5) · 오류·위험(Spectrum, Fiori 외 5) · 파괴적(Spectrum, HIG) · 확인·질문(Spectrum, iX 외 1) · 오프라인(SLDS) · 텍스트 필드 포함(HIG) · 다시 묻지 않기(HIG) · 아이콘·부가 뷰(HIG) / **상태** 확인 중 로딩(Blueprint) / **특수 용도** 버튼 1개 고정(Ant) · 취소 버튼 유무(Blueprint) · Esc·바깥 클릭 닫기 여부(Blueprint) · 닫기 없이 응답 강제(SLDS) · 머리 색 테마(SLDS) · 제목 아이콘(PatternFly) | Alert dialog(Spectrum, APG) · MessageBox(Fiori) · Modal.info 등(Ant) · Prompt(SLDS) · Message modal(iX) · Basic dialog(M3) · Dialog alert(Fluent) | APG 의 Alert 는 다른 개념(창이 아닌 화면 안 문구), 우리 알럿은 Alert Dialog 쪽(확인 필요). 자동으로 사라지게 하지 말 것. Fiori 는 MessageBox 단독 없이 Dialog state 로 구현(확인 필요). HIG: 스크롤 금지, 버튼 설명 문구 금지. Fluent: 손실 위험에만. Spectrum: 제목 필수, 버튼 1개 이상 |
+| 바텀시트 Bottom sheet | **종류** 표준(비모달)(M3, HIG) · 모달(M3, TDesign) · 높이 단계 중간·큰(HIG) · 내용 높이 맞춤(Spectrum, Geist) · 좁은 화면 전환형(Primer, Geist) / **특수 용도** 끌기 손잡이(M3, HIG) · 아래로 쓸어 닫기(HIG) · 제목·닫기 사용자 정의(TDesign) · 중첩(TDesign) · 최대 높이·폭(Spectrum, M3) | Popup bottom(TDesign) · Tray(Spectrum) · Sheet(HIG) · Drawer(Geist) | M3: 데스크톱에선 메뉴·사이드 시트·다이얼로그로 교체 권장. TDesign·Primer 는 별도 컴포넌트 없음(설정값). Geist 는 모바일 모달 대체로 씀 |
+| 컨텍스트 메뉴 Context menu | **종류** 우클릭 메뉴(Carbon, Ant 외 4) · 길게 누르기+미리보기(HIG) · 좌표 지정 명령형(Blueprint) · 그래프 노드 메뉴(PatternFly) / **상태** 비활성 항목(Geist) / **특수 용도** 링크 항목·앞뒤 아이콘(Geist) | Dropdown 우클릭 트리거(TDesign, Ant) · Menu openOnContext(Fluent) · ContextMenuPopover(Blueprint) | HIG: 컨텍스트 메뉴에만 있는 기능 금지(다른 경로도 제공), watchOS 미지원. M3 데스크톱은 바텀시트 대신 우클릭 메뉴 |
+| 진행 창 Progress dialog | **종류** 구석 진행 막대 창(freee) · 문구+로더(Ágora, iX) · 단순형(Ágora) · 차단형·비차단형 HUD(Fluent) · 탭하여 취소(Fluent) · 취소 버튼(HIG) · 취소 없음(iX) / **특수 용도** 여러 개 동시(freee) | PopupProgressBar(freee) · Loader Dialog(Ágora) · HUD(Fluent) · Loading modal(iX) | HIG: 취소 시 손실 경고 알럿 ↔ iX 는 취소 없음. Fluent HUD 최대 폭 192px, 동작 동사로 라벨 |
+| 블러 Backdrop blur | **종류** 단색·Mica·Acrylic·Smoke(Fluent) · 유리 재질(HIG) · 가변 블러(HIG) | Acrylic·Mica(Fluent) · Liquid Glass(HIG) | Fluent: Mica 는 오래 떠 있는 창 바탕, Acrylic 은 메뉴 같은 일시 표면 |
+| 툴팁 Tooltip | **종류** 일반 plain·풍부 rich(M3) · 라벨형·설명형(Primer, SmartHR 외 1) · 용어 정의형 점선 밑줄(Carbon) · 아이콘 툴팁(Carbon, EUI) · 토글팁(누르면 열림)(NSW, DSFR 외 1) · 경량판(TDesign) · HTML·사용자 내용(Italia, Geist) · 도움말 태그(HIG) / **색** 기본·밝음·어두움·의미색(TDesign, Ant 외 3) · 반전(Fluent) / **크기** compact(LeafyGreen, Blueprint) · minimal(Blueprint) · 최대 너비(Spectrum) / **상태** 비활성(Serendie) · 비활성 요소에도 표시(EUI) · 지연 짧게·길게(Primer, Pajamas 외 1) · 자동 닫힘(TDesign) / **배치** 4방향(USWDS, KoliBri 외 6) · 8방향(Serendie, Primer) · 12방향(Semi, Ant) · 마우스 따라가기(TDesign) · 공간 부족 시 반대편(Spectrum, Ant 외 1) · 화살표 유무(TDesign, Fluent 외 2) / **특수 용도** 트리거 hover·focus·click·수동(Semi, SGDS 외 2) · iOS 자동·수동 표시(Fluent) · 애니메이션(SLDS) · 지정 DOM 렌더(Semi) | Infobulle(DSFR) · 도움말 태그(HIG) · Inline dialog(Atlassian) · IconTip(EUI) · Toggletip(Carbon, NSW) · Popover(OpenUI) | 툴팁 안 링크·버튼 금지(Primer, APG) → 토글팁·팝오버로. 꼭 필요한 정보 넣지 말 것(DSFR). 모바일 원칙적 금지(SmartHR). M3 는 웹 아이콘 버튼에 호버 툴팁 필수. Fluent iOS 한 번에 하나. Atlassian Inline dialog·Bootstrap Popover 는 팝오버 계열로 다른 개념. |
+| 드로어 Drawer (내비게이션 드로어) | **종류** 덮기·밀어내기(TDesign, LeafyGreen 외 3) · 모달·비모달(M3, KoliBri 외 1) · 내비게이션용(M3, Fluent 외 2) · 작업용 판(Ant, KoliBri 외 2) · 여러 겹(Ant, EUI) · 레일 접힘(PatternFly) · 떠 있음·제자리(iX) · 폼 제출용(Ant) · 함수 호출형(TDesign) / **크기** 3단(SGDS, Blueprint 외 4) · 너비 5단(Atlassian) · 전체(Serendie, Fluent 외 2) · 드래그 크기 조절(TDesign, Ant 외 1) · 자동(BaseWeb) · px·%(iX) / **상태** 로딩(Ant) · 접기와 닫기 구분(Fluent) / **배치** 4방향(TDesign, Ant 외 5) · 좌·우만(Serendie, Ágora 외 1) · 왼쪽만(Atlassian) · 부모 안 붙이기(TDesign) / **특수 용도** 마스크 유무(TDesign, Ant) · 배경 클릭·Esc 닫기·포커스 복귀(Ágora) · 머리 추가 버튼·바닥 영역(Ant, TDesign) · 닫기 위치(Ant) · 툴바 결합(LeafyGreen) | Navigation drawer(M3) · NavDrawer(Fluent) · Flyout(EUI) · Pane(iX) · Page sidebar(PatternFly) | M3 Expressive 는 내비게이션 드로어 비권장 → 펼친 내비게이션 레일. 넓은 데스크톱에서 Full 비권장(Serendie). 데스크톱은 「덮기 vs 밀어내기」 구분이 핵심. Ant·KoliBri 드로어는 내비 전용이 아니라 아무 내용 옆 창. |
+| 딤 Dim (Scrim) | **종류** 단독 덮개(TDesign, freee) · 모달 마스크(Ant, PatternFly 외 2) · 부모 창 흐림(HIG) · 주색 덮개(Italia) · 덮개 위 동작 버튼(Italia) / **색** 투명·불투명(Atlassian, Spectrum 외 1) · 어두움(Italia, Fluent) / **배치** 머리 위·아래(EUI) / **특수 용도** 클릭 닫기 여부(EUI, Blueprint) | Overlay(TDesign) · ScrimBase(freee) · Blanket(Atlassian) · Underlay(Spectrum) · Mask(Ant) · Dimmer(Italia) · Scrim(M3) · Smoke(Fluent) · Backdrop(PatternFly) · Overlay mask(EUI) | Atlassian 은 단독 사용 비권장. |
+| 전면 화면 Full-screen modal | **종류** 전면 다이얼로그(TDesign, Semi 외 4) · 큰 작업 시트 넓은형·좁은형(Carbon)(확인 필요) · 단계형(Carbon) · 대화상자형·전체화면형(Spectrum) · 좁은 화면 전용(Primer) · 앱 전체 창(Polaris) · 전체 드로어(Serendie) · 시트 대신 전면 모달(HIG) / **배치** 왼쪽 안내 영역(Carbon) · 머리 작업·머리 옆 내용(Carbon, freee) / **특수 용도** 닫기 X+저장(M3) · 목록표 포함(freee) | Tearsheet(Carbon) · Takeover dialog(Spectrum) · Full-screen dialog(M3) · FullScreenModal(freee) · app-window(Polaris) | Carbon Tearsheet 는 완전한 전체화면이 아님. HIG 는 복잡·긴 흐름에 시트 대신 전면 모달. |
+| 액션 시트 Action sheet | **종류** 목록형·격자형(TDesign) · 아이폰 아래·iPad 팝오버(HIG) / **상태** 비활성·강조 항목(TDesign) · 기본·취소·파괴적 버튼(HIG) / **배치** 가운데·왼쪽 정렬(TDesign) | ActionSheet(TDesign) · Action sheets(HIG) | HIG visionOS 미지원. M3 에는 별도 컴포넌트 없음(모달 바텀시트·메뉴로 대체). |
+| 드롭다운 메뉴 Dropdown menu | **종류** 라벨 버튼 트리거(Serendie, Italia 외 3) · 아이콘만 트리거(Serendie, freee 외 2) · 넘침(점 세 개) 메뉴(Carbon, SGDS 외 4) · 분할 버튼(TDesign, Cloudscape 외 3) · 링크형(Italia) · 검색해 거르는 메뉴(freee, PatternFly) · 패널 넘김·드릴다운(PatternFly, EUI) · 프로필 메뉴(BaseWeb) · 빠른 동작 줄(iX) · 동작 메뉴·내비 메뉴 버튼(APG) · 기준형·세로 메뉴·강조색(M3) · 항목 체크·라디오 선택형(Carbon, Atlassian 외 8) · 위험 항목(Carbon, Primer 외 2) · 설명·단축키 표시(Spectrum, Fluent 외 2) · 항목 아이콘(SLDS, Polaris 외 1) · 링크·외부 링크 항목(Atlassian, Cloudscape 외 2) · 잠긴 항목(Geist) · 즐겨찾기(PatternFly) / **크기·밀도** 크기 단계(Carbon, Spectrum 외 4) · 조밀 항목(BaseWeb, LeafyGreen) · 너비 맞춤(Pajamas, PatternFly) / **상태** 비활성 항목(TDesign, Pajamas 외 1) · 사용 불가+이유 안내(Spectrum, Cloudscape) · 선택 없음·단일·다중(Spectrum, Primer 외 2) · 로딩(Ant) / **배치·위치** 펼침 방향(TDesign, Italia 외 4) · 꼬리(Ant) · 고정 위치(freee, M3) · 섹션·그룹 머리·구분선(Atlassian, Fiori 외 10) · RTL(SLDS) / **특수 용도** 하위 메뉴(Carbon, Atlassian 외 10) · 트리거 호버·클릭·우클릭(TDesign, Ant 외 1) · 긴 목록 스크롤(TDesign, PatternFly 외 1) · 닫힘 방식 지정(SGDS) · 모바일 Tray(Spectrum) · 키보드 이동 방식 2종(APG, iX) · JSON 정의(Semi) · 알림 포함(SLDS) | Menu(Carbon, Spectrum 외 7) · MenuButton·OverflowMenu(Carbon) · DropdownMenuButton(SmartHR) · DropdownButton(freee) · Action menu(Spectrum) · Menu déroulant(DSFR) · Pull-down button(HIG) · Button dropdown(Cloudscape) · ActionMenu·ActionList(Primer) · Disclosure dropdown(Pajamas) · Dots Menu(Geist) · ContextMenu(EUI) | 값 고르기는 셀렉트를 씀(Serendie, DSFR, Pajamas). Carbon 의 Dropdown 은 셀렉트로 다른 개념. M3 는 M2 드롭다운을 메뉴로 통합, 상시 노출 동작은 툴바로. 「사용 불가」는 눌러 이유를 보는 점에서 비활성과 다름(Spectrum). SmartHR 라벨 생략은 데스크톱 비권장. PatternFly 옵션 메뉴·컨텍스트 선택기는 구버전 |
+| 팝오버 Popover | **종류** 기본 · 확인형(Popconfirm)(Ant) · 학습 말풍선(Fluent) · 호버 카드(Geist) · 버튼 결합형(KoliBri) · 알림형(심각도 색)(PatternFly, SLDS) · 안내·기능 소개(SLDS) · 뉴스형(iX) · 반응형(폰에서 전체 화면)(Fiori, Primer) · 떼어내 패널로(HIG) · 어두움·밝음·브랜드·반전(TDesign, Fluent 외 1) · 고대비(Carbon) · 탭 모양(Carbon) · 최소형(Blueprint) / **크기·밀도** 너비 단계(Fluent, Cloudscape 외 3) · 자동 너비·대상 폭 맞춤(PatternFly, Blueprint) · 여백 크기(EUI) / **상태** 모달·비모달(Fiori) · 비활성 요소에 붙이기(Italia) / **배치·위치** 4~13방향 위치(Semi, BaseWeb 외 10) · 꼬리 유무(Carbon, Atlassian 외 4) · 자동 이동·잘림 회피(Ant, Carbon 외 2) · 렌더 방식 inline·portal(LeafyGreen) / **특수 용도** 트리거 호버·클릭·포커스(Ant, Pajamas 외 5) · 머리·바닥(Fiori, SLDS 외 3) · 닫기 버튼 유무(ECL, Cloudscape 외 2) · 포커스 가두기·첫 포커스(Fluent, Semi 외 1) · 배경막(Blueprint) · 입력칸에 붙이기(EUI) · 다음 클릭 시 닫기(Italia) | Balloon·WithPopup(freee) · ResponsivePopover(Fiori) · Popup·Inline dialog(Atlassian) · PopoverButton(KoliBri) · Callout·Teaching bubble(Fluent) · AnchoredOverlay(Primer) · Context Card(Geist) · Popconfirm(Ant) | HIG 는 아이폰 세로 화면에서 팝오버를 피함, tvOS·watchOS 미지원. Atlassian Inline dialog 는 주의 단계. Fiori 는 반응형 팝오버를 기본 권장. Popconfirm 은 모달 없이 버튼 옆에 뜨는 확인창 |
+| 사이드 패널 Side panel | **종류** 덮기형(Carbon, PatternFly 외 1) · 밀기형(Carbon, PatternFly 외 2) · 표준·모달(M3) · 고정·떠 있음(Spectrum, Cloudscape) · 본문 옆 맥락 패널(Atlassian, Fiori 외 1) · 분할 패널(Cloudscape) · 도구 패널 여러 개(Cloudscape) · 드릴인(SLDS) · 필터 패널(SLDS) · 비차단 작업 모드(Semi)(확인 필요) · 오프캔버스·덮는 패널(Italia)(확인 필요) · 주·보조 스타일(Spectrum) · 알약형·보조 배경(PatternFly) / **크기·밀도** 크기 단계(Semi, Carbon) · 밀도 3단(Spectrum) · 크기 조절(Cloudscape, PatternFly) / **배치·위치** 좌·우·위·아래(Semi, Cloudscape 외 2) · 화면 폭별 표시·자동 숨김(Fiori, PatternFly) · 전체 세로·가로(iX) / **특수 용도** 머리 툴바·동작(Carbon, Pajamas 외 1) · 고정 푸터(Pajamas) · 뒤로 버튼(Spectrum, M3) · 여러 단계(Carbon) · 손잡이(Spectrum) · 포커스 가둠(PatternFly) · 배경 덮개(Cloudscape) · 접기·펼치기(iX, Cloudscape) | SideSheet(Semi) · SidePanel(Carbon) · Standard panel(Spectrum) · Panel(Atlassian) · DynamicSideContent(Fiori) · Offcanvas(Italia) · Side sheets(M3) · Drawer(Fluent, Cloudscape 외 2) · Split panel(Cloudscape) · Panels(SLDS) · Flyout(EUI) · Panes(iX) · Context Drawer(LeafyGreen) · Sheet(Geist) | Semi SideSheet 는 드로어이며 비차단 모드만 사이드 패널과 같음(확인 필요). HIG 의 Panel 은 macOS 보조 창으로 다른 개념. LeafyGreen Context Drawer 는 아래쪽 서랍. Cloudscape 분할 패널은 표에서 고른 항목 상세용 |
+| 맥락 도움말 Context help | **종류** 정보(i) 아이콘+말풍선(freee, Spectrum 외 4) · 도움(?) 아이콘(Spectrum, EUI 외 1) · 클릭형 토글팁(Carbon, DSFR) · 도움말 센터 링크(SmartHR, Pajamas) · 라벨 옆 Info 링크→도움 패널(Cloudscape) · 라벨 옆 정보 아이콘(Fluent, iX) · 참고자료 책 아이콘(EUI) / **크기·밀도** 작게·중간·크게(Fluent) / **배치·위치** 팝오버 위치·오프셋(Spectrum, freee) · 창 아래 모서리(HIG) / **특수 용도** 링크·버튼 포함(Carbon, Spectrum 외 1) · 큰 스크롤 안 사용(freee) | HelpLink(SmartHR) · MessageIcon(freee) · Toggletip(Carbon) · Infobulle(DSFR) · InfoLabel·InfoButton(Fluent) · Help button(HIG) · Info Sprinkle(LeafyGreen) · IconTip(EUI) · Help panel(Cloudscape) | DSFR 은 툴팁의 한 갈래로 취급(확인 필요). HIG 도움말 버튼은 창당 1개, 툴바·상태 막대에 두지 않음. EUI 는 용어=물음표, 설정=정보 아이콘으로 구분. Spectrum 은 링크 최대 1개 |
+| 팝업 Popup | **종류** 위치형 팝업 위·아래·좌·우·가운데(TDesign) · 트리거형(팝오버 성격)(TDesign) · 팝업 계열 총칭(OpenUI) / **특수 용도** 제목·닫기 버튼 바꾸기(TDesign) · 중첩 팝업(TDesign) · 닫을 때 파괴·동적 내용(TDesign) | Popover(TDesign 웹 Popup 성격) | TDesign 모바일은 바텀시트·사이드 드로어를 Popup 의 위치값으로 처리, 웹 Popup 은 팝오버. Open UI 는 화면 위에 잠깐 뜨는 모든 것의 상위 개념으로 씀 |
+| 프롬프트 Prompt | **종류** 입력란 1개 대화상자(TDesign) · 텍스트 필드 알럿(HIG) | Dialog 입력형(TDesign) · Alerts(HIG) | HIG watchOS·tvOS 알럿엔 텍스트 필드 없음. SLDS(Lightning) 의 Prompt 는 꼭 읽어야 하는 공지형 모달로 다른 개념(확인 필요) |
+
+### 20-2. 알리는 것 (Feedback)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 배너 Banner | **종류** 정보(Serendie, TDesign 외 15) · 성공(TDesign, Semi 외 12) · 경고(Serendie, Atlassian 외 14) · 오류·위험(Serendie, Semi 외 14) · 공지·홍보(Atlassian, Pajamas) · 업셀(Primer) · 팁(Pajamas) · 중립(Spectrum) · 오프라인(SLDS) · 진행·동기화 중(SmartHR, Cloudscape) · 환경 표시 얇은 줄·알약형(PatternFly) · 떠 있는 메시지(freee) · 닫기 없는 안내 메시지(freee) · 카드 넛지(Fluent, 확인 필요) / **크기** 소·중·대(ECL, EUI) · 좁게(Primer) / **상태** 강조·높은 강도(SmartHR, BaseWeb) · 배경 밝게·보통(Semi) · 로딩(Cloudscape) / **배치** 화면 맨 위 전체 폭(Atlassian, SLDS 외 2) · 컨테이너 안(Semi, Fluent) · 페이지 전체·특정 범위(SmartHR, Fluent) · 고정(sticky)(Pajamas) · 동작 인라인·세로(Primer) / **특수 용도** 닫기(TDesign, Spectrum 외 8) · 동작 버튼(TDesign, Cloudscape 외 6) · 여러 건 쌓기·접기(Cloudscape, Fluent) · 여러 건 넘기기·롤링(TDesign) · 흐르는 문구(TDesign, Ant) · 긴 문구 접기·말줄임(TDesign, PatternFly) · 시간 초과(PatternFly) · 등장 애니메이션·그림자(SmartHR) · 삽화(BaseWeb) · 영구·임시 닫기(Pajamas) | Alert(TDesign, SLDS 외 2) · NoticeBar(TDesign) · NotificationBar(SmartHR) · MessageBlock(freee) · Alert banner(Spectrum) · MessageBar(Fluent) · Flashbar(Cloudscape) · Message bar(iX) | Carbon 은 공식 배너 없음(인라인·토스트 권장), M3 현행에도 없음. ECL 의 Banner 는 다른 개념(히어로형 큰 띠). GOV.UK Phase banner 는 다른 개념(단계 표시). Serendie: 같은 단계 배너 여러 개 금지. SmartHR 말줄임 금지 ↔ TDesign·PatternFly 는 접기 제공. Fluent 경고·오류는 해결 동작 필수. Primer 구 Flash 폐기. OpenUI 비교의 Alert 는 대부분 화면 안 상자(확인 필요) |
+| 인라인 오류 Inline error | **종류** 오류(대부분) · 경고(Carbon, Fiori 외 2) · 성공·통과(Atlassian, Primer 외 3) · 정보(SmartHR, Fiori) · 동기화 중(SmartHR) · 중립(Spectrum) · 아이콘+문구(freee, Fluent) / **크기** 크기 단계(Geist) / **배치** 필드 아래 한 줄(Polaris, M3) · 조작 요소 가까이(SmartHR) / **특수 용도** 아이콘 숨김(Spectrum) · 라벨 유무·오류 객체 표시(Geist) · 검사 시점 글자마다·포커스 잃을 때·Return(Fluent) · 체크박스 오류(M3) | ResponseMessage(SmartHR) · valueState(Fiori) · ErrorMessage(Atlassian) · Help text(Spectrum) · InlineError(Polaris) · FormControl.Validation(Primer) · FormErrorText(EUI) · validationState(Fluent) | 「오류 문구」 항목과 겹침. 동기화 중은 SmartHR NotificationBar 전용. Primer·Atlassian 은 성공 메시지도 둠. Fluent: 형식이 정해진 값은 즉시, 이메일처럼 나중에 완성되는 값은 포커스 잃을 때 검사 |
+| 긴급 공지 Critical alert | **종류** 긴급·위급(USWDS, NSW 외 2) · 시스템 전체 공지(SGDS, BaseWeb 외 1) · 배너형·알림형(Pajamas) · 밝은형(NSW) / **배치** 사이트 맨 위 전역(NSW, BaseWeb 외 1) / **특수 용도** 여러 건 넘기기(SGDS) · 닫기(SGDS, Pajamas) · 동작 여러 개·클릭 배너(BaseWeb) | Site alert(USWDS) · Bandeau d'information importante(DSFR) · Global alert(NSW) · SystemBanner(SGDS) · Broadcast message(Pajamas) · System Banner(BaseWeb) · Message bar critical(iX) | 「긴급 배너」 항목과 같은 개념(확인 필요). BaseWeb 은 일반 Banner 와 쓰임 분리(앱 전체 공지 전용) |
+| 시머 Shimmer | **종류** 흐르는 빛(TDesign, Fluent) · 깜빡임(TDesign) · 글자 위 빛(Ant) / **특수 용도** 움직임 줄이기 시 정지·화면낭독기 라벨(Fluent) | Skeleton animation(TDesign) · Shimmer Text(Ant) |  |
+| 스피너 Spinner | **종류** 원형(공통) · 점 3개(TDesign, KoliBri 외 1) · 모양이 변하는 로딩 표시(M3) · 이중 스피너(Italia) · 인라인·버튼 안(freee, Carbon 외 4) · 전체 덮기·전체화면(TDesign, Ant 외 4) · 영역 감싸기(TDesign, Ant 외 1) · 로고·차트 로딩(EUI) · 페이지 로더(LeafyGreen) · 확정 진행 겸용(Serendie, Spectrum 외 1) · 커스텀 표시기(Semi, KoliBri) · 인라인 저장 상태 진행·완료·오류(Carbon) · 막대형 불확정(HIG) / **크기** 3단(Semi, Ant 외 10) · 5~8단(SGDS, Fluent 외 2) / **색** 주·밝음/반전(SmartHR, Atlassian 외 6) · 브랜드·중립(SGDS, SLDS) · 배경 위 static(Spectrum) · 주·옅음(Serendie) / **상태** 지연 후 표시(TDesign, Semi 외 4) · 비활성(Cloudscape) / **배치** 문구 가로·세로·위·아래(TDesign, SGDS 외 1) · 가운데(ECL) · 컨테이너 있음·없음(M3) / **특수 용도** 화면낭독기 라벨(KoliBri) · 함수 호출·속도(TDesign) | Loading(TDesign) · Spin(Semi, Ant 외 1) · Loader(SmartHR, NSW) · BusyIndicator(Fiori) · Progress circle(Spectrum) · Activity indicator(HIG, Fluent) · Loading indicator(M3, ECL) · LoadingSpinner(EUI) · Progress Indicator(Serendie) | M3 로딩 인디케이터는 5초 이내용, 불확정 원형을 대체, 확정으로 바뀌는 과정엔 안 씀. 라벨 규칙 반대: Fluent 는 3초 넘으면 라벨, HIG 는 라벨 생략·원형↔막대 전환 금지. SmartHR 1초 안에 끝나면 금지, Primer 짧은 작업은 지연 후. NSW 는 「왜 기다리는지」 문구 동반. |
+| 진행 바 Progress bar | **종류** 확정·불확정(Serendie, Carbon 외 다수) · 단계형(Ant, Ágora 외 3) · 버퍼(M3) · 물결 트랙(M3) · 여러 구간 쌓기(Primer) · 구간 표시 stops(Geist) · 줄무늬·애니메이션(Blueprint) · 그라데이션(Ant) · 세로(Semi, SLDS) · 원형 겸용(SLDS, iX) · 버튼 안(Italia) · 자동 증가(freee) · 화면 위 고정(EUI, Polaris) · 생성형 AI 로딩 막대(Cloudscape) · 들여쓰기(Carbon) · 차트용(EUI) / **크기** 두께 2~5단(Serendie, Carbon 외 9) / **상태** 진행·성공·오류·경고(TDesign, Ant 외 7) · 정보(Fiori, LeafyGreen) · 보류·일시정지(Ágora, iX) · 비어 있음(Ágora) · 반전·배경 위(Atlassian, Spectrum) · 값에 따라 색 변화(Semi, Geist) · 톤 7종(Polaris) / **배치** 값 라벨 안·밖·한 줄·숨김(TDesign, PatternFly 외 3) · 값 형식 분수·%(LeafyGreen, KoliBri) · 플래시·키값 안(Cloudscape) · 인라인(Primer) · 내비 바 바로 아래(Fluent) / **특수 용도** 끝 둥근·각진(Semi, Ant 외 2) · 결과 버튼(Cloudscape) · 안내 문구(PatternFly, SLDS) | Progress(TDesign, Semi 외 4) · ProgressIndicator(Fiori, Serendie 외 1) · Linear progress(M3) · Loading bar(Cloudscape) | Ágora 는 「보류」 상태가 따로 있음. HIG 는 가능하면 확정으로 전환, 멈춘 듯 보이지 않게. Polaris 상단 불확정 막대는 비권장. |
+| 스켈레톤 Skeleton | **종류** 글자·문단·제목(TDesign, Semi 외 다수) · 아바타·원(TDesign, Ant 외 5) · 사각·이미지 블록(Semi, SGDS 외 6) · 버튼·입력(Semi, Ant 외 1) · 표 골격(Carbon, PatternFly 외 1) · 차트 골격(PatternFly) · 페이지 전체·탭·썸네일(Polaris, TDesign) · 화면 틀별 프리셋(LeafyGreen, freee) · AI 전용(Carbon) · 조합형(Semi, Ant 외 1) · 블록·인라인(Cloudscape) · 자식 감싸기(Geist, EUI) / **모양** 모서리 pill·둥근·각진(Geist, SGDS 외 1) · 불투명·반투명(Fluent) · 반전(OpenUI) / **크기** S·D·L(LeafyGreen) · 줄 수(SGDS, BaseWeb) · 너비·높이 지정(PatternFly, SGDS) / **상태** 흐름 wave·sheen(TDesign, Fluent 외 2) · 깜빡임 pulse(TDesign, Fluent) · 애니메이션 없음(TDesign, Geist) · 지연(TDesign, Primer) · 점진 로딩(Pajamas) | Shimmer(Fluent, OpenUI) · Placeholder(Italia, OpenUI) · SkeletonText·Box·Avatar(Primer) · Skeleton loader(Pajamas, LeafyGreen) · SkeletonPlaceholder(Carbon) | Fabric·Fluent 모바일은 스켈레톤 자체를 Shimmer 라 부름 → 우리 「시머」와 이름 충돌. Italia 는 문서 없이 스타일만(확인 필요). Fluent 는 최종 구조를 단순하게 반영, aria-busy. Carbon 은 모든 입력에 skeleton 상태. |
+| 닷 Dot | **종류** 숫자 없는 배지 점(TDesign, Ant 외 6) · 상태 점 성공·경고·정보(ECL, Geist) · 접속 상태(Italia) · 깜빡이며 퍼지는 점(EUI) · 점+글자(EUI, Geist) · 안 읽음 점(PatternFly) · 타원형(ECL) / **배치** 아바타·아이콘에 붙임(Italia, M3) · 왼쪽·단독(ECL) · 위치 오프셋(BaseWeb) | Badge dot(Ant, TDesign) · Notification Badge(Serendie) · BadgeIndicator(Carbon) · Indicator(ECL) · Small badge(M3) · CounterBadge dot(Fluent) · Hint dot(BaseWeb) · Status Dot(Geist) · Beacon(EUI) | 대부분 시스템에서 배지의 한 종류로 둠. |
+| 원형 진행 Circular progress | **종류** 확정·불확정(Spectrum, M3 외 3) · 계기판형(Ant) · 단계형 원(Ant) · 퍼센트 도넛(Italia) · 물결형(M3) · 진행 링(SLDS) · 사용률 도넛(PatternFly) · 파이 게이지(Geist) · 스피너 값 지정(Blueprint) / **크기** 작은 원(Semi, Ant) · 3~5단(Spectrum, iX) · 대형(SLDS) / **상태** 경고·만료·완료(SLDS) · 비워짐·채워짐 방향(SLDS) · 임계값(PatternFly) · 색(Geist) / **특수 용도** 가운데 문구(TDesign, Semi 외 1) | Progress circle(Spectrum) · Progress ring(SLDS) · Progress donuts(Italia) · Pie Gauge(Geist) · Donut utilization chart(PatternFly) | M3 불확정 원형은 로딩 인디케이터로 대체 권장. PatternFly·Geist 는 차트·게이지 성격. |
+| 인앱 알림 In-app notification | **종류** 모서리 쌓이는 카드(TDesign, Semi 외 1)(확인 필요) · 알림 센터 패널(Carbon, Fiori 외 1) · 카드 알림(Ágora, Fluent) · 커뮤니케이션 토스트(Fluent) · 작업 알림(SLDS) / **색** 색 변형·색 배경(Ágora, Semi) · 밝은 테마(Semi) / **상태** 읽음·안 읽음·모두 읽음(PatternFly, Carbon) · 중요도·우선순위(Fiori) / **배치** 모서리 4~6곳(TDesign, Semi) · 2·3·6개 쌓임(SLDS) / **특수 용도** 오늘·이전·그룹 묶음(Carbon, Fiori 외 1) · 작업 버튼·바닥 영역(TDesign) · 전체 닫기(TDesign) · 지연·수동 닫기(Semi) · 더 불러오기(Fiori) · 가벼운 형·단순형(PatternFly, Ágora) | Notification(TDesign, Semi) · NotificationsPanel(Carbon) · NotificationList(Fiori) · Notification drawer(PatternFly) · Card Notification(Ágora) · Card nudge(Fluent) | TDesign·Semi 의 모서리 알림 카드는 우리 인앱 알림과 같은 개념인지 확인 필요. 알림 센터형은 셸·헤더의 종 아이콘에서 엶. |
+| 스낵바 Snackbar | **종류** 한 줄·두 줄(M3) · 동작 버튼(M3, BaseWeb) · 닫기 아이콘(M3) / **상태** 자동 사라짐·조치까지 유지(M3, BaseWeb) · 지속시간 4단(BaseWeb) / **배치** 화면 아래(M3) · 위치 6곳(BaseWeb) / **특수 용도** 줄 길이(BaseWeb) | Toaster(KoliBri) · Alert 계열(OpenUI) | KoliBri 는 토스트와 구분하지 않고, BaseWeb 은 둘 다 둠. Open UI 는 Alert 계열로 분류. M3 는 흐름을 막지 않음. |
+| 당겨서 새로고침 Pull to refresh | **종류** 단계별 문구(TDesign) · 제목 선택(HIG) · 로딩 인디케이터 사용(M3, Fluent) / **상태** 시간 초과(TDesign) / **배치** 맨 위 가운데(Fluent, TDesign) | PullDownRefresh(TDesign) · Refresh content control(HIG) | HIG: 수동 새로고침이 있어도 자동 갱신도 해야 함. |
+| 푸시 알림 Push notification | **종류** 동작 버튼·배지(HIG) · 커뮤니케이션 토스트(Fluent) · 짧은 보기·긴 보기(HIG) / **상태** 중요도 수동·능동·시간 민감·긴급(HIG) | Notifications(HIG) · Toast 커뮤니케이션형(Fluent) | HIG: 알림에 광고 금지, 민감 정보 노출 주의. |
+| 사전 점검 목록 Pre-check list | **종류** 비밀번호 조건 항목별 실시간 충족 표시(LeafyGreen)(확인 필요) | Password Input 상태 알림(LeafyGreen) | 조사된 예가 비밀번호 규칙에 한정됨. |
+| 토스트 Toast | **종류** 정보·성공·경고·오류(Carbon, Ant 외 20) · 중립·기본(Spectrum, KoliBri 외 2) · 로딩·진행(TDesign, Ant 외 2) · 질문(TDesign) · 중요(LeafyGreen) · 커뮤니케이션(멘션)(Fluent) · 인라인형·토스트형(BaseWeb) · 저대비·고대비(Carbon) · 굵은형(Atlassian) · 색 배경(Semi) · 여러 줄(Geist) / **크기·밀도** 좁은 칸(SLDS) · 모서리 둥글기(Italia) / **상태** 자동 닫힘(Carbon, Atlassian 외 6) · 사용자가 닫을 때까지 유지(KoliBri, Geist 외 1) · 닫기 없음(Ágora) · 조건·즉시 닫힘(Fluent) · 남은 시간 표시(EUI) · 진행 막대(Ant) / **배치·위치** 위·아래·모서리 위치(Fiori, Ant 외 6) · 쌓임(Carbon, KoliBri 외 4) · 공통 컨테이너(SGDS, Ágora) · 넘침 개수 표시(PatternFly) / **특수 용도** 동작 버튼 1~2개(Spectrum, Pajamas 외 4) · 되돌리기(Geist) · 링크 포함(Semi, Geist) · 전체 닫기(TDesign, KoliBri 외 1) · 내용 갱신(Semi) · Promise 연동(Ant) · 덮개 동반(TDesign) | Message(TDesign, Ant) · notification(Ant) · Flag(Atlassian) · Toaster(KoliBri, Fluent) · Notifiche(Italia) · Alert group(PatternFly) · OverlayToaster(Blueprint) · GlobalToastList(EUI) · Snackbar(M3) | HIG 에는 토스트 없음, M3 는 스낵바. Primer 는 토스트 사용 자체를 비권장. 긴 내용·필수 정보는 금지(Pajamas). KoliBri 는 자동으로 사라지지 않음. Ant 는 짧은 문구(message)와 모서리 카드(notification)를 분리. 기본 위치가 시스템마다 다름(TDesign 위 가운데, Fiori 아래 가운데). 한 번에 하나(EUI) 대 쌓기. Polaris 레거시 React Toast 는 deprecated |
+| 배지 Badge | **종류** 숫자형(Serendie, Ant 외 8) · 점형(TDesign, SmartHR 외 4) · 상태점(Ant) · 라벨형(Spectrum, Polaris 외 4) · 알약형(Italia, Ágora 외 2) · 리본(Ant, TDesign) · 말풍선(TDesign) · 아이콘만(Spectrum, Pajamas) · 링크·클릭형(Italia, Pajamas 외 1) · 닫기형(SGDS) · 베타·미리보기(EUI) · 등급(Pajamas) · 아이콘·버튼·아바타 위 배지(Carbon, Fiori 외 1) · 단독 사용(Semi, Ant) · 굵은·은은한·테두리형(Spectrum, Fluent 외 5) · 의미색(Semi, Spectrum 외 10) · 분류색(Spectrum, SmartHR 외 2) · 심각도 색(Cloudscape) · 추가·삭제·발견(Atlassian) / **크기·밀도** 크기 단계(Spectrum, Fluent 외 6) · 원·둥근 사각(TDesign, Fluent 외 1) / **상태** 읽음·안 읽음·비활성(PatternFly) · 0 표시(Fluent) · 표시·숨김(OpenUI) / **배치·위치** 모서리 위치·오프셋(TDesign, Semi 외 2) · 가장자리 고정(Spectrum) / **특수 용도** 최대값 99+(Serendie, Ant 외 3) · 애니메이션(PatternFly) · 묶음·말줄임(EUI) · 진행 미완·부분·완료(Polaris) | Notification Badge(Serendie) · BadgeIndicator(Carbon) · ButtonBadge·AvatarBadge(Fiori) · Pill(Ágora) · CounterBadge(Fluent) · CounterLabel(Primer) · Notification badge(PatternFly) · NotificationCircle(BaseWeb) · NotificationBadge·BetaBadge(EUI) | Spectrum·Polaris 배지는 상태·분류 라벨 성격이라 숫자 배지와 다름(상태 배지와 겹침). Atlassian·Primer 는 숫자 전용. SmartHR 점형은 화면낭독기용 문구 필수. HIG 탭 바 배지는 중요 정보에만. 사용자가 만든 분류는 칩으로(Polaris). Ant 의 Ribbon 은 카드 모서리 띠 |
+| 진행 덮개 Progress overlay | **종류** 전체 화면 덮개(TDesign, Ant 외 3) · 영역에 붙는 덮개(TDesign, Semi) · 덮개+스피너(Carbon, ECL 외 1) · 차단형·비차단형 HUD(Fluent) / **특수 용도** 탭 취소(Fluent) | Loading(TDesign, Carbon 외 1) · Spin(Semi, Ant) · ScrimCoveredContent(freee) · BusyIndicator(Fiori) · Spinner overlay(ECL) · HUD(Fluent) |  |
+| 타이핑 인디케이터 Typing indicator | **종류** 점 세 개 움직임(SLDS, TDesign) · 메시지 상태(Semi) · 응답 생성 중 막대(Cloudscape) · 아바타 로딩(Cloudscape) | ChatLoading(TDesign) · AIChatDialogue(Semi) · Dynamic icons(SLDS) · Loading bar(Cloudscape) | SLDS 동적 아이콘에는 막대·점수·추세 등 다른 용도도 섞여 있음 |
+| 오류 상자 Error summary | **종류** 폼 위 요약+항목 링크(GCDS, EUI) | Error summary(GCDS, EUI) |  |
+| 낙관적 UI Optimistic UI | **종류** 즉시 피드백·지연 피드백(Pajamas) | Saving and feedback(Pajamas) |  |
+
+### 20-3. 고르는 것 (Selection)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 라디오 Radio | **종류** 기본(대부분) · 버튼형·세그먼트형(TDesign, Ant 외 4) · 카드·타일·패널형(Carbon, USWDS 외 4) · 설명 포함 여러 줄(Serendie, Semi 외 6) · 이미지·픽토그램 리치형(DSFR) · 예·아니오 2지형(ECL) · 별점형(APG) · 「또는」 구분선(GOV.UK) · 선택 시 하위 내용 펼침(GOV.UK, Polaris) · 다시 눌러 해제(Semi) · 아이콘 원·체크·점(TDesign) · 단독·헤드리스(PatternFly, Geist) / **크기** 작게·보통·크게(Spectrum, SGDS 외 6) · compressed(EUI) / **상태** 기본·선택·비활성·비활성 선택(Serendie, Italia 외 다수) · 오류(Carbon, ECL 외 6) · 경고(Carbon) · 성공(Primer) · 읽기전용(Carbon, Cloudscape) · 필수(ECL, SLDS 외 2) · 혼합(HIG) · 강조(Spectrum) · 다크(Ágora) / **배치** 세로·가로(Carbon, DSFR 외 10) · 라벨 왼쪽·뒤집힘(Carbon, PatternFly 외 2) · 가로 쌓기(Fluent) · 블록(Ant) / **특수 용도** 검증 시점 blur·submit(GCDS) · 범례·도움말(Pajamas, EUI) · 동적 데이터(Ágora) · 로빙 tabindex·activedescendant 방식(APG) | RadioTile(Carbon) · RadioButtonPanel(SmartHR) · OptionButton(freee) · Choice list(Polaris) · Radios(GOV.UK) · Bouton radio(DSFR) · InputRadio(KoliBri) · Radio button group(SLDS) · Choice Box(Serendie) | HIG 라디오는 macOS 전용(iOS 는 체크 표시·피커). 단일 on/off 는 체크박스. SmartHR: 안에 조작 요소 금지, 화면 전환용 금지. Ant 버튼형은 세그먼트와 비슷. DSFR·HIG 는 2~5개 권장. Polaris Choice list 는 다중 선택도 겸함. Serendie Choice Box 단독 사용 비권장. APG: 화살표 이동이 곧 선택 |
+| 토글 스위치 Switch | **종류** 기본(대부분) · 켬·끔 글자 표시(TDesign, Carbon 외 7) · 아이콘형(Fiori, M3 외 2) · 설명 포함(DSFR, Cloudscape 외 1) · 묶음·구분선 묶음(DSFR, Italia) · 라벨 없음·숨김(Ágora, PatternFly 외 2) · 사용자 색(Geist, TDesign) / **크기** 작게·보통·크게(TDesign, SGDS 외 9) · 미니·compressed(HIG, EUI) / **상태** 켜짐·꺼짐·비활성·켜짐 비활성·포커스(Serendie, Italia 외 다수) · 로딩(TDesign, Semi 외 3) · 읽기전용(Carbon, Spectrum 외 1) · 오류·성공(DSFR, Ágora) · 강조(Spectrum) · 중간 상태(iX) · 바꾸기 전 확인(TDesign) / **배치** 라벨 앞·뒤·위(Fluent, Primer 외 4) · 가로 나열(Italia) · 전체 폭(Ágora) / **특수 용도** 버튼·체크박스·div 기반 구현(APG) · 리스트 행 안 전용(HIG) | Toggle(Carbon, Atlassian 외 4) · ToggleSwitch(Primer) · Interrupteur(DSFR) · Checkbox toggle(SLDS) · InputCheckbox switch(KoliBri) | iX 중간 상태 ↔ Spectrum·APG 는 미정 상태 없음. HIG iOS 는 리스트 행 안에서만, macOS 는 체크박스를 스위치로 바꾸지 말 것. DSFR 즉시 반영 설정에만. APG 라벨 문구는 상태 따라 바꾸지 않음. Geist 의 Switch 는 다른 개념(세그먼트형). Polaris SettingToggle 폐기. SmartHR 체크박스·세그먼트와 차이 명시 |
+| 슬라이더 Slider | **종류** 단일(Carbon, DSFR 외 3) · 범위·양끝(TDesign, Carbon 외 10) · 여러 손잡이(Ant, Blueprint 외 1) · 중앙형(M3) · 단계·눈금형(DSFR, Fluent 외 3) · 원형(HIG) · 캡슐형(TDesign) · 그라데이션 트랙(Spectrum) · 구간 색·수준 표시(EUI, Blueprint 외 1) · 비선형 눈금(Spectrum) · 색·별점·미디어 위치용(APG) / **크기** 소·중·대(Serendie, DSFR 외 4) / **상태** 비활성(Serendie, DSFR 외 2) · 손잡이별 비활성(Ant) · 오류(ECL, Ágora 외 3) · 성공(DSFR) · 읽기전용(Carbon, Cloudscape) · 필수(ECL) / **배치** 가로·세로(TDesign, Ant 외 6) · 역방향(Ant) / **특수 용도** 숫자 입력칸 결합(Carbon, Ant 외 8) · 툴팁·값 라벨(Semi, Fiori 외 2) · 눈금·표시점(Serendie, Fiori 외 6) · 최솟·최댓값 표시(SLDS, DSFR) · 앞뒤 단위·값 형식(DSFR, Polaris 외 1) · 안쪽 아이콘(M3, Ant) · 채움 시작점(Spectrum) · 손 뗄 때 반영(Geist) · 기준값 라벨(Cloudscape) | Range(Atlassian, ECL 외 1) · Range slider(USWDS) · Curseur(DSFR) · InputRange(KoliBri) · RangeSlider(Fiori, Polaris 외 2) · MultiSlider(Blueprint) · DualRange(EUI) | GOV.UK: 정확한 값이 어려워 질문 페이지에선 피함. HIG tvOS 미지원, 정밀값엔 입력칸·스테퍼 병행. M3 값 즉시 반영 ↔ Geist 손 뗄 때 반영. APG: 숫자가 아니면 aria-valuetext |
+| 스테퍼 Stepper (수량 ±) | **종류** ± 버튼형(Fiori, SGDS 외 3) · 숫자 입력+스핀(Carbon, Ant 외 10) · 통화·금액(Semi, Italia 외 2) · 퍼센트(Italia) · 단위 표시·선택(Spectrum, PatternFly 외 2) · 일반·채움·테두리(TDesign, Fluent 외 1) · 가운데 라벨(SLDS) · 과학 표기(Semi) / **크기** 소·중·대(TDesign, Spectrum 외 6) · 자동 폭(TDesign, Italia) / **상태** 오류(Ágora, LeafyGreen) · 읽기전용(Italia, Ágora) · 비활성(Italia, Ágora) · 범위 밖 표시(Ant) · 임계값(PatternFly) · 피드백 방식(SGDS) / **배치** 버튼 세로열·가로행(TDesign) · 안쪽 버튼(Semi) · 버튼 왼쪽·오른쪽(Blueprint) · 버튼 숨김(Ant, Spectrum 외 2) / **특수 용도** 최소·최대·간격(KoliBri, Italia 외 4) · 큰 단계(Shift·PageUp)(Blueprint, APG) · 휠 조작(Ant) · 정밀 소수(Ant) · 텍스트 필드와 짝(HIG) · Fluid·AI presence(Carbon) | InputNumber(TDesign, Ant 외 2) · NumberInput(Carbon) · StepInput(Fiori) · Number field(Spectrum, Polaris) · QuantityToggle(SGDS) · SpinButton(Fluent) · Counter(SLDS) · Spinbutton(APG) · Money field(Polaris) | 대부분은 숫자 입력칸에 ± 가 붙은 형태라 우리 스테퍼보다 넓음(확인 필요). 「Stepper」가 단계 표시를 뜻하는 시스템이 있어 이름 충돌(LeafyGreen 등). GOV.UK 는 type=number 대신 글자칸+숫자 키패드 권장(확인 필요). HIG watchOS·tvOS 미지원. APG 날짜 스핀버튼 폐기 |
+| 자동완성 Autocomplete | **종류** 목록형(APG, USWDS 외 다수) · 인라인 채움형(APG) · 자유 입력 허용(Fluent, Cloudscape 외 1) · 단일·다중(Primer, Polaris) · 새 항목 추가(Primer) · 태그·토큰 결합(Primer, Polaris) · 분류·그룹 결과(Ant, Fiori 외 2) · 객체 조회(SLDS) · 지역·도시 연동(Italia) · 큰 검색(Italia) / **크기** 소·중·대(TDesign, Semi) / **상태** 오류 등 상태(TDesign, Ant 외 1) · 빈 결과(TDesign, Semi) · 검증(Italia) · 로딩·지연 로딩(Cloudscape, Polaris 외 1) / **배치** 펼침 위치(TDesign, Semi) / **특수 용도** 원격·비동기 검색(TDesign, Cloudscape 외 2) · 항목 사용자 정의(Ant, TDesign 외 1) · 대소문자 무시(Ant) · 필터 방식(Fiori) · 앞뒤 동작(Polaris) · 입력칸 변형(Ant) | Combo box(USWDS, Fluent 외 2) · Autosuggest(Cloudscape) · Suggest(Blueprint) · Lookups(SLDS) · suggestions(Fiori, KoliBri) · Datalist(OpenUI) · Autocompletamento(Italia) | APG 에서는 콤보박스의 하위 종류, 인라인 채움은 남은 글자를 선택 상태로 보여 줌 |
+| 다중 선택 Multi-select | **종류** 셀렉트 다중(TDesign, Ant 외 3) · 콤보 다중·필터(SmartHR, Carbon 외 6) · 토큰·칩 표시(Fiori, Cloudscape 외 2) · 문구형 트리거(Cloudscape) · 체크박스 대화창(SLDS) · 태그 선택기(Fluent, Blueprint) · 포함·제외 3상태(EUI) · API 연동(freee) / **상태** 오류·비활성(TDesign) · 최대 선택 수(TDesign) · 토큰 개수 제한(Cloudscape) / **배치** 넘침 가로·세로 늘림·가로 스크롤(LeafyGreen) · 긴 항목(TDesign) / **특수 용도** 전체 선택(Fiori, ECL 외 2) · 선택 개수 표시(Carbon, ECL 외 1) · 검색 필터(ECL, EUI 외 2) · 그룹(Fiori, Cloudscape) · 가상 스크롤(EUI) · 키보드 이동(Geist) | MultiSelect(Carbon, Blueprint) · MultiComboBox(Fiori, freee 외 1) · Liste déroulante riche(DSFR) · Multiselect(Cloudscape) · Pills listbox(SLDS) · TagPicker(Fluent) · Selectable(EUI) | GOV.UK: 셀렉트로 여러 개 고르게 하지 말고 체크박스 사용. M3 의 Button group 다중 선택은 다른 개념(버튼 묶음) |
+| 셀렉트 Select | **종류** 단일 선택(Atlassian, iX 외 다수) · 다중 선택(Semi, Ant 외 9) · 태그형 다중·태그 접기(Ant, TDesign) · 검색 가능(TDesign, Ant 외 7) · 새 항목 만들기(TDesign, Semi 외 4) · 원격·비동기 로딩(TDesign, Semi 외 3) · 옵션 그룹(TDesign, Ant 외 9) · 체크박스형·라디오형 목록(Atlassian, PatternFly 외 1) · 네이티브(Carbon, Primer 외 4) · 직접 그린 목록(Carbon, SLDS 외 2) · 앵커형·모달형 패널(Primer) · 풍부한 여러 줄 옵션(EUI, Cloudscape) · 사용자 정의 항목(Fiori, Blueprint) · 국가 선택(Atlassian) · 인라인(Carbon) · 직접 입력(iX) · 팝업 버튼형(HIG) / **모양** 테두리형(Ant, M3 외 1) · 채움형(Ant, M3 외 1) · 테두리 없음(TDesign, Ant) · 밑줄형(Ant, Fluent) · 조용한 quiet(Spectrum) · Fluid(Carbon) · 미니멀(Blueprint) · 알약 표시(Ágora) / **크기** 2단 S·M(Serendie, SmartHR 외 2) · 3단(freee, Primer 외 3) · 4단(Spectrum, LeafyGreen) · 최대 폭·너비 맞춤(freee, Pajamas) / **상태** 기본·비활성(Serendie, DSFR 외 1) · 오류(Serendie, Carbon 외 8) · 경고(Carbon, Ant 외 1) · 성공(DSFR) · 읽기전용(Carbon) · 비활성 사유(Cloudscape) · 결과 없음·빈 메시지(Blueprint, Primer) / **배치** 라벨 위·옆(Spectrum) · 펼침 방향 위·오른쪽(NSW, Ant) · 여러 줄 보이기(KoliBri) · 최대 높이·보이는 개수(NSW, Ágora) · 선택지 가로 배치(TDesign) / **특수 용도** 힌트·도움말(GOV.UK, DSFR 외 3) · 앞뒤 아이콘·접두접미(TDesign, Ant 외 3) · 지우기(Semi, iX 외 1) · 최대 선택 수(TDesign, Ant) · 가상 스크롤(TDesign, Ant 외 3) · 맨 아래 더 불러오기(TDesign, PatternFly) · 연동(Semi) · 메뉴 구분선·푸터(Spectrum, PatternFly) · 검증 시점(GCDS) · AI presence(Carbon) | Picker(Spectrum) · SelectBox(freee) · Liste déroulante(DSFR) · Dropdown(Carbon, Fluent 외 2) · Picklist(SLDS) · SelectPanel(Primer) · Pop-up button(HIG) · Input Select(Ágora) · SuperSelect(EUI) · HTMLSelect(Blueprint) · Select Menu(OpenUI) | 「Dropdown」은 시스템마다 셀렉트일 수도 메뉴일 수도 있음 → 지시문에 구분. Carbon 은 Select=네이티브, Dropdown=직접 그린 목록. GOV.UK·USWDS 는 가능하면 라디오 먼저, DSFR 은 6~15개에 권장. SmartHR 은 선택지 수로 Combobox 와 구분, 즉시 반영되는 보기 전환엔 금지. 동작 모음은 메뉴로(Serendie). APG 는 접히는 리스트박스 폐기 → 선택 전용 콤보박스. Pajamas 네이티브 다중은 비권장. HIG 팝업 버튼은 tvOS·watchOS 미지원. |
+| 데이트 피커 Date picker | **종류** 단일 날짜(Serendie, Fiori 외 다수) · 기간 범위(Serendie, Carbon 외 12) · 여러 날짜(TDesign, Semi 외 2) · 날짜+시각(TDesign, Ant 외 10) · 시각만(KoliBri, Atlassian) · 연·분기·월·주 단위(TDesign, Ant 외 3) · 카운트다운(HIG) · 달력만·인라인(Serendie, TDesign 외 4) · 독립 달력(Cloudscape, Fluent) · 입력만 간단형(Carbon, iX) · 대화상자형·콤보박스형(APG) · 도킹·모달·모달 입력(M3) · compact·inline·wheels(HIG) · 텍스트형·그래픽형(HIG) · 칸 나뉜 입력(LeafyGreen, Spectrum) · 입력 마스크(Ant, BaseWeb) / **크기** 2~3단(Ant, SGDS 외 2) · compact(Semi, Geist 외 1) · 표시 달 수 1~3(Spectrum, Polaris) · 모서리 각짐·둥긂(OpenUI) / **상태** 기본·입력됨·오류·비활성(Serendie, ECL 외 3) · 읽기전용(Ágora) · 필수(ECL, PatternFly) / **배치** 위·아래 펼침(SGDS) · 가로·세로(BaseWeb, Geist) · 프리셋 위치(TDesign, Semi) · 표 안(SLDS) · 위·아래 슬롯(Semi, Ant) / **특수 용도** 최소·최대·불가 날짜(USWDS, Ant 외 7) · 주 시작 요일·주차(TDesign, Fiori) · 확인 버튼(Semi, Ant) · 날짜 형식·로캘(SGDS, NSW 외 3) · 시간대·UTC 표시(Geist, LeafyGreen 외 1) · 셀 직접 그림(TDesign, Ant 외 1) · 불기 표기(Ant) · AI presence(Carbon) | Calendar(TDesign, Fluent 외 1) · InputDate(KoliBri) · Input calendario(Italia) · Date field(Polaris) · DateInput(Blueprint) · Datetime picker(Atlassian, SLDS 외 1) · DateTimePicker(Fiori) | SmartHR 날짜·월·시각 피커는 셋 다 비권장. M3 는 옛 데스크톱형→도킹, 모바일형→모달로 이름 변경, 웹 미구현. APG 날짜 스핀버튼 방식은 폐기. HIG 카운트다운은 inline·compact 불가. |
+| 체크박스 Checkbox | **종류** 단독·그룹(Carbon, GCDS 외 다수) · 카드·타일형(Semi, USWDS 외 1) · 버튼형(freee, KoliBri 외 1) · 스위치형(KoliBri) · 「해당 없음」 배타 선택(GOV.UK) · 전체 선택(TDesign, Ant) · 부모·자식 계층(Ágora, HIG 외 1) · 선택 시 추가 질문(GOV.UK) · 설명 포함(freee, LeafyGreen 외 3) · 링크 포함(TDesign) · 모양 사각·원(Fluent) · 강조(Spectrum) · 다크(Ágora) / **크기** 작게·보통·크게(freee, GOV.UK 외 4) / **상태** 선택·미선택·혼합 indeterminate(Serendie, Carbon 외 22) · 오류(Carbon, Spectrum 외 9) · 경고(Carbon) · 성공(DSFR, Primer) · 비활성(Italia, ECL 외 다수) · 읽기전용(Carbon, Fiori 외 1) · 필수(Spectrum, ECL 외 3) / **배치** 세로·가로 나열(Semi, DSFR 외 3) · 라벨 왼쪽·오른쪽(KoliBri, Fluent 외 3) · 여러 줄 라벨(Serendie, BaseWeb) · 인라인(Blueprint) · RTL(SLDS) / **특수 용도** 최대 선택 수(TDesign) · 피드백 방식(SGDS) · 검증 시점(GCDS) · AI presence(Carbon) | Check Box(Serendie) · Case à cocher(DSFR) · InputCheckbox(KoliBri) · Checkbox button(SLDS) · ToggleButton(freee) | HIG 체크박스는 macOS 전용, iOS 는 스위치·토글 버튼. 창 틀(툴바·상태 막대)에 두지 않음(HIG). 보기 전환용 금지(SmartHR). APG 는 Space 로만 토글, 혼합 상태 부모는 클릭 시 전체선택↔전체해제 순환. |
+| 세그먼트 컨트롤 Segmented control | **종류** 단일 선택(공통) · 다중 선택(Fiori, M3 외 6) · 순간 동작(HIG) · 아이콘·아이콘만(Ant, Carbon 외 6) · 링크형(freee) · 탭형 패널 전환(Ágora)(확인 필요) / **모양** 둥근(Ant) · 트랙 유무(Spectrum) · 기본·연함(Primer) · 색·모양 변형(Ágora) / **크기** 2~4단(SmartHR, freee 외 7) / **상태** 비활성(TDesign, DSFR) / **배치** 꽉 채움(TDesign, Spectrum 외 5) · 세로(Ant, Spectrum 외 1) · 고정 폭·스크롤(Fluent, BaseWeb) · 좁은 화면 라벨 숨김·드롭다운 전환(Primer) · 내비게이션 바 안(Fluent) / **특수 용도** 범례·설명(DSFR) · 배지·힌트 점(BaseWeb) · 툴팁(Geist) · 화살표 키 즉시 변경(Spectrum) · 항목 2~5개(Spectrum, M3) | ContentSwitcher(Carbon) · SegmentedButton(Fiori, M3) · Toggle group(PatternFly) · ToggleGroup(Ágora) · ButtonGroup(BaseWeb, EUI) · Checkbox button group(SLDS) · Radio button형(TDesign, Semi) · Contrôle segmenté(DSFR) · Button group(USWDS) · Switch(Geist) | M3 Expressive 는 세그먼트 버튼 비권장 → 연결형 버튼 그룹. HIG watchOS 미지원, macOS 본문 보기 전환은 탭 뷰. 줄바꿈 금지(SmartHR, Fluent). DSFR·Carbon 은 같은 내용 보기 전환용. SmartHR: 객체 전환은 TabBar, 켜고 끄기는 Switch. Geist 의 Switch 는 토글 스위치가 아닌 다른 개념. |
+| 별점 Star rating | **종류** 입력형·표시형(Fluent, Ant 외 3) · 압축 표시형(Fluent) · 버튼형 평가(Ágora) · 이모티콘 5단계(BaseWeb) · 라디오 그룹형·슬라이더형(APG) · 레벨 인디케이터 별점(HIG) · 설문 안 별점(PatternFly) / **크기** 크기 조절(TDesign, Fiori 외 2) / **색** brand·marigold·neutral(Fluent) · 강조(Spectrum) · 색 변형(Ágora) / **상태** 읽기전용(Ant, Italia 외 3) · 오류·필수(ECL, Ágora) · 비활성(Ágora) / **특수 용도** 반 개(TDesign, Ant 외 3) · 지우기(TDesign, Ant) · 문구 설명(TDesign, Ant 외 1) · 아이콘·모양 바꾸기(TDesign, Ant) · 최대값·개수(Fiori, TDesign) | Rate(TDesign, Ant) · Rating(Semi, Spectrum 외 3) · RatingIndicator(Fiori) · RatingDisplay(Fluent) · Rating field(ECL) | HIG 별점은 macOS 전용. Spectrum 은 디자인 전용(코드 없음). APG 는 라디오형·슬라이더형 중 하나로. |
+| 빠른 선택 칩 Quick date chips | **종류** 패널 프리셋(TDesign, Semi 외 3) · 상대 기간 옵션 목록(Fiori, Cloudscape) · 빠른 선택 패널(EUI) · 기간 드롭다운(iX) / **배치** 패널 좌·우·위·아래(TDesign, Semi) / **특수 용도** 사용자 정의 기간(iX) · 기본값(Geist) · 최근 몇 분~하루(Cloudscape) | presets(TDesign, Ant) · 바로가기(Semi) · DynamicDateRange(Fiori) · shortcuts(Blueprint) · quick select(EUI) · Date dropdown(iX) | Fiori 는 입력칸+옵션 목록, Cloudscape 는 라디오 목록 — 칩 모양이 아님. |
+| 피커 Picker (휠 피커) | **종류** 휠(HIG, Semi 외 1) · 날짜·시각 휠 조합(TDesign, M3) · 지역 선택(TDesign) · 스크롤 필드 스크롤·직접 입력(M3) · 디지털 크라운(HIG) · 긴 목록은 버튼→목록(HIG) / **크기** 자리 수 S·M·L(M3) · 높이 조절(TDesign) / **특수 용도** 유한·무한 순환(M3) · 간격 단위(TDesign, HIG) · 요일 표시·제목(TDesign) · 여러 개 조합(M3) | ScrollList(Semi) · Scroll fields(M3) · DateTimePicker(TDesign) | M3 스크롤 필드는 Compose 에만 구현(2026-12 기준). |
+| 칩 Chip (필터 칩) | **종류** 선택형(체크형) 태그(TDesign, Carbon 외 3) · 동작형(Carbon) · 필터 칩(M3, iX 외 2) · 보조·입력·제안 칩(M3) · 주+보조 동작(Fluent) · 적용 조건 칩(눌러 수정)(freee) · 링크형 묶음(Italia, NSW) · 클릭·제거(Polaris) · 채움·테두리·브랜드(Fluent) · 색 변형(Italia, LeafyGreen) · 올림 선택(M3) · 어두운 배경(NSW) / **크기·밀도** 기본·큰 등 크기(Italia, DSFR 외 1) / **상태** 비활성(Italia) · 선택·해제(DSFR, Ant) / **배치·위치** 묶음·칩 세트(TDesign, DSFR 외 2) / **특수 용도** 제거 가능(M3, iX 외 2) · 선택 개수 숫자(EUI) · 다중 선택(EUI) · 말줄임(LeafyGreen) | CheckTag(TDesign) · FilterTag(freee) · CheckableTag(Ant) · Tag(DSFR, NSW) · InteractionTag(Fluent) · Clickable chip(Polaris) · FilterButton·FilterGroup(EUI) · Filter chip(iX) | M3 는 M2 액션 칩을 보조·제안으로 나누고 선택 칩은 필터 칩에 흡수. DSFR·NSW 는 칩을 태그의 변형으로 묶음 |
+| 기간 선택 Date range (체크인·체크아웃) | **종류** 기간 모드(Serendie, TDesign 외 2) · 시작·끝 두 칸 연결(USWDS, Blueprint) · 두·세 달 동시 표시(Spectrum, Blueprint) · 한 달 보기(Blueprint) · 전면 모달(M3) · 일·주·근무주·월 단위(Fluent) · 절대·상대 기간(Cloudscape) · 날짜·시간·일시 범위(iX) / **특수 용도** 범위 강조(USWDS) · 상대 프리셋(Cloudscape) · 단위 초~년(Cloudscape) · 기간 한도 해제(TDesign) · 하루 범위 허용(Blueprint) | DateDurationField(freee) · DateRangePicker(Fiori, Blueprint) · RangePicker(Ant) · Date picker double·triple(Spectrum) · DateRangeInput(Blueprint) · DatePickerRange(EUI) · Range field(iX) |  |
+| 날짜 입력 vs 날짜 선택 | **종류** 칸 입력형(freee, GOV.UK 외 1) · 달력형(freee, GOV.UK 외 1) · 월 셀렉트+일·연 칸(USWDS) · 형식 마스크 입력(Cloudscape) / **상태** 빈 값 허용(freee) | DateInput·DatePicker(freee) · Dates(GOV.UK) · Memorable date(USWDS) · Date input(Cloudscape) | 기억하는 날짜는 칸 입력, 가까운 날짜를 고를 때만 달력(GOV.UK, USWDS) |
+
+### 20-4. 입력하는 것 (Input)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 파일 첨부 File upload | **종류** 버튼형(Carbon, SGDS 외 5) · 끌어놓기형(Carbon, Ant 외 14) · 입력칸형(Fiori, TDesign) · 이미지·사진 벽(Ant, Semi 외 3) · 아바타형(Ant, Semi 외 1) · 갤러리(Italia) · 폴더 업로드(Ant, Semi) · 붙여넣기(Ant) · 텍스트 미리보기·편집(PatternFly) · 파일 목록·토큰·카드(Cloudscape, SLDS 외 4) · 통합형(SLDS) / **크기** 소·중·대(Spectrum, Carbon 외 3) · 채움 폭(Blueprint) / **상태** 대기·업로드 중·완료·실패(Carbon, Fiori 외 6) · 끌어오는 중 강조(Spectrum, SLDS) · 진행 막대(Ant, PatternFly 외 1) · 오류(USWDS, DSFR 외 4) · 비활성(USWDS, DSFR 외 1) · 처리 중 메시지(freee) / **배치** 토큰 가로·세로(Cloudscape) · 모바일 격자·목록(TDesign) / **특수 용도** 단일·다중(USWDS, DSFR 외 9) · 형식 제한(Ant, USWDS 외 5) · 개수·크기 제한(Semi, Ant 외 3) · 수동 업로드(Ant, Semi) · 자르기(Ant, Semi 외 1) · 목록 끌어 정렬(Ant) · 파일명 줄임(NSW) · 올린 파일 재사용(GOV.UK) · 지우기(EUI) · 라벨 숨김(Polaris) | Drop zone(Spectrum, Polaris 외 1) · File input(USWDS, Cloudscape) · Ajout de fichier(DSFR) · FileUploader(Carbon, BaseWeb) · UploadCollection(Fiori) · FilePicker(EUI) · DropZone(SmartHR) · FileDropArea(freee) · File selector(SLDS) · Uploader Button(Ágora) | Cloudscape 는 업로드·놓기 영역·입력·토큰 묶음을 4개로 분리. SmartHR 은 여러 개 둘 때 규칙을 따로 둠 |
+| 텍스트 영역 Textarea | **종류** 기본(대부분) · 카드형(TDesign) · 줄 번호(Semi) / **크기** 소·중·대(freee, BaseWeb 외 2) · 폭 s·m·l(ECL) · 줄 수 지정(GOV.UK, Cloudscape 외 5) · 최대 줄·최대 높이(Polaris, Spectrum) / **상태** 기본·포커스·오류·비활성(Serendie, TDesign 외 다수) · 경고(Cloudscape) · 검증(Primer, PatternFly) · 읽기전용(PatternFly, Geist 외 1) / **배치** 라벨 배치(TDesign) / **특수 용도** 높이 자동(Serendie, TDesign 외 9) · 크기 조절 세로·가로·둘 다·없음(Fluent, Primer 외 6) · 글자 수 표시(Fiori, TDesign 외 7) · 최대 길이 강제·초과 허용(KoliBri) · 검증 시점(GCDS) · Enter 제출·Shift+Enter 줄바꿈(Pajamas, Semi) · 글자 길이 계산 사용자 정의(Semi) · Fluid(Carbon) | Text area(Serendie, Spectrum 외 5) · Text views(HIG) · zone de texte(DSFR) · Input Text Area(Ágora) | SmartHR: 글자 수 상한이 있으면 남은 글자 표시. HIG tvOS 는 읽기 전용만 |
+| 라벨 Label | **종류** 기본(대부분) · 라벨+설명·도움 문구(Semi, Cloudscape 외 3) · 정보 링크·보조 정보(Cloudscape, Blueprint) · 페이지 제목 겸용(GOV.UK) · 숨김 라벨(GCDS, KoliBri 외 1) · 묶음 범례(Fieldset·Legend)(SmartHR, GOV.UK 외 3) · 칸 안쪽 라벨(Semi) · 하위 라벨(Blueprint) · 라벨 뒤 덧붙임(EUI) · 선택 가능 라벨(HIG) · 사용자 컨트롤 감싸기(iX) · 앞 시각요소(Primer) / **크기** 소·중·대·특대(GOV.UK, Fluent 외 1) · 굵기(Fluent) / **상태** 필수 표시(TDesign, Fiori 외 2) · 비활성(Fluent, Pajamas) · 검증 오류·성공(Primer, BaseWeb 외 1) / **배치** 위·옆(왼쪽·오른쪽)(TDesign, Spectrum 외 4) · 한 줄·세로 배치(TDesign) · 콜론·줄바꿈(Fiori) · 인라인(Blueprint) / **특수 용도** 대소문자 그대로(Geist) · 늘이기(Cloudscape) · 글자 수(BaseWeb) | FormControl(SmartHR, freee 외 2) · Field label(Spectrum) · FormLabel(Carbon) · Legend(GOV.UK, USWDS) · Form field(Cloudscape, LeafyGreen) · FormGroup(Blueprint) · FormRow(EUI) · Field label(iX) | Fluent: 위 배치가 기본, 자리표시자로 라벨 대체 금지. SmartHR: 입력 1개=FormControl, 2개 이상=Fieldset |
+| 검색어 강조 Highlight | **종류** 강조 스타일·단어별 스타일(Semi) · 굵게(Fiori) · 일치 개수·이동(PatternFly) / **특수 용도** 대소문자 구분·전체 일치(EUI) · 태그 지정(Semi) | Mark(EUI) |  |
+| 플로팅 라벨 Floating label | **종류** 채움형·외곽선형(M3) | 텍스트 필드 라벨(M3) | Fluent·HIG 에는 없음(Fluent 는 위 고정 라벨) |
+| 최근 검색어 Recent searches | **종류** 최근 기록 드롭다운(Pajamas) / **특수 용도** 기록 지우기(Pajamas) | Search history(Pajamas) |  |
+| 검색창 Search field | **종류** 기본 · 펼침형(돋보기→입력)(Carbon, iX 외 1) · 버튼 결합·제출 버튼(Ant, PatternFly) · 아이콘 버튼 작은형(USWDS) · 입력 중 후보·자동완성(Serendie, Italia 외 3) · 범위 선택(Fiori, freee 외 1) · 질의 문법·필터 바(EUI) · 고급 검색 폼(PatternFly) · 음성 입력(Ágora) · 검색 막대+검색 뷰(M3) · 컨테이너형·구분형(M3) · 헤더 전체 검색·페이지 안 검색(DSFR, Fiori) · 텍스트 필터(Cloudscape) / **모양** 사각·둥금(TDesign) · 테두리·밑줄·채움(Fluent) · 테두리 없음(freee) · Fluid(Carbon) / **크기** 2~4단(Serendie, Carbon 외 6) / **상태** 기본·입력됨·비활성(Serendie) · 로딩(Ant, Geist 외 1) / **배치** 탭 바 검색 탭·툴바·본문 인라인(HIG) · 툴바 끝·사이드바 맨 위(HIG) / **특수 용도** 취소 버튼(TDesign) · 지우기(Cloudscape) · 결과 개수·다음 일치 이동(PatternFly, Cloudscape) · 입력 즉시 검색·엔터 검색(Pajamas, EUI) · 최근 검색(Pajamas) · 단축키 힌트(Geist) · 포커스 시 넓어짐(M3, Fluent) · 최대 길이(TDesign) · get·post(GCDS) | Input.Search(Ant) · ExpandableSearch(Carbon) · Barre de recherche(DSFR) · SearchBox(Fluent) · Search Bar(Ágora, EUI) · Text filter(Cloudscape) · Expanding search(iX) · Ricerca con autocompletamento(Italia) | HIG 는 아래 툴바에 공간 있으면 아래 우선, 입력과 동시에 검색. Pajamas 는 입력 즉시형과 버튼형의 시각 차이를 규정. |
+| 글자 수 카운터 Character counter | **종류** 현재/최대(Polaris, M3) · 남은 글자 수(Pajamas) · 글자·단어 수(GOV.UK) · 일정 비율 넘으면 표시(GOV.UK) · 자동 표시(Carbon, Ant 외 2) / **상태** 초과 경고·오류색(Pajamas, BaseWeb) · 초과 막기·허용(KoliBri) / **특수 용도** 사용자 정의 셈 이모지·바이트(Carbon, Ant 외 2) | Character count(USWDS, GOV.UK 외 1) · hasCounter(KoliBri) · showCharacterCount(Polaris) | GOV.UK 는 너무 빡빡한 한도를 피하라고 함. 대부분 입력칸 옵션이고 Pajamas 만 별도 컴포넌트. |
+| 마스크 입력 Masked input | **종류** 전화번호(freee, USWDS) · 날짜 형식(Ant, BaseWeb) · SSN·우편번호·영숫자(USWDS) · 프리셋 형식(freee) · 하이픈 허용 코드(freee) · 사용자 마스크(BaseWeb, Fluent) / **특수 용도** 입력하며 형식 문자 채움(USWDS) | FormattedTextField·PhoneNumberField·NumeralCodeInput(freee) · Input mask(USWDS) · MaskedInput(BaseWeb) | GOV.UK 는 입력 마스킹을 피하라고 함 — USWDS 와 반대. |
+| 강도 표시기 Strength meter | **종류** 강도 막대+조건 안내(Italia, PatternFly) · 조건 체크리스트형(USWDS, DSFR 외 1)(확인 필요) | Validation(USWDS) · Mot de passe(DSFR) · Password con misuratore(Italia) · stateNotifications(LeafyGreen) | USWDS·DSFR·LeafyGreen 은 점수 막대가 아니라 조건 체크리스트형. |
+| 키패드 종류 Input mode | **종류** 기본·ASCII·URL·이메일·전화·숫자·소수점·웹 검색 등(HIG, M3) · Return 키 문구(HIG) · 사용자 키보드(HIG) | Virtual keyboards(HIG) · input type(M3) | HIG 가상 키보드는 macOS 미지원. |
+| 텍스트 필드 Text field | **종류** 채움형(M3, Ant 외 2) · 테두리형(M3, Ant 외 1) · 밑줄형(Ant, Fluent) · 테두리 없음(TDesign, freee 외 2) · 조용한형(Spectrum) · 칸 안 라벨형(Carbon) · 둥근형(Geist, Blueprint) · 고정폭 글꼴(Primer) · 카드형(TDesign) · 입력 유형 이메일·숫자·전화·URL·검색·비밀번호(Fiori, GCDS 외 8) · 날짜·시간 유형(DSFR, SGDS) · 금액 입력(SmartHR, Polaris) · 코드용 맞춤법 끔(GOV.UK) / **크기·밀도** 크기 3~4단(Carbon, Ant 외 12) · 조밀형(EUI, iX) · 폭 단계(USWDS, ECL 외 2) · 글자 수 기준 고정 폭(GOV.UK) · 꽉 찬 폭(Primer) · 자동 폭(TDesign) / **상태** 오류(Carbon, USWDS 외 15) · 성공·유효(TDesign, USWDS 외 5) · 경고(TDesign, Carbon 외 3) · 정보(NSW, iX) · 비활성(Serendie, DSFR 외 3) · 읽기 전용(Carbon, KoliBri 외 6) · 로딩(freee, SLDS 외 2) · 필수 표시(Serendie, ECL) / **배치·위치** 앞뒤 아이콘·접두접미(M3, Ant 외 10) · 앞뒤 붙임 addon(Semi, Ant 외 4) · 뒤 단위(freee, GOV.UK) · 인라인 라벨(Carbon, Fluent) · 라벨 가로·세로(TDesign) · 라벨 숨김(KoliBri, Pajamas) · 정렬 시작·끝(TDesign, iX) / **특수 용도** 지우기 버튼(Semi, Fiori 외 6) · 글자 수 표시(TDesign, Carbon 외 6) · 칸 안 동작 버튼(KoliBri, Primer 외 3) · 제안(Fiori) · 필터 칩 내장(PatternFly) · 숫자 포매터(HIG) · 앞 말줄임(PatternFly) · AI 표시(Carbon) · IME 대응(Semi) · 검증 시점 지정(GCDS) · 키패드 지정(GCDS, Cloudscape) · 입력 묶음(TDesign) | Input(TDesign, Ant 외 9) · TextInput(Carbon, Primer) · Champ de saisie(DSFR) · InputText(KoliBri) · Text input group(PatternFly) · InputGroup(Blueprint) · FieldText(EUI) · Forms(NSW) | 플레이스홀더에 설명·예시 넣지 말 것(GOV.UK, SmartHR). 복사·붙여넣기 막지 말 것(GOV.UK). Polaris 는 입력 종류별로 컴포넌트를 나눔. HIG watchOS 는 텍스트 입력을 꼭 필요할 때만. LeafyGreen 은 오류와 별도로 「유효」 상태를 둠 |
+| 비밀번호 보기 Show password | **종류** 보기·숨기기 토글(Carbon, Ant 외 7) · 보기 체크박스(DSFR) · 계정 만들기용(규칙 실시간 확인)(DSFR) · 로그인용(찾기 링크)(DSFR, PatternFly) · 보기 버튼 dual(EUI) · 보안 필드(HIG) / **크기·밀도** 크기 4단(LeafyGreen) / **상태** 읽기 전용(Ágora, Pajamas) · 비활성(Pajamas) · 오류·경고·유효(LeafyGreen) / **특수 용도** 길이 제한(Ágora) · 조건 알림(LeafyGreen) · 아이콘(Ágora) | Password Field(Serendie, freee 외 1) · PasswordInput(Carbon) · Input.Password(Ant) · Mot de passe(DSFR) · InputPassword(KoliBri) · Secure text field(HIG) · FieldPassword(EUI) | 「비밀번호 확인」 칸 넣지 말고 붙여넣기 허용(GOV.UK). 민감 정보는 반드시 보안 필드(HIG) |
+| 태그 입력 Tag input | **종류** 토큰 입력(Fiori, Spectrum 외 4) · 목록에서 고르기(Fluent, Ant) · 입력해 거르기(Fluent) · 키-값 태그 행(Cloudscape) · 사용자 생성 토큰(Pajamas) · 편집·추가 버튼(PatternFly) · 입력 칩(M3) · 아바타·썸네일 태그(Spectrum) / **크기·밀도** 크기 3~4단(Spectrum, Primer) / **상태** 검증(Primer) / **배치·위치** 넘침 스크롤·줄바꿈(TDesign, Semi 외 1) · 넘치면 +N·접기(Fiori, TDesign) · 자동 폭(TDesign) · 왼쪽 아이콘·오른쪽 요소(Blueprint) / **특수 용도** 최대 개수(TDesign, Cloudscape) · 끌어 정렬(TDesign, Semi) · 일괄 추가·삭제(TDesign, Semi) · 중복 허용(TDesign) · 붙여넣기·포커스 잃을 때 추가(Blueprint) · 구분자(Blueprint) · 값 도움 아이콘(Fiori) · 키 자동완성(Cloudscape) · 연속 선택(Pajamas) | TagInput(TDesign, Semi 외 1) · MultiInput·Tokenizer(Fiori) · Tag field(Spectrum) · Select tags(Ant) · Token fields(HIG) · TagPicker(Fluent) · Input chips(M3) · Tag editor(Cloudscape) · TextInputWithTokens(Primer) · Token selector(Pajamas) · Label group(PatternFly) | HIG 토큰 필드는 macOS 전용. Primer TextInputWithTokens 는 deprecated 표시. Cloudscape Tag editor 는 클라우드 리소스 태그용 |
+| 안내 문구 Helper text | **종류** 라벨 아래 힌트(GOV.UK, USWDS 외 2) · 입력 제약 문구(Cloudscape) · 조건 목록(PatternFly) · 보조 문구(M3, Fluent) / **크기·밀도** 크기 4단(Spectrum) / **상태** 중립·부정(Spectrum) · 정보·경고·유효·오류(iX) / **특수 용도** 아이콘 표시·숨김(Spectrum, PatternFly) | Help text(Spectrum) · helperText(Carbon, Blueprint) · Hint(GOV.UK, USWDS 외 1) · texte d'aide(DSFR) · Supporting text(M3) · Field hint(Fluent) · constraintText(Cloudscape) · FormHelpText(EUI) | 오류 문구와 같은 자리를 공유(Spectrum). iX 는 정보·경고·유효·오류 중 우선순위로 하나만 표시 |
+| 인증번호 칸 OTP input | **종류** 칸 수 지정(Ant, BaseWeb) · 마스크(Ant, BaseWeb) · 구분자(Ant) · 형식 제한(Semi) / **크기·밀도** 크기(BaseWeb) / **상태** 상태 표시(BaseWeb) / **특수 용도** 자동 포커스 이동(BaseWeb, Semi) · 붙여넣기(BaseWeb) · 자릿수 칸(HIG) | PinCode(Semi, BaseWeb) · Input.OTP(Ant) · Digit entry views(HIG) | HIG 숫자 칸 입력은 tvOS 전용이라 모바일 OTP 와 맥락이 다름 |
+| 지우기 버튼 Clear button | **종류** 입력칸 지우기(Spectrum, Ant 외 6) / **크기·밀도** 크기(Spectrum) / **배치·위치** 배경 위 사용(Spectrum) / **특수 용도** 지우기 콜백·단축키 힌트(Geist) | allowClear(Ant, iX) · showClearIcon(Fiori) · dismiss(Fluent) · Clearable Input(Geist) · clearable(BaseWeb) |  |
+| 플레이스홀더 Placeholder | — (HIG, Fluent 외 1 모두 별도 배리에이션 없음) |  | 필수 정보를 자리표시자에 넣지 말 것(Fluent) |
+| 추천 검색어 Suggested searches | **종류** 검색 제안 목록(M3, HIG) · 제안 토큰(HIG) | Search suggestions(M3) |  |
+
+### 20-5. 누르는 것 (Action)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 아이콘 버튼 Icon button | **종류** 채움·톤·외곽선·고스트(Serendie, M3 외 3) · 기본·주·은은한(Atlassian, freee 외 1) · 위험(freee) · 토글형(M3, iX) · 닫기 버튼(Spectrum) · 뒤로·이동형(freee) · 누르고 있기 표시(Spectrum) · 버튼 묶음·피드백(Cloudscape) · 사각·이미지 버튼(HIG) · 원·사각(Serendie, M3 외 2) / **크기** S·M·L(Serendie, Primer 외 8) · 폭 좁게·넓게(M3) · 아이콘 크기 12~24(iX) / **상태** 비활성(freee) · 로딩(SGDS) · 조용한·강조(Spectrum) · 배경 위(Spectrum) / **특수 용도** 툴팁 필수(Carbon, Primer 외 1) | IconOnlyButton(freee) · Action button(Spectrum) · ButtonIcon(EUI) · Image button(HIG) · Icon toggle button(iX) | 접근성 이름 반드시 유지(KoliBri, DSFR). M3 토글: 해제=윤곽 아이콘, 선택=채운 아이콘. HIG 사각·이미지 버튼은 툴바에 두지 않음. Cloudscape 버튼 묶음은 AI 응답 아래 동작용 |
+| 막힌 버튼 + 이유 | **종류** 숨김·비활성·이유 표시 판정(SmartHR) · 포커스 가능 비활성(Fluent, M3 외 3) · 사유 툴팁(Cloudscape, PatternFly 외 1) · 눌러서 이유 보기(Spectrum, Primer) · 비활성·읽기전용 구분(Carbon, Cloudscape) · 일반 비활성 스타일(GOV.UK) | disabledReason(Cloudscape) · isUnavailable(Spectrum) · inactive(Primer) · disabledFocusable(Fluent) · soft-disabled(M3) | GOV.UK: 비활성 버튼은 이유를 알기 어려워 가능하면 쓰지 말 것(두 번 제출 방지는 별도). HIG: 탭 바 버튼을 숨기거나 막지 말고 들어가서 이유 설명 |
+| 찜 Wishlist | **종류** 별 토글(PatternFly) · 표 즐겨찾기(PatternFly) · 메뉴 즐겨찾기(PatternFly) | favorite(PatternFly) |  |
+| 분할 버튼 Split button | **종류** 주 동작+화살표 메뉴(Carbon, Fiori 외 다수) · 체크박스 분할(PatternFly) · 디스클로저·콤보박스 분할(Pajamas) · 보조 동작 여러 개(EUI) · 버튼 그룹+넘침 메뉴(SLDS) / **모양** 기본·주·위험(LeafyGreen, Cloudscape) · elevated·filled·tonal·outlined(M3) · 반전(SLDS) · 변형(iX) / **크기** XS~XL(M3) / **상태** 비활성(SLDS) / **배치** 메뉴 위·아래·정렬(LeafyGreen, Geist) / **특수 용도** 메뉴 버튼 회전·모양 변형(M3) · 아이콘(Geist, SLDS) | ComboButton(Carbon) · Dropdown.Button(Ant) · SplitButtonGroup(Semi) · Dropdown split(TDesign) · Button dropdown(Cloudscape) · Split dropdown(Pajamas) · Menu toggle split(PatternFly) | Fluent: 주 동작을 메뉴에 반복하지 말 것. PatternFly 체크박스 분할은 일괄 선택용. |
+| 버튼 vs 링크 | **종류** 링크 모양 버튼(KoliBri, USWDS 외 1) · 버튼 모양 링크(KoliBri, M3) · 링크 기본·은은한·반전·브랜드 위(Fluent) · 인라인·아이콘 동반 링크(Fluent) · 구분 지침(NSW, APG) | ButtonLink·LinkButton(KoliBri) · Button unstyled(USWDS) · link variant(Pajamas) | 이동이면 링크, 동작이면 버튼(APG). 링크는 Enter 만, Space 아님. Fluent 은은한 링크는 접근성 낮아 아이콘 등 보조 단서 필요. Pajamas 는 링크를 쓸 수 없을 때만 버튼을 링크처럼. |
+| 플로팅 버튼 FAB | **종류** 기본 FAB(M3, Ant) · 확장 FAB 글자 포함(M3, TDesign 외 1) · FAB 메뉴·그룹(M3, Ant 외 1) · 브랜드 FAB(M3) · 맨 위로(Ant) / **모양** 원·사각(Semi, Ant) · 낮춘 그림자(M3) / **색** 기본·주(Ant) · primary·secondary·tertiary(M3) · AI 다색(Semi) / **크기** 작게·중간·크게(M3, Semi) / **상태** 스크롤 시 접힘(TDesign, Fluent) / **배치** 위치 지정·끌어 옮기기(TDesign, Ant) / **특수 용도** 배지(Semi, Ant) · 툴팁(Ant) · 진행 링(Ant) · 클릭 이동(Semi) | Fab(TDesign) · FloatButton(Semi, Ant) · Extended FAB(M3) · FAB menu(M3) | M3 Expressive: 작은 FAB·서피스 색 FAB·기준 확장 FAB 비권장, 스피드 다이얼은 FAB 메뉴로 대체, FAB 메뉴와 확장 FAB 동시 사용 금지. HIG 에는 FAB 없음(툴바 버튼). |
+| 주 버튼 Primary | **종류** 주(채움)(Carbon, M3 외 15) · 강조형(Fiori, Spectrum) · 보조·3차·고스트(Carbon, BaseWeb 외 4) · 위험(Carbon, Ant 외 6) · 긍정·부정·주의(Fiori) · 발견·AI(Atlassian) · 시작 버튼(GOV.UK, GCDS) · 링크형(Atlassian, GCDS 외 2) · 테두리형(Spectrum, Italia 외 4) · 점선(Ant) · 글자형·최소형(Ant, Blueprint) · 투명(Fiori, Ant 외 1) · 그라데이션(Ant) · 표현형(Carbon) · 토글(M3, APG) · 메뉴 버튼(APG) · 브랜드 초록(LeafyGreen) · 배경 명암별 색 세트(NSW) / **크기·밀도** 크기 3~5단(Carbon, M3 외 13) · 큰 버튼(USWDS) · 전체 폭·블록(Ant, NSW 외 4) · 여백 없음(EUI) · 조밀(Atlassian) · 모양 원·둥근·사각·알약(Ant, Fluent 외 3) / **상태** 로딩·대기(Ant, Spectrum 외 5) · 선택·활성(SGDS, BaseWeb 외 1) · 비활성(Ágora) · 비활성이지만 포커스 가능(EUI) · 누름 시 모양 변형(M3) / **배치·위치** 아이콘 앞·뒤(DSFR, ECL 외 5) · 아이콘만(Carbon, Ágora 외 1) · 어두운 배경용(GOV.UK, USWDS 외 3) · 글자 정렬(Blueprint, iX) · 라벨 숨김(ECL) / **특수 용도** 배지 부착(Fiori) · Return 키 응답(HIG) | Emphasized(Fiori) · Accent(Spectrum) · Filled button(M3) · Bouton primaire(DSFR) · prominent(HIG) · appearance=primary(Fluent) | 화면당 주 버튼 하나(Fiori, DSFR 외 2). ButtonSet 에서 주 버튼은 오른쪽(Carbon). Ant v5 는 type 대신 color+variant 조합. 대기 상태는 5초 이내 작업만(Spectrum). GOV.UK 기본 버튼은 초록. HIG 는 선택지 구분을 크기 말고 스타일로. 토글 버튼은 이름을 바꾸지 말고 눌림 상태만 바꿈(APG) |
+| 위험 버튼 Danger | **종류** 채움 위험(Carbon, GCDS 외 10) · 3차·고스트 위험(Carbon, BaseWeb) · 테두리 위험(LeafyGreen, BaseWeb) · 글자형 위험(SLDS, Primer) · 시스템 빨강 파괴 역할(HIG) · 되돌릴 수 없는 작업 전용 빨강(GOV.UK, KoliBri) | Negative(Spectrum, Fiori) · Warning button(GOV.UK) · Destructive(HIG, SLDS) · error(Geist) · dangerPrimary(BaseWeb) · DangerOutline(LeafyGreen) | M3·Fluent 버튼에는 위험 색 변형이 없음. 남용 금지, 확인 단계와 함께(GOV.UK). 파괴적 버튼을 기본 역할로 두지 않음(HIG) |
+| 하단 고정 버튼 Sticky CTA | **종류** 고정형·스티키형(SmartHR, freee) · 떠 있는 바닥 툴바(Fiori)(확인 필요) · 폼 하단 고정 바(SLDS, LeafyGreen 외 1) · 버튼 독(BaseWeb) / **배치·위치** 화면 크기별 배치(BaseWeb) · 위치 고정·상대(EUI) · 내용 밀어내기(EUI) / **특수 용도** 주·취소·뒤로 버튼(LeafyGreen, SLDS) · 오류 문구 포함(LeafyGreen) | FloatArea(SmartHR) · FormActions(freee) · FloatingFooter(Fiori) · Docked form footer(SLDS) · Button Dock(BaseWeb) · BottomBar(EUI) · Form Footer(LeafyGreen) | 데스크톱 폼에도 하단 고정 바를 씀(EUI, LeafyGreen, SLDS) |
+| 보조 버튼 Secondary | **종류** 보조(USWDS, GOV.UK 외 5) · 테두리형(USWDS, M3 외 2) · 테두리 없음·3차(DSFR, KoliBri 외 2) · 투명·고스트(KoliBri, Fluent 외 1) · 올림형·톤형(M3) · 텍스트형(M3, HIG) · 테두리 있는 bordered(HIG) · 색 변형 base·accent(USWDS) / **크기·밀도** 작은 버튼 좌우 여백 16dp(M3) | Bouton secondaire·tertiaire(DSFR) · Elevated·Tonal·Outlined·Text(M3) · bordered·plain(HIG) · subtle·transparent(Fluent) · outlined·minimal(Blueprint) | DSFR 은 그래픽 사용자 정의 금지. M3 는 중립 텍스트 버튼과 작은 버튼 24dp 여백을 비권장 |
+| 스와이프 액션 Swipe actions | **종류** 왼쪽·오른쪽·양쪽 스와이프(TDesign) · 아이콘 동작(TDesign) · 목록 편집·스와이프(HIG) · 제스처(M3) | SwipeCell(TDesign) · Gestures(M3) · Lists(HIG) |  |
+| 좋아요 Like | **종류** 좋아요·싫어요(Cloudscape) / **상태** 눌림(Cloudscape) | Button group feedback(Cloudscape) | AI 응답 평가용 |
+
+### 20-6. 이동·구조 (Navigation)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 앱 바 App bar (상단 바·내비게이션 바) | **종류** 전역 헤더(로고·검색·알림·사용자·앱 전환)(Carbon, Fiori 외 5) · 제목 줄+뒤로(Serendie, Polaris 외 2) · 검색 앱 바(M3, TDesign) · 작은·중간·큰 유연형(M3) · 이미지(TDesign) · 그라데이션·브랜드 배경(Fluent) · 세그먼트 탑재(Fluent) · 두 줄 쌓기(EUI) · 모바일 헤더(BaseWeb) · AI 버튼(Fiori) · 창 틀 툴바(HIG) / **크기** 크기 단계(TDesign) · 고정 폭(Blueprint) / **배치** 왼쪽·가운데 정렬(M3, TDesign) · 앞·가운데·뒤 3구역(HIG) · 화면 위 고정·떠 있음(BaseWeb, Blueprint 외 1) · 그룹 정렬(Blueprint) · 창 아래(HIG) / **특수 용도** 스크롤 시 채움색(M3) · 부제목(M3, Fiori) · 어두운 테마(EUI) · 색 사용자 정의(TDesign) · 알림 개수(Fiori, EUI) | Top App Bar(Serendie) · Navbar(TDesign, Blueprint) · UI shell header(Carbon) · ShellBar(Fiori) · Top nav(Spectrum) · Layout.Header(Ant) · Navigation bar(HIG, Fluent) · title-bar(Polaris) · AppNavBar(BaseWeb) · Header(EUI) · Application header(iX) | M3: top app bar → app bar 로 개명, 중간·큰 앱 바 비권장, 페이지 동작은 툴바로. HIG macOS: 툴바 항목은 모두 메뉴 막대에도 |
+| 더보기 Show more | **종류** 목록 더 불러오기 버튼(SmartHR, Fiori 외 3) · 글 펼침 제자리·팝오버(Fiori, Pajamas 외 2) · 줄 수 제한(PatternFly) · 메뉴·셀렉트 더 보기(PatternFly) / **상태** 로딩(Geist) / **특수 용도** 테두리 없음(Geist) · 문구 지정(Geist) | growing(Fiori) · Load more(Ant, Geist) · ExpandableText(Fiori) · Expandable section(PatternFly) | SmartHR: 모바일은 쪽 나누기 대신 더 불러오기. NSW: 아코디언과 구분 규칙 |
+| 가상 스크롤 Virtual scroll | **종류** 표(TDesign, Semi 외 4) · 셀렉트·멀티셀렉트(TDesign, Ant 외 3) · 목록(TDesign, Ant) · 트리(TDesign, Semi 외 1) · 데이터 그리드·코드 블록(EUI) · 범용 가상화(Fluent) / **특수 용도** 묶음 머리 고정(Ant) | TableVirtualizer(Fiori) · Virtualizer(Fluent) · virtualScroll(Cloudscape) | Fluent Virtualizer 는 불안정(unstable) 단계 |
+| 햄버거 메뉴 | **종류** 펼침·접기 토글(Fluent) · 모달 서랍(M3) | Nav(Fluent) · Modal drawer(M3) |  |
+| 쪽 나누기 Pagination | **종류** 번호형(공통) · 이전·다음만(Ant, GCDS 외 4) · 미니(TDesign, Semi) · 글 페이지용 제목 포함(GOV.UK) · 숫자 입력형(Spectrum) · 더보기(Italia) · 끝 모름(USWDS, Cloudscape 외 3) · 표형 쪽당 개수+이동(Carbon, Polaris 외 1) · 건수 표시 n–m/전체(SmartHR, LeafyGreen) · 설명형·버튼형(SGDS) · 키셋형(Pajamas) / **크기** 2단(TDesign, Ant 외 2) · 좁게 compact(Cloudscape, Pajamas 외 2) / **상태** 현재·비활성(DSFR) / **배치** 정렬 가운데·오른쪽(Ant, Italia 외 1) · 표 위·아래(KoliBri, PatternFly) · 고정(PatternFly) / **특수 용도** 말줄임(TDesign, USWDS 외 3) · 양끝·주변 개수 조절(Serendie, KoliBri 외 3) · 바로 이동(TDesign, Semi 외 3) · 쪽당 개수 선택(TDesign, Semi 외 7) · 총수 표시(TDesign, Ant 외 2) · 처음·끝 버튼(GOV.UK, DSFR) · 반응형 숨김(DSFR, Primer 외 2) · 천 단위 구분(freee) | Pager·PageSelector(freee) · PageCounter(SmartHR) · PaginationNav(Carbon) · Paginazione(Italia) · Search Pagination(Ágora) | 대량 데이터는 키셋형(Pajamas). EUI 는 무한 스크롤 피하고 쪽당 10·25·50·100 권장. |
+| 아코디언 Accordion | **종류** 하나만 열기·여러 개 열기(TDesign, Ant 외 다수) · 단독·묶음(DSFR, Serendie) · 중첩(Italia, SLDS) · 카드형(TDesign, SLDS 외 1) · 정의 목록형(PatternFly) · 사이드바용(ECL) · 폼용(EUI) · 고정·펼침형(Fiori) · details 방식(NSW) / **모양** 테두리 있음·없음(USWDS, Ant 외 4) · 고스트(Ant) · 조용한(Spectrum) · 주색 배경(Italia) · 다크(Ágora) · 상태색(iX) / **크기** 3~4단(Carbon, Spectrum 외 2) · 밀도(Spectrum, SGDS 외 1) / **상태** 처음부터 펼침(GOV.UK, NSW 외 4) · 비활성(Semi, EUI) · 로딩(EUI) · 열림 상태 기억(GOV.UK) / **배치** 아이콘 왼쪽·오른쪽(Serendie, SmartHR 외 6) · 아이콘 없음(Semi, EUI) · 머리 고정(Fiori) / **특수 용도** 모두 펼치기·접기(GOV.UK, NSW) · 섹션 요약 줄(GOV.UK) · 머리 옆 부가 동작(TDesign, Semi 외 1) · 머리만·아이콘만 눌러 열기(Ant) · 긴 제목 말줄임·넘침 메뉴(SLDS) · 보조 문구(iX) | Collapse(TDesign, Semi 외 3) · Collapsible(Semi) · AccordionPanel(SmartHR, freee) · Panel(Fiori) · Accordéon(DSFR) · Blind(iX) · Section(Blueprint) | 열림 규칙 3종(여러 개·0~1개·항상 1개)을 지시문에 명시. GOV.UK 섹션 비활성 금지. SmartHR 은 남용 금지, 사용자가 연 것 자동 닫기 금지. Fluent 기본은 닫힘. APG 제목은 heading 안 버튼. |
+| 하단 탭 바 Tab bar (Bottom navigation) | **종류** 기본(Serendie, BaseWeb) · 떠 있는 둥근형·유리 막대(TDesign, HIG) · 유연 내비게이션 바(M3) · 아이콘만·문구만(TDesign) · 아이콘+라벨(BaseWeb, M3) / **상태** 활성(Serendie) · 배지 점·숫자(Serendie, TDesign 외 1) · 스크롤 시 최소화(HIG) / **배치** iPadOS 위쪽↔사이드바·tvOS 위·visionOS 세로(HIG) · 중간 창 가로 항목(M3) / **특수 용도** 하위 펼침(TDesign) · 끝에 검색 탭(HIG) · 항목 3~5개(M3) · 웹 토큰만(Spectrum)(확인 필요) | Bottom Navigation(Serendie, BaseWeb) · TabBar(TDesign) · Navigation bar(M3) · Tab bars(HIG) · Bottomnav(Italia) | HIG: 이동용(동작 금지), More 탭 피함, watchOS 미지원. M3: 기준 내비게이션 바 비권장, 툴바와 동시 사용 금지. DADS 는 웹 비권장, Italia 는 제공. |
+| 스티키 헤더 Sticky header | **종류** 일반 고정 요소(TDesign, Ant 외 1) · 표 머리 고정(Ant, Cloudscape 외 1) · 페이지 제목 고정(Cloudscape) · 머리 접힘·고정(Fiori) · 툴바·섹션 고정(PatternFly) / **배치** 오프셋(TDesign, Ant 외 1) · 컨테이너 안(TDesign, Ant) · 여러 개 쌓기(Italia) | Affix(TDesign, Ant) · Sticky(TDesign, Italia) · DynamicPage(Fiori) |  |
+| 건너뛰기 링크 Skip link | **종류** 하나(Italia, ECL 외 2) · 여러 개 묶음(DSFR, KoliBri 외 2) / **상태** 포커스 시에만 보임(DSFR, KoliBri) | Skipnav(USWDS, KoliBri) · Liens d'évitement(DSFR) · Skiplinks(Italia) · Skip Navigation(Ágora) · Skip to content(PatternFly) |  |
+| 탭 Tabs (상단 탭) | **종류** 밑줄형(Carbon, Ant 외 5) · 카드·상자형(Carbon, Ant 외 5) · 채움형(SGDS, Fluent 외 2) · 버튼형(Semi) · 태그형(TDesign) · 테두리 없음·붙임(NSW, Primer) · 1차·2차(M3) · 보조형(Geist, PatternFly) · 쌓임형(Cloudscape) · 링크 이동형(ECL, Primer 외 1) · 패널 전환형(ECL, Primer) · 아이콘 포함(Carbon, Fluent 외 9) · 큰 아이콘(Italia) · 배지·개수 표시(Serendie, Primer 외 7) · 하위 탭(Fiori, SLDS 외 1) / **크기·밀도** 크기 단계(TDesign, Semi 외 8) · 조밀(SGDS) · 안쪽 여백(PatternFly, Primer) / **상태** 기본·호버·선택 등 6상태(Serendie) · 비활성(Geist, Cloudscape) · 비활성 사유 표시(Cloudscape) · 오류 표시(SLDS) / **배치·위치** 가로·세로(Carbon, Semi 외 12) · 위·아래·좌·우 위치(TDesign, Ant 외 3) · 전체 폭·균등 분배(Italia, Ágora 외 6) · 가운데 정렬(Ant, Pajamas) · 인라인·표준 배치(Fiori) / **특수 용도** 넘침 더보기 메뉴(Semi, Fiori 외 6) · 가로 스크롤(M3, DSFR 외 3) · 추가·닫기 가능(Ant, Carbon 외 4) · 끌어 정렬(TDesign, Ant 외 1) · 자동·수동 활성화(APG, KoliBri 외 3) · 탭 옆 동작 버튼(Pajamas, Cloudscape 외 1) · URL 에 현재 탭 저장(GOV.UK, EUI) · 저장된 보기 탭(Polaris) · 지연 로드(TDesign) · 모바일 드릴인(SLDS) · 모바일에서 목차 링크로 전환(GOV.UK) · 세로 펼침(PatternFly) · 끝 장식·덧붙임 내용(Semi, BaseWeb) · 애니메이션(Blueprint) | TabBar(SmartHR, freee) · TabContainer(Fiori) · Onglet(DSFR) · TabList(Fluent) · Tab views(HIG) · UnderlineNav·UnderlinePanels(Primer) · Scoped tabs(SLDS) · Scrollable tabs(Pajamas) | HIG 탭 뷰는 macOS·watchOS 전용(iOS 는 세그먼트 컨트롤). 페이지 이동형과 같은 화면 패널 전환형을 구분(ECL, Primer). GOV.UK 은 탭 비활성화·두 줄 넘침 금지. 전역 내비에 탭 쓰지 않음(EUI, Serendie). SmartHR 은 같은 객체 상태 전환용 금지. Fluent 가로 탭은 줄바꿈 없이 넘침 메뉴. 5개 이하 권장(Atlassian, Spectrum) |
+| 브레드크럼 Breadcrumb | **종류** 기본(GCDS, SLDS 외 2) · 줄바꿈형(USWDS, Ágora 외 1) · 말줄임·접기형(Serendie, USWDS 외 9) · 넘침 메뉴(Carbon, Fluent 외 2) · 드롭다운 항목(Ant, PatternFly 외 1) · 아이콘 포함(Serendie, Ant 외 3) · 아이콘만 축약(Spectrum) · 여러 줄(현재를 제목처럼)(Spectrum, PatternFly) · 비대화형 파일 경로(Fluent) · 경로 컨트롤 표준·팝업(HIG) · 홈 없음(PatternFly) / **크기·밀도** 크기 2~3단(Serendie, Spectrum 외 3) / **상태** 현재 쪽 표시 유무(Carbon, Fiori) · 비활성(Geist, Blueprint) · 로딩(freee) / **배치·위치** 어두운 배경용(GOV.UK, Italia 외 1) · 모바일 접기(GOV.UK, DSFR 외 1) / **특수 용도** 구분자 종류(Serendie, Fiori 외 3) · 최대 폭·개수 제한(TDesign, EUI) · 접기 방향 앞·뒤(Blueprint) · 팝오버 내용(EUI) | Fil d'Ariane(DSFR) · Path controls(HIG) · Breadcrumb group(Cloudscape) | HIG 경로 컨트롤은 macOS 전용. GOV.UK 은 신청 거래 화면에선 쓰지 말고 Back link. 방문 기록이 아니라 계층(Fluent). Spectrum 은 4단계 이내 권장. 현재 페이지에 aria-current(APG) |
+| 단계 표시 Step indicator | **종류** 기본·점형(TDesign, Ant 외 1) · 번호형(USWDS, BaseWeb) · 은은한형(Serendie) · 내비형(Semi, Ant) · 채움형(Semi) · 인라인·패널형(Ant) · 「n단계 중 m」 글자형(GCDS, DSFR) · 라벨 없음(USWDS) · 단계 탭(Fiori) · 영업 단계 막대(SLDS, Pajamas) / **크기·밀도** 작게·좁게(Semi, Ant 외 4) / **상태** 대기·진행·완료·오류(TDesign, Semi 외 10) · 경고(Semi, EUI 외 1) · 비활성(Carbon, Atlassian 외 1) · 방문·미방문(Atlassian) · 보류·현재 여러 개(Ágora) · 로딩(EUI) / **배치·위치** 가로·세로(Serendie, Carbon 외 12) · 가운데 정렬(USWDS, PatternFly) · 같은 간격(Carbon) · 역순(TDesign) / **특수 용도** 클릭해 이동(SGDS, iX 외 2) · 구분선 실선·점선·화살표(TDesign) · 연결선 유무(Cloudscape) · 진행률(Ant) · 많을 때 말줄임(LeafyGreen, Ant) · 모달 안(SLDS) · 도움 팝오버(PatternFly) · 모바일용 이동(Italia) · 비순차(Ágora) · 단계 클릭 이동 Path(SLDS)(확인 필요) | Steps(Serendie, TDesign 외 4) · Stepper(SmartHR, freee 외 4) · ProgressIndicator(Carbon, NSW 외 1) · Progress tracker(Atlassian) · Steplist(Spectrum) · Indicateur d'étapes(DSFR) · Progress stepper(PatternFly) · ProgressSteps(BaseWeb) · Workflow steps(iX) · Path(SLDS, Pajamas) | SmartHR·freee 의 Stepper 는 수량 ± 가 아니라 단계 표시. GOV.UK 은 질문 페이지에 진행 표시를 대개 넣지 말라고 함. Semi 채움형은 비권장. GCDS 는 도형 없이 글자로만 |
+| 타임라인 Timeline | **종류** 기본·점형(TDesign, Ant) · 활동 기록(작업·일정·통화·메일)(SLDS) · 댓글 목록(EUI) · 이벤트 목록(iX) · 그룹·묶음 항목(Fiori, ECL) / **크기·밀도** 좁게(SLDS, Primer) · 줄 높이 S·L(iX) / **상태** 점 진행 중·성공·경고·오류(Semi) · 현재·활성 항목(SmartHR, Ágora) · 로딩(TDesign, Ant) · 배지 색(Primer) · 상태색 띠(iX) / **배치·위치** 가로·세로(TDesign, Ant 외 2) · 왼쪽·오른쪽·가운데·번갈아(Semi, TDesign 외 1) · 라벨 위치(TDesign) · 역순(TDesign, Ant) / **특수 용도** 더 불러오기(Fiori) · 중간 항목 숨기기(ECL) · 넘치는 이벤트(Ágora) · 끊김 표시(Primer) · 항목 펼침(SLDS) · 아바타 축·이벤트 동작(EUI) · 시각 표시 형식(SmartHR) · 점·아이콘 바꾸기(TDesign, Ágora) | Activity timeline(SLDS) · CommentList(EUI) · Event list(iX) · Timeline Horizontal·Vertical(Ágora) |  |
+| 상세검색 Filter panel | **종류** 목록 위 거르기 드롭다운(SmartHR, TDesign) · 기본+고급 필터 바(Fiori) · 필터 대화상자(Fiori) · 패널형·드롭다운형·인라인(Carbon) · 펼치는 고급 검색 폼(Ant) · 사이드바 필터(Ágora) · 항목별 개수 패싯(EUI) · 분류:값 토큰(iX) · 다크·평면(Ágora) / **상태** 단일·다중 선택(SmartHR, TDesign) / **배치·위치** 위·아래 펼침(TDesign) · 가로·세로(EUI) · 작은 화면 접힘(NSW) / **특수 용도** 필터 개수(NSW) · 전체 지우기(NSW) · 필터 선택 저장(Fiori) · 아이콘 변경(Ágora) | FilterDropdown(SmartHR) · DropdownMenu(TDesign) · FilterBar·ViewSettingsDialog(Fiori) · Filters(NSW) · Sidebar Filter(Ágora) · Facet(EUI) · Category filter(iX) | 거르기가 복잡하면 대화상자 사용(SmartHR). Fiori 는 목록 보고서 머리에 고정 |
+| 무한 스크롤 Infinite scroll | **종류** 자동 불러오기(Fiori, Ant 외 2) · 더 불러오기 버튼·행(Semi, Cloudscape) · 피드(APG) / **상태** 불러오는 중(Pajamas, Cloudscape 외 1) · 오류 행(Cloudscape) / **특수 용도** 목록 개수 표시(Pajamas) | growing(Fiori) · progressive loading(Cloudscape) · Feed(APG) | 피드는 글 단위로 PageDown·PageUp 이동, 불러오는 중 aria-busy(APG) |
+| 페이지 인디케이터 Page indicator | **종류** 점(Semi, Fiori 외 4) · 선·막대(Semi) · 분수·숫자(Semi, Fiori) · 진행형 점(Ant) · 재생·이전·다음 제어판(ECL) · 사용자 이미지 표시(HIG) · 자동·강조·최소 스타일(HIG) · 기본·주·도움·반전(Atlassian) · 배경 보호·밝음·어두움(BaseWeb) · 브랜드(LeafyGreen) / **크기·밀도** 크기(Atlassian, ECL 외 1) / **배치·위치** 위치 지정(Ant) · 세로(HIG) / **특수 용도** 문지르기(HIG) · 넘침 처리(BaseWeb) | Carousel indicator(Semi) · Swiper navigation(TDesign) · Progress indicator(Atlassian) · Slider pager(ECL) · Page controls(HIG) · PageControl(BaseWeb) · Gallery Indicator(LeafyGreen) | HIG 는 macOS 미지원, 최소 스타일엔 문지르기 쓰지 않음. Atlassian 의 Progress indicator 는 단계 표시가 아닌 점 표시 |
+
+### 20-7. 데이터 보여주기 (Data display)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 카드 Card | **종류** 기본(대부분) · 클릭형·전체 링크(Carbon, freee 외 5) · 선택형 단일·다중(Carbon, PatternFly 외 4) · 펼침형(Carbon, PatternFly) · 이미지·미디어형(Semi, SGDS 외 6) · 가로형·깃발형(USWDS, DSFR 외 4) · 탭 포함(Ant, Semi 외 1) · 격자 칸(Ant, Semi) · 안쪽·중첩 카드(Ant, Semi 외 1) · 용도별(인물·행사·문서·장소·뉴스 등)(Italia, Ágora 외 2) · 내려받기 카드(DSFR) · 이야기·후기(ECL) · 홍보·콜아웃(Polaris) · 메시지 카드(BaseWeb) · 동작·푸시 카드(iX, Cloudscape) · 아이콘·썸네일 카드(SGDS) · 강조(NSW) · 결과 없음·오류 카드(Ágora) · 상태색(iX) · 채움형(M3, Fluent) · 테두리형(M3, Fluent 외 4) · 테두리 없음(Ant, TDesign 외 3) · 그림자·올림형(M3, Semi 외 3) · 옅은·회색 배경(SGDS, DSFR 외 2) · 은은한·조용한(Fluent, Spectrum) · 밝은·어두운(NSW, BaseWeb) / **크기** 소·중·대(DSFR, Fluent 외 1) · 여백 없음~넓게(Primer, Polaris 외 2) · 조밀(Blueprint, PatternFly) · 모서리 크기(SmartHR, Primer) / **상태** 로딩·스켈레톤(TDesign, Semi 외 1) · 비활성(freee, SGDS 외 1) · 마우스 반응(OpenUI) · 올림 상태(DSFR) / **배치** 이미지 위·옆·앞뒤(USWDS, SGDS 외 3) · 가장자리까지 확장(USWDS) · 높이 맞춤(Cloudscape) · 목록 쌓기·가로 스크롤(iX, Cloudscape) · 카드 묶음(OpenUI, Semi) / **특수 용도** 닫기 버튼(KoliBri) · 제목 수준·태그 지정(KoliBri, GCDS) · 배지(GCDS, EUI) · 떠 있는 동작(Fluent) · 그림 확대 효과(ECL) · AI presence(Carbon) | Tile(Carbon) · Panel(SmartHR) · CardBase(freee) · Carte(DSFR) · Container(Cloudscape) · Section(Polaris) · Lockup(HIG) · Entity(Geist) | SmartHR Base 는 비권장. Carbon 은 클릭·선택 카드를 Tile 로 따로 둠. Italia·Ágora 는 용도별 카드가 매우 많음. SGDS 는 이미지·아이콘·썸네일 카드를 분리 |
+| 아바타 Avatar | **종류** 이미지·이니셜·아이콘(Carbon, Fiori 외 12) · 자리표시 채움·테두리(Serendie, Fiori 외 1) · 사람·객체(팀) 구분(Fluent, SLDS 외 3) · 생성형 AI(Cloudscape) · 로고(LeafyGreen) · Git 공급자 아이콘(Geist) · 그라데이션(Spectrum) · 모노그램(HIG) · 원·사각(TDesign, Semi 외 8) · 육각(Atlassian) · 묶음·그룹(TDesign, Semi 외 10) / **크기** XS~XL 단계(Fiori, Atlassian 외 12) · 반응 크기·글자 자동 맞춤(Ant) / **상태** 존재 표시(온라인·바쁨 등)(Atlassian, Fluent 외 1) · 승인·거절·잠김(Atlassian) · 비활성(Spectrum, EUI) · 로딩(Cloudscape) · 실패 대체(BaseWeb, Semi) / **배치** 겹침·격자·계단 쌓기(Atlassian, Primer 외 3) · 겹침 방향·쌓는 순서(TDesign, Geist) · 최대 개수·접기(Ant, Pajamas 외 2) · 배지 위치(Ágora, Ant 외 2) / **특수 용도** 색 팔레트(Semi, Fiori 외 2) · 테두리·외곽선(Semi, Spectrum 외 1) · 활동 고리·컷아웃(Fluent) · 링크·툴팁·메뉴(Fiori, Italia 외 3) · 이미지 자르기(freee) · 애니메이션(Semi) · 반전(SLDS) | UserAvatar(Carbon) · AvatarGroup(Fiori) · AvatarStack(Primer) · Monogram(HIG) · Avatar group(Atlassian, Spectrum 외 3) | 사람=원, 객체·팀=사각(SLDS, Fluent, Pajamas, EUI). Fluent: 컷아웃과 존재 표시 동시 금지, 작은 아바타의 존재 표시는 글로도 병기 |
+| 리스트 List | **종류** 순서·비순서·꾸밈 없음(USWDS, GOV.UK 외 2) · 한 줄·두 줄·세 줄(M3, Serendie 외 2) · 앞 요소(아이콘·아바타·썸네일)(Serendie, Italia 외 5) · 뒤 요소·동작(Serendie, Italia 외 4) · 선택 없음·단일·다중(Fiori, Spectrum 외 2) · 격자·반응 격자(Ant, Semi) · 카드형(TDesign, freee) · 묶음·inset·사이드바(HIG, TDesign) · 분할(segmented)(M3) · 링크 목록(EUI, PatternFly) · 메뉴용·컨트롤 포함(Italia) · 중첩·하위 목록(Italia, BaseWeb) · 그룹 머리(Fiori, Ant 외 1) · 펼침 묶음(iX) · 삭제 모드(Fiori) · 고정(pin)(EUI) · ghost·outline·filled(iX) / **크기** 소·중·대(TDesign, Carbon 외 1) · 간격(iX, GOV.UK) / **상태** 기본·포커스·비활성·선택(Serendie, freee 외 1) · 강조 선택(M3) / **배치** 줄무늬(TDesign) · 구분선(Fiori, PatternFly 외 1) · 머리·바닥(TDesign) · 가로 스크롤(Ant) · 색인(HIG) / **특수 용도** 더 불러오기·스크롤 로드(Semi, Fiori 외 2) · 끌어 정렬(Semi, Fiori 외 3) · 가상 스크롤(TDesign, Ant) · 거르기·검색(Semi, Carbon) · 쪽 나누기(Semi) · 배지(Serendie) · 정보 버튼(HIG) | ListItem(Serendie) · Cell(TDesign) · ListCard(freee) · ContainedList(Carbon) · List view(Spectrum) · Lists and tables(HIG) · ListGroup(EUI) · Simple list(PatternFly) | Fluent: 리스트 안 계층 금지(트리 사용), 열이 필요하면 DataGrid. HIG: 행 끝에 컨트롤이 있으면 색인 넣지 않음 |
+| 일정 달력 Calendar | **종류** 월·연 보기(TDesign, Ant 외 1) · 일·주·월·기간 보기(Semi, Fluent) · 전체·카드형(TDesign, Ant) · 1~3개월(Spectrum) · 일정 표시·셀 덧붙임(TDesign, Semi) · 특별 날짜·범례(Fiori) · 근태 날짜 표시(SmartHR, freee) · 인라인(Fluent) / **상태** 오류(Spectrum) / **특수 용도** 선택 단일·다중·범위(Fiori) · 주 시작 요일(TDesign) · 주 번호(Ant) · 연도 범위(Fiori) | CalendarLegend(Fiori) · CalendarDate(freee) | Geist Calendar 는 다른 개념(날짜 선택용, 확인 필요) |
+| 요약 목록 Key-value | **종류** 라벨·값 묶음(Fiori, Cloudscape 외 4) · 행마다 변경 동작(GOV.UK) · 요약 카드(GOV.UK) · 아이콘(Pajamas) · 정보 링크(Cloudscape) / **상태** 빈 값 표시·입력 링크(GOV.UK, Pajamas) / **배치** 가로·세로(ECL, iX) · 여러 열(Cloudscape, EUI) · 인라인(EUI) · 오른쪽 정렬(Geist) / **특수 용도** 테두리 없음(GOV.UK) · 말줄임(Geist) · 숨은 항목 팝오버(ECL) · 반전(EUI) | Summary list(GOV.UK) · Description list(ECL, EUI) · Key value pairs(Cloudscape) · Attribute list(Pajamas) · Description(Geist) |  |
+| 도넛 차트 Donut | **종류** 파이(Serendie, HIG 외 3) · 도넛(HIG, Cloudscape 외 2) · 사용률(PatternFly) · 선버스트·트리맵(iX, EUI) / **특수 용도** 가운데 값(Cloudscape) · 범례(Cloudscape) | Pie chart(Cloudscape, PatternFly 외 1) · sector mark(HIG) · Part-to-whole(EUI) | EUI: 조각 수를 줄이고 대안 차트 권함 |
+| 가로 스크롤 목록 Horizontal scroll | **종류** 가로·세로·자유 스크롤(Geist) · 카드 목록 가로 스크롤(iX) / **특수 용도** 양옆 이동 버튼(Geist) | Scroller(Geist) · Card list(iX) |  |
+| 상태 배지 Status badge | **종류** 글자 라벨·태그형(SmartHR, GOV.UK 외 다수) · 점+글자 상태등(Spectrum, Geist 외 1) · 아이콘+글자(Cloudscape, PatternFly 외 1) · 접속 상태 presence(Fluent) · 날짜 라벨(Atlassian) · 이슈·PR 상태(Primer) · 심각도 단계(PatternFly, EUI) · 중요도 단계(ECL) · 상태 아이콘만(freee) / **모양** 진함·옅음(Serendie, Atlassian 외 2) · 채움형(Ant, PatternFly) · 테두리형(Ant, PatternFly 외 1) / **색** 의미색 성공·경고·오류·정보·중립(NSW, Fiori 외 다수) · 비의미 색 세트(Carbon, GOV.UK 외 3) / **크기** 2~4단(Serendie, Carbon 외 5) / **상태** 클릭·편집 가능(Fiori, PatternFly) · 닫기 버튼(Serendie) / **특수 용도** 아이콘 있음·없음(DSFR) · 색 덮어쓰기(Cloudscape) | StatusLabel(SmartHR) · Lozenge(Atlassian) · Status light(Spectrum) · Tag(Carbon, GOV.UK 외 1) · ObjectStatus(Fiori) · Label(ECL, Primer 외 1) · StateLabel(Primer) · Status indicator(Cloudscape) · Health(EUI) · Pill(iX) · PresenceBadge(Fluent) · Status Dot(Geist) | Serendie Badge 는 이름은 배지지만 라벨형(확인 필요). GOV.UK 는 누를 수 없게, 상태 1~2개만. SmartHR 은 객체당 하나, 이름·링크 대신 금지. ECL 색은 「중요도」 축. Carbon 은 색만으로 구분 금지(모양 병행). Fluent PresenceBadge 는 사람 상태용. |
+| 데이터 그리드 Data grid | **종류** 기본 데이터 표(공통) · 셀·행 편집(TDesign, Ant 외 2) · 트리 데이터(TDesign, Semi 외 2) · 펼침 행(TDesign, Carbon 외 5) · 묶음 행·묶음 표(Semi, Fiori 외 1) · 중첩 표(Ant) · 숫자 표(freee) · 반응형·그리드·트리·분석 표(Fiori) · 레이아웃 그리드(APG) · 좁으면 팝인(Fiori) / **크기** 행 높이·밀도 3~5단(Carbon, Spectrum 외 4) / **모양** 줄무늬(TDesign, Carbon 외 2) · 테두리 종류·선 모양(SmartHR, TDesign 외 1) · 조용한(Spectrum) · 머리 숨김(Spectrum) / **상태** 로딩·골격(Carbon, Atlassian 외 1) · 행 강조색(Fiori) · 데이터 가리기(freee) / **배치** 고정 머리(TDesign, Carbon 외 4) · 고정 열(TDesign, Ant 외 2) · 다단 머리(TDesign, Ant 외 1) · 셀 병합(TDesign, Semi) · 요약·바닥 행(Ant, EUI) / **특수 용도** 정렬 단일·다중(TDesign, Ant 외 8) · 필터(TDesign, Ant 외 3) · 선택 단일·다중(Carbon, Fiori 외 6) · 행·열 끌어 정렬(TDesign, Ant 외 4) · 열 너비 조절(Semi, Fluent 외 1) · 열 숨김·설정(TDesign, Ant) · 가상 스크롤(TDesign, Semi 외 4) · 무한 스크롤·늘리기(Semi, Fiori) · 쪽 나누기(TDesign, Atlassian 외 1) · 일괄 작업 툴바(Carbon, SmartHR 외 2) · 셀 동작·팝오버(EUI) · 셀 단위 키보드 이동(Fluent, APG) · 서버 모드(SGDS) · 열 유형별 필터(BaseWeb) · AI 동작(Carbon, Fiori) | Data Table(Serendie, Carbon) · Table(TDesign, Ant 외 다수) · ListTable(freee) · Dynamic table(Atlassian) · DataGrid(Fluent, EUI) · Grid(iX, APG) | Fiori 는 반응형·그리드·트리·분석 표 4종을 구분. Fluent 디자인 사이트엔 표 페이지 없음(코드 쪽만). APG 격자는 Tab 한 번 진입·화살표 이동·Enter/F2 편집·Esc 나옴. |
+| 캐러셀 Carousel | **종류** 미끄러짐·페이드(TDesign, Ant) · 카드형(TDesign, Fluent 외 1) · 세로(TDesign) · 히어로·전면 이미지(Italia, M3) · 배너형·이미지 갤러리형(Fluent) · 멀티 브라우즈·비포함·가운데 히어로(M3) · 카드 캐러셀+더 보기 칸(NSW) · Top Shelf(HIG) / **색** 주·밝음·어두움 테마(Semi) / **크기** s·m·l·전체 폭(ECL, TDesign) / **배치** 표시기 위치·바깥(TDesign, Ant 외 1) · 화살표 위치·hover/항상(Semi, Fiori 외 1) · 시작·가운데 정렬(M3) · 화면 폭별 표시 개수(Fiori) / **특수 용도** 표시기 점(Semi, Ant 외 4) · 선·막대 표시기(Semi) · 숫자·쪽 표시(Fiori, NSW) · 자동 재생(Semi, Ant 외 3) · 순환(Fiori) · 패럴랙스·스냅(M3) · 속도(Semi) | Swiper(TDesign) · Card carousel(NSW) · Top Shelf(HIG) | APG: 자동 회전이면 정지·재생 버튼 필수, 포커스·마우스가 들어오면 멈춤. 이름은 시스템 간 거의 통일. |
+| 트리 그리드 Tree grid | **종류** 펼침 계층 표(Atlassian, Ant 외 4) · 다열 아웃라인 뷰(HIG) · 스레드 받은편지함형(APG) / **모양** 머리 없음·선 없음(SLDS) / **상태** 단일 선택·비활성 행(SLDS) / **배치** 고정 머리·행 머리(freee, TDesign) / **특수 용도** 정렬 머리(freee) · 행·셀 포커스(APG) | Table tree(Atlassian) · HierarchicalTable(freee) · Outline view(HIG) · Tree table(PatternFly) · Treegrid(APG) | HIG 아웃라인 뷰는 macOS 전용, 열 없는 트리는 트리 뷰로 별개. APG: → 펼치기/자식, ← 접기/부모. |
+| 게이지 Gauge | **종류** 계기판형 원(Ant) · 원형·선형(HIG) · 레벨 인디케이터 연속·이산(HIG) · meter 구간 낮음·높음·최적(KoliBri, APG)(확인 필요) · 게이지 차트 임계 구간(Pajamas, iX 외 1) · 파이 게이지(Geist) / **상태** 불확정(Geist) / **특수 용도** 색 구간·보조 색(Geist, Pajamas) · 라벨(Geist) · 위젯·컴플리케이션 접근성형(HIG) | Meter(KoliBri, APG) · Gauges(HIG) · Gauge chart(Pajamas, iX) · Pie Gauge(Geist) | KoliBri·APG 의 meter 는 디스크 사용량 같은 정적 측정값 표시로, 차트 게이지와 같은지 확인 필요. 작업 진행은 progressbar 로 구분. HIG 게이지는 tvOS 미지원. |
+| 펼침 카드 Expandable card | **종류** 접힘·펼침(Carbon, PatternFly) · 미리보기 후 펼치기(LeafyGreen) · 북마크 포함(Ágora) / **색** 색 변형(Ágora) / **특수 용도** 아이콘 펼침(PatternFly) · 아이콘 없음(Ágora) | Expandable tile(Carbon) · Card Expandable(Ágora) · Preview Card(LeafyGreen) |  |
+| 스파크라인 Sparkline | **종류** 선·영역(PatternFly, Pajamas) / **크기** 크기 지침(EUI) | Sparkline chart(PatternFly) |  |
+| 히트맵 Heatmap | **종류** 색 단계(Pajamas) |  |  |
+| KPI 타일 / 숫자 카드 | **종류** 단일 값(Serendie, EUI) · 두 값+차트(Serendie) · 증감 추세(TDesign, Carbon 외 3) · 진행 막대(EUI) · 여러 지표·격자(EUI, SGDS) · 큰 숫자 링크(Cloudscape) · 타이머·카운트다운(Ant) · 상태색(iX, EUI) · 아이콘(ECL) / **크기·밀도** 숫자·타일 크기(Carbon, ECL 외 1) · 전체 폭(ECL) / **상태** 로딩(TDesign, EUI) / **배치·위치** 가로·세로(iX) · 정렬·가운데(ECL, EUI) · 순서 반전(EUI) · 밝은·어두운 배경(ECL) / **특수 용도** 단위 표시(TDesign, Carbon 외 2) · 움직이는 숫자(TDesign, Ant) · 수치 전용 글꼴(Atlassian) · 카드 안(Ant) · 대시보드 칸(Cloudscape) | Dashboard Widget(Serendie) · Statistic(TDesign, Ant) · BigNumber(Carbon) · MetricText(Atlassian) · Fact figures(ECL) · Stats(SGDS) · Single stat(Pajamas) · Metrics card(Polaris) · Stat·Metric chart(EUI) · KPI·Tile(iX) | SGDS 는 단일 부품이 아니라 블록(조합)으로 제공 |
+| 막대 차트 Bar | **종류** 세로·가로(Serendie, Cloudscape 외 1) · 누적(Serendie, freee 외 3) · 그룹(Cloudscape, PatternFly) · 선+막대 혼합(Cloudscape) · 마크 막대·선·영역·점(HIG) / **특수 용도** 긴 라벨·작은 값·많은 항목 처리(freee) · 오디오 그래프 등 설명(HIG) | StackedBarChart(freee) · Charts(HIG) · Stack chart(PatternFly) · Mixed line-bar(Cloudscape) | iX·LeafyGreen·EUI·Semi 는 차트 테마·지침만 제공. HIG 차트는 watchOS 만 별도 지침 |
+| 썸네일 Thumbnail | **종류** 사각·둥근·원(Fluent) · 투명 배경 체커보드(Spectrum) · picture·figure(Italia) · 동영상 썸네일(Polaris) / **크기·밀도** 크기 단계(Spectrum, Polaris) / **배치·위치** 정렬(Italia) · 맞춤 contain·cover(Fluent) / **특수 용도** 지연 로딩(Polaris) · 테두리·그림자(Fluent) | Immagini(Italia) · Image(Fluent) · Image views(HIG) | Polaris 동영상 썸네일은 레거시 |
+| 오버레이 카드 Overlay card | **종류** 검정 덮개(Italia) · 아이콘 덮개(Italia) · 이미지 위 글(Italia) | Overlay(Italia) |  |
+| 뒤집는 카드 Flip card | **종류** 테두리형·채움형·상태색(iX) / **크기·밀도** 높이·폭 자동(iX) | Flip tile(iX) |  |
+
+### 20-8. 화면 배치 (Layout)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 대시보드 Dashboard | **종류** 고정형(Cloudscape) · 사용자 구성형(끌기·크기 조절)(Cloudscape) · 카드 그리드(PatternFly) · 패널형(제목·필터·푸터)(Pajamas) · 앱 첫 화면(Polaris) · 운영형 앱 셸(SGDS, 확인 필요) · 페이지 템플릿(TDesign) / **상태** 오류·로딩(Pajamas) | Board(Cloudscape) · Dashboard panel(Pajamas) · Homepage(Polaris) · Application shell(SGDS) | Pajamas: 필터 최소화. EUI: 구조·맥락·위계·비율 지침을 둠 |
+| 히어로 Hero section | **종류** 기본(PatternFly, SGDS) · 이미지형(Italia, SGDS) · 글만(Italia) · 작은형(Italia) · 배경 이미지(Italia, SGDS) · 주색 덮개·필터(Italia) · 대표(featured)(NSW) · 넓은·꽉 찬(NSW, SGDS) · 진한 머리 배경(Cloudscape) · 색·무늬·줄무늬 배경(DSFR, NSW) / **배치** 가운데(Italia, SGDS) · 열 비율 같음·앞이 넓음(Fiori) · 머리·버튼 위치(Fiori) · 아래로 겹치는 내용(Italia) / **특수 용도** 밝은·어두운·연흰(NSW, DSFR) | HeroBanner(Fiori) · Zone d'expression visuelle(DSFR) · Hero banner(NSW) · Hero header(Cloudscape) | DSFR: 전략 페이지에만. ECL 의 Banner 도 히어로형 큰 띠라 겹침 |
+| 스플릿 Split screen | **종류** 끌어 크기 조절(Ant, Spectrum 외 2) · 가로·세로 분할(Ant) · 여러 판(Ant) · 접기(Ant) · 고정 비율 좌우 배치(4:8·6:6·8:4)(SGDS) / **배치** 패널 위치(Cloudscape) · 이미지·컴포넌트 좌·우(SGDS) / **특수 용도** 최소·최대(Cloudscape) · 두 번 눌러 초기화(Ant) · 지연 반영(Ant) | Splitter(Ant) · Split view(Spectrum) · Resizer(Carbon) · Panel layout(Cloudscape) · Feature 블록(SGDS) | SGDS Feature 블록은 크기 조절 없는 고정 비율 레이아웃 |
+| 메이슨리 Masonry | **종류** 반응형 열 수(Ant) · 이미지(Ant, Italia) · 동적 추가(Ant) · 표준·캡션·비율형(Italia) | Liste di immagini(Italia) |  |
+| 사이드바 레이아웃 | **종류** 위쪽형·옆쪽형·혼합(TDesign, Semi 외 1) · 3단(Semi) · 머리-본문-바닥(Ant, Primer) · 분할 페이지(Primer) · 앱 셸(iX, PatternFly) · 콘텐츠 종류별 레이아웃(Cloudscape) · 빈 쪽·가운데 정렬(EUI) · 하단 바(EUI) / **배치·위치** 왼쪽·오른쪽 사이드(Semi, Spectrum 외 1) · 패널 앞·뒤(Primer) · 고정 머리·옆(Ant, PatternFly) · 세로·가로 내비(PatternFly) · 여러 사이드바(PatternFly) · 도킹 내비(PatternFly) / **특수 용도** 옆 접기(Ant) · 크기 조절 패널(Primer) · 반응형(Semi) · 구분선(Primer) · 도구·분할 패널·드로어(Cloudscape) | Layout(TDesign, Semi 외 1) · Page layout(Atlassian) · App frame(Spectrum) · App layout(Cloudscape) · PageLayout·SplitPageLayout(Primer) · Page·Compass(PatternFly) · PageTemplate(EUI) · Cloud Nav Layout(LeafyGreen) · Application(iX) | Atlassian Page layout 은 비권장 |
+| 반응형 Responsive / 브레이크포인트 | **종류** 열 그리드 16·24열(Carbon, Ant) · 브레이크포인트 xs~xxl(Ant, GCDS) · 5단 창 폭 구간(M3) · 크기 클래스(HIG) · 3구간 좁음·보통·넓음(Primer) · 컨테이너 질의(Polaris) · 유동·고정 그리드(BaseWeb) · Flex 도우미(EUI, Blueprint) / **크기·밀도** 조밀 그리드(BaseWeb) · 간격 8·12·16·24(iX) / **특수 용도** 드러내기·나누기·크기·위치·교체 기법(M3) · 재배치·보이기·숨기기·재구성 기법(Fluent) · 중단점별 숨김(Carbon, Primer) · 브레이크포인트별 템플릿(iX) | Grid·FlexGrid·HideAtBreakpoint(Carbon) · useBreakpoint(Ant) · Container·Grid(GCDS)(확인 필요) · Breakpoints(M3) · Hidden(Primer) · Query container(Polaris) · LayoutGrid(BaseWeb) · Flex(EUI) · Layout grid(iX) | M3 는 window size class 를 breakpoint 로 개명, 기기 아닌 창 폭 기준 |
+| 마스터-디테일 Master-detail | **종류** 1·2·3열(Fiori, HIG) · 목록+옆·아래 상세(Cloudscape) · 목록+드로어 상세(PatternFly) · 목록 접기(SLDS) · 좁으면 1창·넓으면 2창(M3) / **배치·위치** 열 너비 비중(앞·가운데·끝 넓음)(Fiori) · 열 전체 화면(Fiori) · 창 폭별 접힘(HIG, M3) / **특수 용도** 최소·최대 폭(HIG) · 하위 상세 3단 드릴다운(Fiori) | FlexibleColumnLayout(Fiori) · List-detail(M3) · Split views(HIG) · Split panel(Cloudscape) · Split view(SLDS) · Primary-detail(PatternFly) | HIG 는 아이폰에서 분할 뷰 지양 |
+| 카드 그리드 Card grid | **종류** 3열·4열 블록(SGDS) · 그리드·흐름형 배치(M3, HIG) · 카드 격자+필터·툴바(PatternFly) | Cards 블록(SGDS) · Feed(M3) · Collections(HIG) · Gallery layout·Card view(PatternFly) | HIG Collection 은 레이아웃 컨테이너(확인 필요), watchOS 미지원 |
+
+### 20-9. 화면 상태 (State) — 화면 하나마다 다 정해 줘야 하는 것
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 로딩 Loading | **종류** 첫 로딩·새로고침 구분(Cloudscape, Primer 외 1) | Loading and refreshing(Cloudscape) |  |
+| 권한 없음 Forbidden | **종류** 403 전체 화면(Ant, Carbon 외 2) · 권한 부족 빈 쪽(EUI) · 잠김 메시지(LeafyGreen) · 권한별 표시 제어 패턴(SmartHR) | ForbiddenErrorScreen(SmartHR) · Result 403(Ant) · FullPageError(Carbon) · Unauthorized access(PatternFly) · Access Restriction Messages(LeafyGreen) |  |
+| 완료 Success | **종류** 결과 화면 성공·정보·경고·오류(TDesign, Ant) · 다음 동작 버튼(Ant) · 사용자 내용(TDesign) | Result(TDesign, Ant) |  |
+| 오프라인 Offline | **종류** 오프라인 배너(SLDS) | Alert 오프라인 테마(SLDS) |  |
+| 오류 Error | **종류** 인증·접근 금지 401·403(SmartHR, Carbon 외 1) · 없음 404(SmartHR, Carbon 외 1) · 서버 오류 500(Ant, Ágora 외 1) · 사용자 정의(Carbon) · 오류 카드(Ágora, Geist) · 부분 컴포넌트 오류 경계(PatternFly, Cloudscape) · 전체 쪽 오류·정보(iX) / **특수 용도** 재시도(PatternFly) | ErrorScreen(SmartHR) · FullPageError(Carbon) · Result(Ant) · Card Error(Ágora) · Error state·Error boundary(PatternFly) · Error boundary(Cloudscape) · Info page(iX) · Error Card(Geist) | SmartHR 구성은 로고·제목·메시지·링크 |
+| 첫 사용 빈 상태 First use | **종류** 처음 상태(Primer, Geist) · 정보형(Geist) · 기능 소개형(LeafyGreen) · 그림 포함(Polaris, SLDS) · 제목만(SLDS) · 로딩·오류 프롬프트(EUI, PatternFly) · 상태색(PatternFly) / **크기·밀도** 크기 단계(Primer, PatternFly 외 1) · 좁게·넓게(Primer) · 꽉 찬 폭(Polaris) · 조밀(iX) · 제목·아이콘 크기(EUI, Blueprint) / **배치·위치** 가로·세로(Blueprint, EUI) · 테두리(Primer) / **특수 용도** 주·보조 동작(Primer, Polaris) | Blankslate(Primer) · Empty state(Polaris, PatternFly 외 4) · Illustration(SLDS) · NonIdealState(Blueprint) · EmptyPrompt(EUI) | 킷 카드 「빈 상태 — Empty state」와 같은 대상 |
+| 검색 결과 없음 No results | **종류** 카드형(Ágora) · 제안 목록·링크(Ágora) · 필터 지우기 동작(PatternFly, Cloudscape) · 다크·왼쪽 정렬(Ágora) | NoSearchResults(freee) · Card No Results(Ágora) · no match(PatternFly, Cloudscape) | 빈 상태와 결과 없음을 구분(PatternFly, Cloudscape) |
+| 편집 중 Dirty | **종류** 떠날 때 확인 모달(Cloudscape) | Unsaved changes(Cloudscape) |  |
+
+### 20-10. 움직임 (Motion)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 카운트 업 Count up | **종류** 숫자 증가 애니메이션(TDesign, ECL) / **특수 용도** 배경·전체 폭·숫자 색·테두리(ECL) | Statistic(TDesign) · Animated numbers(ECL) |  |
+| 줄인 움직임 Reduced motion | **종류** 움직임 줄이기(Primer) | Motion and animation(Primer) |  |
+
+### 20-11. 아이콘 짝 · 제스처 · OS 화면
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 코치마크 Coach mark | **종류** 팝업·툴팁형(TDesign, Semi 외 3) · 대화상자·모달형(TDesign, Semi 외 1) · 떠 있는형·고정형(Carbon) · 둘레 강조(스포트라이트)(Atlassian, Semi) · 신호점·지시 링(Carbon, Spectrum 외 1) · 단일·여러 단계(Carbon, LeafyGreen 외 4) · 이미지·동영상(Spectrum) · 새 기능 소개(SLDS) · 안내 시작 대화상자(freee) · 단계별 주석 팝오버(Cloudscape) / **배치** 위치 방향(Ant, Cloudscape) · 대상 감싸기·DOM 기준점(EUI) / **특수 용도** 마스크 없음(TDesign, Semi) · 테마 기본·주·브랜드(Semi, Fluent) · 표시기 사용자 정의(Ant) · 동작 메뉴·단축키(Spectrum) · 화살표·여러 쪽 바닥글(Fluent) · 강조 영역 크기(Semi) · 자동 표시(Fluent) | Guide(TDesign) · UserGuide(Semi) · Tour(Ant, EUI) · Spotlight(Atlassian) · Coach indicator(Spectrum) · TeachingPopover·Teaching bubble(Fluent) · Hotspot(Cloudscape) · Guide Cue(LeafyGreen) · walkthrough Popover(SLDS) · GuideDialog(freee) | freee GuidedContent 는 튜토리얼 패널에 가까움(확인 필요). EUI: 언제든 끝내고 다시 시작 가능해야. Cloudscape 핫스팟은 튜토리얼 패널과 연동 |
+| 온보딩 Onboarding | **종류** 페이지 안 안내 띠(Carbon) · 첫 실행 전면 소개(Carbon, SLDS) · 여러 단계(Carbon) · 환영·방향·알림·설명·행동 유도(Fluent) · 완료 타일·학습 연동(SLDS) · 실습 튜토리얼(Cloudscape) · 기능 소개(Primer, Pajamas) · 암묵·맥락·홍보 배지·방해형(Pajamas) / **상태** 진행률(SLDS) | Guidebanner·InterstitialScreen(Carbon) · Welcome mat(SLDS) · Feature discovery(Pajamas) | HIG: 짧고 건너뛸 수 있게, 설치 직후 권한 몰아 묻지 않기. Fluent: 방해하지 않고 선택 가능하게 |
+| 라이브 액티비티 Live Activity | **종류** 컴팩트·최소·확장(HIG) · 잠금화면·StandBy(HIG) · CarPlay·메뉴 막대·스마트 스택(HIG) | Live Activities(HIG) | tvOS·visionOS 미지원 |
+| 공유 시트 Share sheet | **종류** 공유 확장·동작 확장(HIG) | Activity views(HIG) | HIG: iOS·iPadOS·visionOS 만(macOS 는 공유 메뉴, tvOS·watchOS 미지원). |
+| 다이내믹 아일랜드 Dynamic Island | **종류** 압축·최소·펼침(HIG) | Live Activities(HIG) |  |
+| 홈 위젯 / 잠금화면 위젯 | **종류** 액세서리 원형·사각·인라인(HIG) · 렌더링 전체색·강조·vibrant(HIG) / **크기·밀도** 소·중·대·특대(HIG) / **배치·위치** 잠금화면·watchOS·StandBy·CarPlay(HIG) · visionOS 올림·파묻힘(HIG) / **특수 용도** 버튼·토글 상호작용(HIG) | Widgets(HIG) | tvOS 미지원 |
+| 링크 Link | **종류** 인라인·본문(Carbon, DSFR 외 7) · 단독(Carbon, DSFR 외 2) · 주·보조(Spectrum, ECL 외 1) · 은은한·밑줄 없음(Fiori, Spectrum 외 5) · 강조(Fiori, ECL) · 위험·테마색(TDesign, SGDS 외 1) · 외부(USWDS, DSFR 외 6) · 내려받기(형식·용량)(DSFR) · 맨 위로(DSFR) · 상위로·도움말(SmartHR) · 아이콘만·아이콘+글(Ágora, NSW 외 2) · 버튼처럼 보이는 링크(NSW) · 멘션·메타(Pajamas) · 큰 값(Cloudscape) · 링크 묶음(DSFR) · 브랜드색(ECL, Fluent) / **크기** XS~LG(SmartHR, SGDS 외 5) / **상태** 방문됨(Carbon) · 방문 표시 없음(GOV.UK) · hover 밑줄(TDesign) · 비활성(TDesign, freee 외 1) / **배치** 아이콘 앞·뒤(TDesign, ECL 외 1) · 전체 폭(Ágora) · 줄바꿈(Fiori) · block·inline(GCDS) / **특수 용도** 어두운 배경 반전(USWDS, GOV.UK 외 7) · 새 탭 열기(GOV.UK, freee) · 위험 주소 차단(EUI) | TextLink(SmartHR) · InlineLink(freee) · Lien(DSFR) · Anchor(Ágora) · Typography.Link(Ant) · Link button(iX) | SmartHR 은 버튼으로 쓰지 말라 함 ↔ NSW 는 버튼처럼 보이는 링크 둠. DSFR 파일 내려받기 컴포넌트는 폐기 예정(링크·카드 변형으로). APG: 가능하면 a 요소, 가짜 링크는 Enter·role 직접 |
+| 데이터 표 Table | **종류** 단순(ECL, APG) · 정렬형(USWDS, ECL 외 10) · 필터(DSFR, GCDS 외 3) · 행 선택 단일·다중(DSFR, KoliBri 외 7) · 인라인 편집(SLDS, Cloudscape 외 1) · 펼침 행(Cloudscape, PatternFly 외 1) · 그룹 행·묶음 머리글(Cloudscape, ECL 외 1) · 트리·중첩 행(PatternFly, Polaris) · 합계 행(Polaris) · 가벼운 표(Pajamas) · 줄무늬(USWDS, NSW 외 9) · 테두리 없음·선 없음(USWDS, SLDS 외 6) · 가로선만·격자(DSFR, BaseWeb 외 1) / **크기** 촘촘·보통·넓게(USWDS, DSFR 외 6) / **상태** 불러오는 중·스켈레톤(KoliBri, Primer 외 1) · 빈 상태(Pajamas, PatternFly) · 호버 강조(Italia, Blueprint) · 호버 없음(SLDS) · 행 상태색(Polaris) / **배치** 머리글·첫 열 고정(USWDS, DSFR 외 6) · 가로 스크롤(USWDS, EUI) · 모바일 세로 쌓기·목록 전환(USWDS, SLDS 외 3) · 숫자 열 오른쪽 정렬(GOV.UK) · 열 폭·크기 조절(GOV.UK, SLDS 외 2) · 줄바꿈·말줄임(DSFR, SLDS 외 1) · 캡션(GOV.UK, NSW) · 컨테이너·임베디드·전체 페이지(Cloudscape) / **특수 용도** 쪽 나누기(KoliBri, GCDS 외 4) · 일괄 동작(Primer, Polaris) · 셀 병합(DSFR) · 행 끌기·즐겨찾기(PatternFly) · 행 동작·케밥(PatternFly, EUI) · 머리 메뉴(SLDS) · 서버 쪽 쪽 나눔(Ágora) · 가상(Geist) | Data table(SLDS, Primer) · Tableau(DSFR) · Tabelle(Italia) · IndexTable(Polaris) · HTMLTable(Blueprint) · BasicTable(EUI) · TableStateful(KoliBri) · TableLite(Pajamas) | APG: 상호작용 없는 표를 grid 로 만들지 말 것, aria-sort 는 현재 정렬 열 하나만. Pajamas 는 가벼운 표 우선. BaseWeb 은 표 종류 고르는 기준 문서를 둠 |
+| 푸터 Footer | **종류** 큰형·기본·얇은형(USWDS, GCDS 외 3) · 사이트 등급별(ECL, NSW) · 링크 없음·있음·보조 내비(GOV.UK) · 사이드바형(SGDS) · 도움말 한 줄(Polaris) · 로고·링크(TDesign, freee) · 애도(조기) 형(DSFR) · 협력기관 로고(DSFR) · 표시 설정 링크(DSFR) · 카드 링크·연락처 카드(Ágora) · 연락처만(Italia) / **특수 용도** 밝은·어두운·중립(SGDS, NSW 외 1) | Pied de page(DSFR) · Site footer(ECL) · FooterHelp(Polaris) · Federated·FooterV2(Ágora) |  |
+| 구조화 목록 Structured list | **종류** 기본(Carbon, PatternFly) · 선택형(라디오·체크)(Carbon, PatternFly) · 이미지 포함(NSW, ECL) · 라벨+날짜·태그(NSW) · 행사형(ECL) · URL 표시(NSW) · 펼침(PatternFly) · 클릭 행(PatternFly) · 동작·추가 칸(PatternFly) / **크기** 촘촘·좁게(Carbon, PatternFly) · 여백 없음(Carbon) · 그림 small·large(ECL) / **배치** 그림 좌·우·위(ECL, NSW) · 블록(NSW) · 구분선(ECL) · 평면(PatternFly) / **특수 용도** 끌기(PatternFly) | StructuredList(Carbon) · List items(NSW) · Content item(ECL) · Data list(PatternFly) |  |
+| 메가 메뉴 Mega menu | **종류** 완전형·기본(Italia, USWDS) · 제목·설명·여러 열(DSFR) · 대표 패널(ECL) · 홍보 항목·CTA(ECL, Italia) · 「섹션 살펴보기」 링크(Italia) · 1단만(ECL) · 주제별 메뉴(GCDS, 확인 필요) / **특수 용도** 어두운(Italia) · 외부 링크(ECL) | Megamenu(Italia) · Theme and topic menu(GCDS) |  |
+| 유틸리티 메뉴 Utility | **종류** 앱 전환 와플(SmartHR) · 계정 메뉴(전환·설정·로그아웃)(Fiori, Carbon) · 헤더 오른쪽 빠른 링크(DSFR, USWDS) | AppLauncher(SmartHR) · UserMenu(Fiori) · Header global actions(Carbon) · accès rapides(DSFR) | SmartHR AppLauncher 는 비권장 |
+| 정렬 셀렉트 Sorting select | **종류** 드롭다운형(SmartHR) · 대화상자형(Fiori) / **특수 용도** 정렬 기준+오름·내림(Fiori, SmartHR) · 기본값 지정(SmartHR) | SortDropdown(SmartHR) · ViewSettingsDialog(Fiori) |  |
+| 튜토리얼 패널 Tutorial panel | **종류** 튜토리얼 목록·카탈로그(Cloudscape, PatternFly) · 단계 진행 사이드 패널(Cloudscape, PatternFly) · 완료 화면(Cloudscape) · 사전 조건·검사 질문(PatternFly) | Hands-on tutorials(Cloudscape) · Quick starts(PatternFly) | Cloudscape 는 핫스팟·주석과 짝 |
+| 메인 메뉴 Main menu (GNB) | **종류** 가로 메뉴+하위 메뉴(Ant, Carbon 외 1) · 서비스 이름만·이름+링크(GOV.UK) · 펼침·메가 메뉴(DSFR, SGDS) · 긴 메뉴(NSW, ECL) · 객체 탭 내비 바(SLDS) · 메뉴바형·디스클로저형(APG) / **상태** 올림·누름·현재 위치(DSFR) / **배치** 정렬 시작·끝(GCDS) · 상단 고정(GCDS) · 펼침 기준 폭(SGDS) · 반응형(DSFR) · 오른쪽 슬롯(GOV.UK) / **특수 용도** 바로 가기 링크(DSFR) · 프로필(SGDS) | Header navigation(Carbon) · Service navigation(GOV.UK) · Navigation principale(DSFR) · Top navigation(GCDS) · Mainnav(SGDS) · Global navigation(SLDS) · Menubar(APG) | APG 는 웹사이트 GNB 에 menubar 보다 디스클로저 방식을 더 권하는 편. |
+| 텍스트 목록 Text list | **종류** 점 목록·번호 목록(Carbon, ECL 외 2) · 중첩(Carbon, Ágora) · 표시 없음(ECL) · 구분선(ECL) · 링크형(ECL, Ágora) · 아이콘·보조 문구(Ágora) · 번호 단계 목록(LeafyGreen) · 표현형(Carbon) / **크기** 작게(freee) | BulletedList(freee) · UnorderedList·OrderedList(Carbon) |  |
+| 언어 변경 Language switcher | **종류** 두 언어 버튼 전환(USWDS, GCDS) · 세 언어 이상 펼침 목록(USWDS) · 서비스 전체형·일부 페이지형(GOV.UK) / **모양** 테두리 있음·없음(DSFR) / **배치** 서비스 내비 오른쪽(GOV.UK) | Language selector(USWDS) · Language navigation(GOV.UK) · Sélecteur de langues(DSFR) · Language toggle(GCDS) · LanguageSwitcher(SmartHR) | 언어 이름은 그 언어로 표기(공통). GOV.UK 는 시험 단계. |
+| 운영기관 식별자 Identifier | **종류** 기관 로고 1~2개·법정 링크·상위 포털 안내(USWDS) · 국가 표지 단독·운영기관 로고 병기(DSFR) · 문장형·로고형(GCDS)(확인 필요) · 공동·지원 기관 로고(NSW) / **색** 컬러·흰색(GCDS) | Bloc marque(DSFR) · Signature(GCDS) · Support list(NSW) | DSFR 국가 표지는 행정기관만 사용 가능. |
+| 라디오 칩 Radio chip | **종류** 선택 카드 링크형(SLDS)(확인 필요) | Visual picker(SLDS) |  |
+| 사이드 내비게이션 Side navigation (LNB) | **종류** 고정형(Carbon, DSFR 외 2) · 레일(아이콘만)(Carbon, KoliBri 외 1) · 접기·펼치기(Semi, Fiori 외 9) · 2~3단계(USWDS, DSFR 외 5) · 그룹·분류(Fiori, Cloudscape 외 5) · 플라이아웃·팝업 펼침(TDesign, PatternFly) · 드릴다운(PatternFly) · 인라인·오버레이(Fluent) · 앱 메뉴(iX, Polaris) · 밝음·어두움(TDesign, Ant 외 2) · 평면(Ágora) · 음영 배경(SLDS) · 좌우 선(Italia) · 강조 구역(EUI) / **크기·밀도** 크기 S·M(SmartHR, Fluent) · 좁게(SLDS) / **상태** 선택 없음·단일·다중(Spectrum) · 선택 표시 위치(Pajamas) / **배치·위치** 머리·바닥 영역(Semi, Spectrum 외 2) · 아래 고정 항목(Fiori, iX) · 세로·가로(Semi, Ant) / **특수 용도** 검색·빠른 찾기(Fiori, SLDS 외 1) · 배지·알림(Cloudscape, SLDS) · 외부 링크(Cloudscape) · 동작 항목(Fiori, Primer) · 설명·더 보기(Primer) · 모바일 접힘(DSFR, NSW) · 하위 메뉴 하나만 열기(Ant) · 들여쓰기 한도(Semi) · 고정 핀(EUI) | Menu(TDesign, Ant) · Navigation(Semi) · SideMenu(SmartHR) · SideNavigation(Fiori) · Menu latéral(DSFR) · Nav(KoliBri, Fluent 외 1) · Sidebar(SGDS, Italia 외 1) · Sidebar Navigation(Ágora) · Vertical navigation(SLDS) · NavList(Primer) · navigationdrawer(M3) · CollapsibleNav(EUI) · Application menu(iX) | Atlassian 은 Side navigation 비권장(Navigation system 사용). SmartHR 은 TabBar 대체 먼저 검토·중첩 금지. HIG watchOS 미지원. USWDS 최대 3단계. Polaris 레거시 Navigation 은 deprecated |
+| 디스클로저 Disclosure | **종류** 기본(트리거+내용)(SmartHR, Carbon 외 6) · 링크형 도움말 펼침(GOV.UK, KoliBri) · 펼침 삼각형·펼침 버튼(HIG) · 펼침 그룹(HIG) · 접기 불가형·복합 제목(SLDS) · 컨테이너·푸터·내비·쌓임·인라인형(Cloudscape) · 분리형·들여쓰기(PatternFly) · 줄 수 잘라 펼치기(PatternFly) · 카드·FAQ·이미지 설명·내비 메뉴(APG) · 네이티브 details(Primer, OpenUI) / **상태** 처음부터 열림(GCDS) / **특수 용도** 애니메이션(Polaris) · 닫혀도 내용 유지(Blueprint) · 머리 동작·개수·설명(Cloudscape) | Details(GOV.UK, KoliBri 외 2) · Expandable(ECL) · Collapse(Italia, Pajamas 외 2) · Disclosure controls(HIG) · Expandable section(SLDS, Cloudscape 외 1) · Summary detail(SLDS) · Collapsible(Polaris) | 사이트 메뉴는 menu 역할 대신 디스클로저로(APG). HIG tvOS·watchOS 미지원. GOV.UK 은 아코디언·탭·디테일 고르는 기준을 따로 둠 |
+| 헤더 Header | **종류** 기본·확장형(USWDS) · 메가메뉴 결합(USWDS) · 통합 로그인 연결형(GOV.UK) · 자체 로고형(GOV.UK) · 애도 흑백형(DSFR) · 슬림·가운데·내비 3층(Italia) · 압축형(Italia) · 단순형(NSW) · 앱 헤더(SmartHR, SGDS 외 3) · 로그인 전·후(Ágora, ECL) · 내비 없음(Ágora) · 생태계 패널(Ágora) · 밝은·색 테마(Italia, SGDS) · 다크(Ágora) / **크기·밀도** 크기 s·m·l(ECL) · 안쪽 여백(PatternFly) · 여백 없음(freee) / **배치·위치** 인라인·쌓기·반응형(PatternFly) · 모바일 메뉴 버튼(DSFR, SmartHR 외 1) · 넘침 메뉴(Fiori, Cloudscape) / **특수 용도** 검색(DSFR, Fiori 외 7) · 알림·도움말·설정(SLDS, Fiori 외 1) · 사용자 메뉴·아바타(Fiori, SLDS 외 2) · 앱 전환·런처(Fiori, SmartHR 외 1) · 회사 계정 전환(SmartHR) · 언어 선택(SmartHR, ECL 외 1) · 즐겨찾기(SLDS) · 빠른 링크(DSFR) · 건너뛰기 슬롯(GCDS) · 툴바(PatternFly) | AppHeader·AppNavi(SmartHR) · GlobalNavi(freee) · ShellBar(Fiori) · UI shell header(Carbon) · En-tête(DSFR) · Site header(ECL) · Appnav(SGDS) · Global header(SLDS) · Top navigation(Cloudscape) · Masthead(PatternFly) · Application header(iX) | GOV.UK 은 서비스 이름·메뉴를 헤더에 넣지 않고 Service navigation 으로 분리. PatternFly 의 Masthead 는 앱 헤더로, 정부 공식 배너(Masthead)와 다른 개념. Italia 는 헤더를 3층으로 나눔 |
+| 콘텐츠 내 탐색 In-page navigation | **종류** 기본(NSW, ECL) · 섹션 탭(스크롤 연동)(Fiori) · 제목에서 자동 생성(USWDS) · 진행 바 포함(Italia) · 다단계·하위 펼침(Cloudscape, PatternFly) · 레일 테마(TDesign, Semi) · 어두운(Italia) / **크기·밀도** 크기(TDesign, Semi) / **상태** 현재 위치 강조(USWDS, Cloudscape 외 1) / **배치·위치** 세로·가로(Ant, PatternFly) · 옆 고정(Ant, USWDS) · 위·아래 붙음+선(Italia) · 가운데(PatternFly) · 인라인(Italia) · 오프셋(Ant) / **특수 용도** 자동 접힘(TDesign, Semi) · 툴팁(TDesign) · 라벨(PatternFly) | Anchor(TDesign, Semi 외 1) · Object page anchor bar(Fiori) · Navscroll(Italia) · Anchor navigation(Cloudscape) · Jump links(PatternFly) · Section Nav(LeafyGreen) | USWDS 는 큰 화면에서만 표시 |
+| 공식 배너 Masthead | **종류** 접힘·펼침 진위 설명(USWDS, SGDS 외 1) · 기본·밝은(NSW) · 생태계 이동 바(Ágora)(확인 필요) / **특수 용도** 언어별 문구(USWDS) | Banner(USWDS) · Ecosystem Bar(Ágora) | 모든 페이지 맨 위에 고정(USWDS). PatternFly 의 Masthead 는 앱 헤더로 다른 개념 |
+| 모바일 전체 메뉴 | **종류** 메뉴 버튼→전체 덮는 메뉴 창(USWDS, DSFR) · 닫기 버튼(USWDS, DSFR) | Header 모바일 메뉴(USWDS) · En-tête 반응형(DSFR) |  |
+| 도움 패널 Help panel | **종류** 머리·본문·푸터(더 알아보기 링크)(Cloudscape) / **상태** 로딩(Cloudscape) | Help panel(Cloudscape) | 앱 레이아웃 도구 영역에 열림 |
+| 이미지 · 캡션 Image · Caption | **종류** 이미지(대부분) · 동영상·임베드·인포그래픽(DSFR, ECL 외 1) · 배경 이미지·브랜드 로고(PatternFly) · 테마별 이미지(Atlassian) · 모양 원·둥금·사각(TDesign) / **크기** 비율 고정(16:9 등)(DSFR, Polaris 외 1) · 소·중·대(DSFR, EUI) · 전체 폭(ECL) / **상태** 로딩 자리표시(TDesign, Semi) · 실패·대체 이미지(TDesign, Semi 외 1) · 점진 로드(Semi, Ant) · 지연 로드(TDesign, ECL 외 1) / **배치** 채우기 방식(TDesign, Polaris) · 위치·초점(TDesign, ECL) · 좌·우 배치(NSW) · 글 사이 띄우기(EUI) · 캡션 위치(ECL) · 겹침 문구(TDesign) / **특수 용도** 미리보기·확대(Semi, Ant 외 2) · 캡션·저작권(DSFR, NSW) · 반응형 srcset(KoliBri) · 마스크(Ant) · 자동재생(ECL) · 밝은·어두운 배경(NSW) | Contenu médias(DSFR) · Media container·Picture(ECL) · Media(NSW) · Image views(HIG) · Background image(PatternFly) | Fluent·HIG 는 썸네일 항목 참고 |
+| 필수/선택 표시 Required label | **종류** 별표(Spectrum, Ant 외 3) · 「(필수)」 글자(Spectrum) · 「(선택)」 표시(GOV.UK, Ant 외 2) · 직접 정의(Ant) · 아이콘(freee) · 필수 라벨 배지(SmartHR) · 라벨 옆 보조(Blueprint) / **배치** 맨 위 안내 문구(USWDS) | RequiredLabel(SmartHR) · RequiredIcon(freee) · necessityIndicator(Spectrum) · requiredMark(Ant) · labelInfo(Blueprint) | USWDS 는 필수에 별표 ↔ GOV.UK 는 선택 항목에만 「(optional)」 — 반대 방향. Spectrum: 별표를 쓰면 범례 안내 |
+| 분리형 날짜 입력 Separated date input | **종류** 연·월·일 세 칸(GOV.UK, Spectrum 외 2) · 연월만(GCDS) · ISO 형식(GCDS) · 월은 셀렉트(USWDS) · 일본 연호 입력(freee) · 큰 칸(NSW) / **크기** 크기 단계(freee, NSW) / **상태** 틀린 칸만 강조(GOV.UK) · 비어도 됨(freee) / **특수 용도** 자동완성(생일·카드 만료)(GOV.UK, GCDS) | Date input(GOV.UK, GCDS 외 1) · Memorable date(USWDS) · Date field(Spectrum) · DateField(freee) | DSFR: 출생·혼인 같은 중요한 날짜용 |
+| 오류 문구 Error text | **종류** 칸 단위·묶음 단위(DSFR, GOV.UK) · 오류·경고·성공·정보(KoliBri, Fluent 외 2) · 경고(제출은 가능)(Cloudscape) / **특수 용도** 화면낭독기용 「오류:」 접두(GOV.UK) · 묶음 왼쪽 빨간 선(GOV.UK) · 아이콘(Fluent) | Error message(GOV.UK, USWDS) · msg(KoliBri) · validationMessage(Fluent) · errorText(Cloudscape) · FormErrorText(EUI) · invalid text(iX) | 「인라인 오류」 항목과 겹침. GOV.UK 는 오류 문장 템플릿을 둠 |
+| 목차 Table of contents | **종류** 앵커 링크 목록(DSFR, SGDS) · 따라다니는 고정형(freee) · 본문 앞 정적형(DSFR) / **상태** 올림 상태(DSFR) | WithTOC(freee) · Sommaire(DSFR) | DSFR 은 따라다니지 않게 둠 ↔ freee 는 오프셋 지정 고정형 |
+| 메뉴 리스트 박스 Menu list box | **종류** 스크롤 목록(APG) · 그룹 목록(APG, EUI) · 순서 바꾸기 목록(APG) · 항목별 동작 버튼(APG, 실험) · 단일·다중(EUI) · 3상태(EUI) / **특수 용도** 검색(EUI) · 가상 스크롤(EUI) | Listbox(Fluent, APG) · Selectable(EUI) | 우리 정의와 대조 확인 필요(APG). 다중 선택은 Space 또는 Shift+화살표 |
+| 긴급 배너 Emergency banner | **종류** 정보·긴급(USWDS) · 얇은형·아이콘 없음(USWDS) · 일반 안내 띠(DSFR) · 기상 경보 띠(색 단계)(DSFR) · 경보 띠(DSFR) / **배치** 메인 메뉴 바로 아래 모든 페이지(DSFR) / **특수 용도** 닫기(DSFR) | Site alert(USWDS) · Bandeau d'information importante(DSFR) | 「긴급 공지」 항목과 같은 개념 |
+| 콤보박스 Combobox | **종류** 단일·다중(SmartHR, Fluent 외 5) · 자유 입력+제안(KoliBri, Fluent 외 1) · 목록 한정+검색(KoliBri, APG) · 자동완성 목록·인라인·없음(APG, Spectrum) · 룩업(SLDS) · 대화창형(SLDS) · 격자 팝업(APG) · API·비동기 연동(freee, Pajamas 외 1) / **크기** 2~4단(Carbon, Spectrum 외 4) / **상태** 오류(DSFR, Geist 외 1) · 성공(DSFR) · 비활성(SmartHR, DSFR) · 로딩(LeafyGreen) · 읽기전용(Spectrum, SLDS) / **특수 용도** 새 항목 허용(SmartHR, freee 외 1) · 필터 방식 시작·포함(Fiori, USWDS 외 1) · 메뉴 여는 시점(Spectrum) · 그룹(Fiori, SLDS 외 3) · 전체 선택(DSFR) · 지우기(SGDS, Fluent 외 1) · 다중 값 배지·칩(SGDS, Polaris 외 2) · 더 보기·고정 항목(freee) · 빈 결과 문구(Geist) · 가상 스크롤(EUI) · Fluid(Carbon) | SingleCombobox·MultiCombobox(SmartHR) · ApiComboBox(freee) · Liste déroulante riche(DSFR) · SingleSelect(KoliBri) · Picklist(SLDS) · Form combobox(Pajamas) | HIG 콤보박스는 macOS 전용. SmartHR 은 선택지 6개 이상일 때, 플레이스홀더를 힌트로 쓰지 말 것. SLDS 다중 객체형 비권장. DSFR 은 베타·코드 미제공. APG: 포커스는 입력칸 유지, 두 번째 Esc 는 입력 지움. |
+| 구분선 Divider | **종류** 가로·세로(Serendie, Spectrum 외 7) · 문구 포함(TDesign, Semi 외 2) · 점선(TDesign, Semi 외 1) · 보이지 않는 간격(GOV.UK) · 안쪽 inset(M3, Fluent 외 1) · 들여쓰기(PatternFly) / **색** 옅음·보통·진함(Serendie, Fluent 외 1) · 두께 3단(SGDS) · 브랜드(Fluent) / **크기** 간격 크기(GOV.UK, Ant 외 2) · 3단(Spectrum) · 조밀(Blueprint) / **배치** 문구 정렬 시작·가운데·끝(TDesign, Fluent) · 중단점별 방향(PatternFly) | Section break(GOV.UK) · Separator(ECL, Geist) · HorizontalRule(EUI) | M3 는 여백으로 묶을 수 없을 때만 사용. Fluent 는 제목 아래 밑줄처럼 쓰지 말 것. |
+| 칩 라벨 Chip label | **종류** 정적 라벨(Polaris, DSFR) · 닫기·제거(TDesign, Polaris) · 링크(Polaris) · 아바타 태그(Semi) · 범위 라벨 key::value(Pajamas) · 묶음·넘침(Semi, Primer 외 1) · 범주 묶음(PatternFly) · 책갈피 모양(TDesign) · AI 다색(Semi) / **모양** 채움·옅음·테두리(TDesign, Semi 외 1) · 사각·둥금·원(TDesign, Semi) / **색** 5~17색 프리셋(TDesign, Semi 외 2) / **크기** 2단 이상(TDesign, DSFR 외 3) / **배치** 세로(PatternFly) · 넘침 인라인·오버레이(Primer) · 정렬 왼쪽(iX) / **특수 용도** 긴 문구 처리(TDesign) · 아이콘(iX) | Tag(TDesign, Semi 외 3) · Chip(SmartHR, Polaris) · Label(Primer, Pajamas) · Label group(PatternFly) · Pill(iX) · Badge(EUI) | TDesign Tag 는 태그 일반(확인 필요). SmartHR Chip 은 상태·피드백·링크·동작 표시에 쓰지 말 것. DSFR 이 행의 Tag 는 누를 수 없는 형. |
+| 주석 블록 Notice block | **종류** 왼쪽 선 강조(GOV.UK, DSFR) · 아이콘·제목·버튼 돋보임(DSFR) · 핵심 요약 상자(USWDS) · 그림문자 포함(NSW)(확인 필요) · 강조형·심화형(Italia)(확인 필요) · 맥락 도움 상자(PatternFly)(확인 필요) · 강조 상자(ECL)(확인 필요) / **색** 정보·경고·성공·오류(SmartHR, EUI 외 3) · 정보·경고만(Carbon) · 팁·중요·예시·메모(LeafyGreen, Italia) · 동기화 중(SmartHR) · 보라·청록(Geist) · 의도별(Blueprint) / **크기** SM·MD·LG(DSFR) · 크기(Geist) · compact·minimal(Blueprint) / **상태** 닫기 없음(Carbon) · 닫기(EUI) / **특수 용도** 제목 선택(Carbon, PatternFly) · 동작 버튼(EUI, Geist 외 1) · 아이콘(Blueprint) · 스크린리더 알림(EUI) · 라벨 숨김(Geist) | InformationPanel(SmartHR) · Callout(Carbon, Italia 외 4) · Inset text(GOV.UK) · Mise en exergue·Mise en avant(DSFR) · Summary box(USWDS) · Highlight box(ECL) · Hint(PatternFly) · Note(Geist) | 역할이 다름: 본문 속 강조 / 보충 콘텐츠 / 요약. SmartHR 은 배너와 같은 개념인지 확인 필요, 한 문장짜리·흰 배경 위 금지. Carbon 은 쌓지 말 것. 문서형 주석과 앱 내 경고 상자가 섞여 있음(확인 필요). |
+| 표 컨트롤 Table control | **종류** 검색·필터·설정·일괄 작업 바(Carbon, Fiori 외 5) · 개인화(Fiori) · 속성·텍스트 필터(Cloudscape) · 필터 칩(PatternFly) · 열 관리(PatternFly, Cloudscape)(확인 필요) / **크기** compact·기본·접힘(LeafyGreen, PatternFly) · 기본·S(LeafyGreen) / **배치** 표 위 필터·아래 쪽 나누기(DSFR, KoliBri) · 고정(PatternFly) / **특수 용도** 쪽당 개수·열 순서·줄바꿈·줄무늬·고정 열(Cloudscape) · 그룹(PatternFly) | Table toolbar(Carbon) · P13n(Fiori) · Collection preferences(Cloudscape) · Collection Toolbar(LeafyGreen) · TableStateful(KoliBri) · Toolbar(PatternFly) | Cloudscape·PatternFly 는 우리 정의와 범위 비교 필요(확인 필요). |
+| 메뉴 리스트 Menu list | **종류** 버튼·링크 항목(Atlassian, Carbon) · 섹션(Atlassian, Carbon 외 1) · 팝업 없이 펼쳐 둔 메뉴(Fluent) · 단일·다중 선택(Polaris) | MenuList(Fluent) · OptionList·Listbox(Polaris) |  |
+| 리소스 리스트 Resource list | **종류** 기본(USWDS, NSW) · 썸네일·미디어(USWDS, Polaris) · 날짜 블록(USWDS) · 메타 태그(USWDS) · 제목만(USWDS) · 링크 묶음·삽화형·2~3열(NSW, ECL 외 1)(확인 필요) / **크기** 촘촘함(USWDS) / **모양** 테두리(Italia) / **특수 용도** 일괄 동작·필터·정렬·바로가기(Polaris) | Collection(USWDS) · Link list(NSW) · Navigation list(ECL) · Linklist(Italia) · ResourceList(Polaris) |  |
+| 인용 블록 Blockquote | **종류** 블록형·글 속 짧은 인용(KoliBri) · 그림 있음·없음(DSFR) / **크기** MD·LG·XL(DSFR) / **특수 용도** 출처 상세(DSFR) · 언어 표시(ECL) | Citation(DSFR) · Quote(KoliBri) |  |
+| 칩 태그 Chip tag | **종류** 닫기·삭제형(Carbon, Ant 외 9) · 링크형(DSFR, ECL 외 2) · 누름형(DSFR) · 아바타 태그(Atlassian, Spectrum 외 4) · 아이콘(Ant, Ágora 외 3) · 색 라벨(Atlassian, Primer 외 3) · 토큰형(Fiori, Cloudscape 외 2) · 두 칸 키:값 태그(Blueprint) · 외부 링크 아이콘(ECL) · 편집 가능(PatternFly) · 읽기·보기 전용(Spectrum, Cloudscape 외 1) · 인라인(Cloudscape) · 테두리형·최소형(iX, Blueprint) · 강도 주·보조(BaseWeb) / **크기·밀도** 크기 3~4단(Spectrum, Primer 외 2) · 최대 폭·말줄임(freee, OpenUI) · 줄바꿈 방지(ECL) / **상태** 비활성(ECL, Ágora 외 2) · 오류(Spectrum) · 다크(Ágora) / **배치·위치** 묶음(DSFR, ECL 외 4) · 가로·세로 묶음(Cloudscape) · 개수 제한+더 보기(Cloudscape) · 겹침 개수(PatternFly) / **특수 용도** 동적 추가(Ant) · 끌어 정렬(Ant) · 묶음 전체 동작 버튼(Spectrum) · 선택지 목록(SLDS) | Tag(Carbon, Ant 외 8) · Token(Fiori, Cloudscape 외 2) · Pills(SLDS) · Label(PatternFly) · TagBox·MiniTag(freee) · Chip(iX) · CompoundTag(Blueprint) | PatternFly 의 Chip 은 deprecated, Label 로 대체. Bootstrap 은 태그를 Badge 라 부름 — 숫자 배지와 혼동 주의. Blueprint CompoundTag 는 키와 값 두 칸 |
+| 알림 배너 Notification banner | **종류** 정보·성공·경고·오류(Carbon, Ant 외 12) · 중립·기본(Spectrum, KoliBri 외 1) · 긴급(USWDS) · 발견(Atlassian) · 색 세트(Fiori) · 맥락 정보·경고(NSW) · 동작형(Carbon) · 저·고대비(Carbon) · 채움·테두리형(Ant, Spectrum 외 1) · 카드형·문구형(KoliBri) · 얇은형·압축형(USWDS, NSW) · 제목만·설명 포함(DSFR, Ant) / **크기·밀도** SM·MD(DSFR) · 폭 6단계(GCDS) / **배치·위치** 화면 위 고정(GCDS) · 입력 근처 맥락형(NSW) · 폼 제출 버튼 위(Carbon)(확인 필요) / **특수 용도** 닫기(Carbon, Fiori 외 7) · 아이콘 숨김(USWDS, Fiori 외 1) · 동작 버튼·링크(Carbon, Ant 외 2) · 추가 내용(Italia) · 눌러 펼치는 인라인 메시지(Atlassian) · 오류 경계용(Ant) · 제목 태그 지정(GCDS) | Inline notification·Actionable notification(Carbon) · MessageStrip(Fiori) · Alert(Ant, USWDS 외 4) · Section message·Inline message(Atlassian) · Inline alert(Spectrum) · Alerte(DSFR) · Notice(GCDS) · In-page alert(NSW) · Notification(ECL) · MessageBar(Fluent) | USWDS·DSFR·KoliBri 의 Alert 는 겹쳐 뜨는 알럿이 아니라 페이지 안 상자. GOV.UK 은 오류엔 이 배너 말고 오류 요약. GCDS 는 Alert(상단 시스템 알림)와 Notice(본문 안내)를 구분 |
+| 설명 목록 Description list | **종류** 테두리형(TDesign, Ant) · 콜론 표시(TDesign) · 평문(Semi) · 카드형(PatternFly) · 큰 표시(PatternFly) · 반전(EUI) · 그룹(SGDS) · 중첩(TDesign) / **크기·밀도** 크기(TDesign, Semi 외 1) · 간격 좁게·넓게(Polaris, PatternFly) / **배치·위치** 가로·세로(TDesign, Semi 외 3) · 열 수·반응형 열(TDesign, Ant 외 3) · 정렬 가운데·왼쪽·양끝(Semi) · 한 줄 표시(Semi) · 유동·열 채움(PatternFly) / **특수 용도** 값 없음 표시(SmartHR) · 용어 도움말(PatternFly) · 제목 종류(SmartHR) | Descriptions(TDesign, Semi 외 1) · DefinitionList(SmartHR) · DescriptionList(freee, SGDS 외 2) · Summary list(GOV.UK)(확인 필요) | GOV.UK Summary list 가 같은 개념인지 확인 필요. 입력 모양을 남기려면 읽기 전용 입력 검토(SmartHR) |
+| 제목 계층 Heading | **종류** 수준 1~6(KoliBri, Fiori 외 4) · 자동 수준(Carbon, BaseWeb) · 화면·절·블록 제목(SmartHR, freee) · 보조 제목·캡션(KoliBri, GOV.UK) · 설명·정보 링크·동작 포함(Cloudscape) · 개수 표시(Cloudscape) · 고정 h1(Cloudscape) · 타이포 프리셋(Fluent, iX) / **크기·밀도** 크기 단계(GOV.UK, SmartHR 외 5) · 수준과 크기 분리(Fiori, GCDS) / **특수 용도** 색 지정(GCDS) | PageHeading(SmartHR) · PageTitle·SectionTitle·SubSectionTitle(freee) · Title(Fiori, EUI 외 1) · Typography.Title(Ant) · Header(Cloudscape) · Text 프리셋(Fluent) · Typography(iX) | 화면 제목은 한 화면에 한 번(SmartHR). 양쪽 정렬 금지(Fluent). 태그 수준과 보이는 크기를 따로 정하는 시스템이 많음 |
+| 맨 위로 버튼 (비권장) | **종류** 떠 있는 버튼(TDesign, Ant 외 5) · 본문 끝 링크(DSFR) · 밝음·주·어두움(TDesign, Semi 외 1) · 원·반원(TDesign) · 그림자(Italia) / **크기·밀도** 크기(TDesign, Semi 외 1) / **배치·위치** 고정 위치(Ágora) · 모든 페이지 같은 위치(DSFR) / **특수 용도** 스크롤 뒤 나타남(NSW, PatternFly) · 스크롤 요소 지정(NSW) · 툴팁(Ágora) | BackTop(TDesign, Semi 외 1) · FloatButton.BackTop(Ant) · Lien de retour en haut de page(DSFR) | 우리는 비권장이지만 TDesign·Ant·Italia·NSW·Ágora·PatternFly 는 정식 제공. DSFR 은 떠 있는 버튼이 아닌 본문 끝 링크라 우리 규칙과 충돌 없음 |
+| 스텝 내비게이션 Step navigation | **종류** 번호 단계 목록(GOV.UK, USWDS 외 1) · 「그리고·또는」 단계(GOV.UK) · 비용 표시(GOV.UK) · 옆 띠형(GOV.UK) · 채움(NSW)(확인 필요) · 다크(Ágora)(확인 필요) · 마법사·삭제 마법사(LeafyGreen)(확인 필요) · 다단계 대화상자(Blueprint)(확인 필요) · 밝은·어두운·보조색(NSW) / **크기·밀도** 중간·작은(NSW) · 크기 조절(USWDS) / **특수 용도** 모두 펼치기(GOV.UK) · 단계별 바닥 버튼(LeafyGreen) | Step by step navigation(GOV.UK) · Process list(USWDS) · Steps(NSW) · Step List(Ágora) · Wizard(LeafyGreen) · MultistepDialog(Blueprint) | 여러 서비스에 걸친 큰 절차 안내용(GOV.UK). LeafyGreen Wizard·Blueprint MultistepDialog 는 입력 마법사라 성격이 다를 수 있음(확인 필요) |
+| 포커스 표시 Focus indicator | **종류** 안쪽·바깥 링(Atlassian) · 노란 배경+굵은 밑줄(GOV.UK) · 키보드 사용 때만(Blueprint) · 모서리 스타일(freee) · 접근성 스타일(KoliBri) | FocusHighlight(freee) · Focus ring(Atlassian) · FocusStyleManager(Blueprint) |  |
+| AI·기계번역 고지 AI disclaimer | **종류** AI 사용 동의·고지(Fiori, 확인 필요) · AI 존재 표시(Fluent) · 가용성 메시지·메모리 표시(Fluent) · AI 생성 표시(Cloudscape) | AI Acknowledgement(Fiori) · Responsible AI(Fluent) · Output label(Cloudscape) | AI 생성 표시 자체는 B 묶음 「AI label」과 겹침 |
+| 외부 사이트 표시 External link | **종류** 새 창 아이콘(USWDS, DSFR 외 4) · 새 창 안내 문구(DSFR, Cloudscape) · 외부 태그(ECL) · 외부 링크 버튼(PatternFly) | Lien externe(DSFR) · external indicator(Pajamas) | DSFR: 외부 링크는 새 탭으로 열고 그 사실을 알림 |
+| 사전 안내 페이지 Before you start | **종류** 서비스 시작 페이지(GOV.UK, Ágora) | Start page(GOV.UK) · Moment Zero(Ágora) | GOV.UK Start pages 는 보관(옛 패턴), 지금은 본 사이트 시작 지점 형식 |
+| 입력 확인 화면 Check answers | **종류** 요약 목록 배치·요약 카드 배치(GOV.UK) / **특수 용도** 답 바꾸고 돌아오기(GOV.UK) | Check answers(GOV.UK) |  |
+| 오류 요약 Error summary | **종류** 맨 위 오류 목록+칸 이동(GOV.UK, KoliBri 외 1) · 메시지 팝오버(Fiori)(확인 필요) · 폼 위 알림 묶음(PatternFly) / **상태** 열리면 포커스(GOV.UK) | Message popover(Fiori) · errorList(KoliBri) · Alert error(USWDS) | GOV.UK 는 제목을 고정 문구로 씀. |
+| 조건부 질문 Conditional reveal | **종류** 라디오·체크박스 선택 시 아래 추가 질문(GOV.UK) | conditional(GOV.UK) | 질문이 많으면 다음 페이지로 분리(GOV.UK). |
+| 우편번호 주소 채움 Postcode lookup | **종류** 검색 후 수정(Geist) · 직접 입력(Geist) · 조회 불가 시 대체(Geist) / **상태** 검증(Geist) | Address Input(Geist) |  |
+
+### 20-12. 모양·여백·스타일
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 다크 모드 Dark mode | **종류** 밝게·어둡게(Atlassian, Spectrum 외 6) · 시스템 따라(DSFR) · 테마 4종(Carbon) · 아침·저녁(Fiori) · 다크+컴팩트 조합(Ant) · 컴포넌트별 다크 변형(Ágora) · 고대비·유리(PatternFly) · 남색 다크(Serendie) / **배치** 헤더·푸터에서 설정 창(DSFR) | Theme(Carbon) · Horizon(Fiori) · Color mode(EUI) · Paramètres d'affichage(DSFR) | Carbon 은 Layer 로 겹 배경 단계 자동 |
+| 디자인 토큰 Design token | **종류** 참조·시스템 토큰(Serendie) · 역할 토큰(Carbon) · Seed→Map→Alias 3단(Ant) · 컴포넌트별 토큰(Spectrum) · 테마 매개변수(Fiori) · 기본 토큰(Primer) · 토큰+XCSS(Atlassian) · 색·크기·글꼴 토큰(Primer, PatternFly) | Primitives(Primer) · 테마 매개변수(Fiori) · styles(iX) |  |
+| 고대비 모드 High contrast | **종류** 고대비 검정·흰색(Fiori) · 고대비 머리(Cloudscape) · 강제 색 대응(EUI) · 고대비 지침(PatternFly) | Horizon 고대비(Fiori) · headerVariant high-contrast(Cloudscape) · High contrast mode(EUI) | Cloudscape 는 머리만 고대비로, 전체 모드와 다름 |
+| 터치 영역 Touch target | **크기·밀도** 넉넉(터치)·조밀(마우스)(Fiori) · 기본 48×48(M3) · 버튼 중심 간 60pt(HIG) | 콘텐츠 밀도·InteractiveAreaSize(Fiori) · Density(M3) | M3 는 밀도를 높여도 48 아래를 기본으로 두지 않음. HIG 60pt 는 visionOS 기준 |
+
+### 20-13. 사용자 심리 (UX 원리)
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 점진적 공개 Progressive disclosure | **종류** 디스클로저 패턴(Carbon) · 호버·토글로 도구 드러내기(Ant) | Disclosures(Carbon) · Lightweight(Ant) |  |
+
+### 20-14. UI 킷 카드
+
+| 이름 | 배리에이션 | 다른 이름 | 주의 |
+|---|---|---|---|
+| 버튼 종류 · 크기 | **종류** 주(SmartHR, Semi 외 7) · 보조(SmartHR, Semi 외 3) · 3차(Semi, SmartHR 외 3) · 위험·파괴(TDesign, Semi 외 6) · 경고(TDesign, Semi 외 1) · 성공(TDesign, SLDS) · 브랜드·외곽 브랜드(SLDS) · 중립(SLDS, Polaris) · 링크형(SmartHR, Semi 외 4) · 아이콘만(SmartHR, SLDS 외 3) · 인라인 아이콘·인라인 링크(Cloudscape) · 컨트롤형·상태형(PatternFly, SLDS) · AI 다색(Semi) / **모양** 채움(Serendie, TDesign 외 1) · 테두리(Serendie, TDesign 외 1) · 텍스트·고스트(Serendie, TDesign 외 4) · 옅음(Semi) · 점선(TDesign) · 사각·둥금·원(TDesign, Serendie 외 1) · 반전(SLDS) / **크기** S·M(Serendie, SmartHR 외 1) · S·L(freee) · 3단(Semi, Primer) · 4~6단(SLDS, Polaris) · CTA 대형(PatternFly) · 아주 작음(TDesign) / **상태** hover·포커스·비활성(Serendie, Pajamas) · 로딩(Serendie, TDesign 외 5) · 비활성 사유(Cloudscape) · aria-disabled·inactive(PatternFly, Primer) · 눌림·선택됨(SLDS, Pajamas 외 1) / **배치** 꽉 채움·블록(TDesign, Semi 외 5) · 묶음(TDesign, Semi) · 아이콘 왼쪽·오른쪽(Serendie, SLDS 외 2) / **특수 용도** 개수·배지(Primer, Pajamas 외 1) · 드롭다운 화살표(SLDS, Polaris) · 다운로드·뒤로·새 창 이동(freee) · 외부 링크 아이콘(Cloudscape) · 즐겨찾기·설정·햄버거(PatternFly) | AnchorButton(SmartHR) · Button icon(SLDS) · IconButton(Primer) · BackwardButton·JumpButton(freee) · s-button(Polaris) | 채움 버튼은 한 화면 하나(Serendie), 페이지당 주 버튼 1개(Cloudscape). Serendie S 크기는 터치 비권장. 위험 버튼이 줄줄이면 기본 변형으로(Pajamas). 이름이 달라도 같은 텍스트형: Ghost(Serendie)·invisible(Primer)·plain(Polaris)·평면(PatternFly). Semi 는 「종류」와 「테마」를 별도 축으로 씀. |
+| 빈 상태 | **종류** 첫 사용(Carbon) · 데이터 없음(freee, Fiori) · 검색 결과 없음(freee, Fiori 외 1) · 필터 결과 없음(Fiori) · 오류(Carbon) · 작업 완료·성공(Carbon, Fiori) · 기본·간단 그림(Ant) / **크기** 크기 단계(TDesign, Spectrum 외 1) · 넓음·좁음(Atlassian) / **배치** 가로·세로(Semi, Spectrum) / **특수 용도** 작업 버튼 주·보조(TDesign, Atlassian 외 1) · 설명 유무(TDesign, Ant) · 사용자 그림(TDesign) · 밝음·어두움 일러스트(Semi) | Empty(TDesign, Semi 외 1) · NoDataCreated·NoSearchResults(freee) · IllustratedMessage(Fiori) · Illustrated message(Spectrum) | Fiori 는 그림 크기를 담는 곳 크기에 맞춤. |

@@ -137,3 +137,6 @@
 .k-timeline small { color: var(--t2); }
 .k-stars { font-size: 30px; color: #ffb400; letter-spacing: 2px; margin-bottom: 12px; } .k-stars .off { color: #e1e4e8; }
 @media (prefers-reduced-motion: reduce) { .k-skel i { animation: none; } }
+.kcard .vars { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 8px; font-size: 12px; }
+.kcard .vars b { margin-right: 4px; color: var(--text-2); font-weight: 700; }
+.kcard .vars span { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); }
