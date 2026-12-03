@@ -59,6 +59,19 @@
     clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove('show'), 1800);
   }
 
+  // 복사 버튼은 글자 대신 아이콘(큰 글씨에서 본문을 가리지 않게). 누르면 잠깐 체크 표시로 바뀐다.
+  const IC_COPY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+  const IC_DONE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function copyBtn(getText, cls) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ic' + (cls ? ' ' + cls : '');
+    b.setAttribute('aria-label', '복사'); b.title = '복사'; b.innerHTML = IC_COPY;
+    b.addEventListener('click', () => {
+      copy(getText()); b.innerHTML = IC_DONE; b.classList.add('done');
+      clearTimeout(b._t); b._t = setTimeout(() => { b.innerHTML = IC_COPY; b.classList.remove('done'); }, 1500);
+    });
+    return b;
+  }
+
   /* ---------- 예시 카드 (UI 킷) ---------- */
   const CARDS = {};
   [['m', window.KIT, 'ph', '모바일 예시'], ['w', window.KIT_WEB, 'br', '웹 예시'], ['d', window.KIT_DADS || [], 'br', '웹 예시 · DADS'], ['x', window.KIT_MORE || [], 'br', '웹 예시 · 여러 시스템']]
@@ -79,8 +92,8 @@
     el.innerHTML = `<h4>${it.name}${it.src ? `<span class="src">${it.src}</span>` : ''}<small>${c.label} · ${it.en}</small></h4>
       <div class="${c.frame}" aria-label="${it.name} 예시"><div class="scr"${/data-act="(sheet|toast)"/.test(it.html) ? '' : ' data-fit'}>${it.html}</div></div>
       <p class="d">${it.desc}</p>${vars && vars.length ? `<p class="vars"><b>배리에이션</b>${vars.map(x => `<span>${x}</span>`).join('')}</p>` : ''}
-      <div class="pr"><b>지시 예</b><span>${it.prompt}</span><button type="button" class="btn">복사</button></div>`;
-    $('.pr .btn', el).addEventListener('click', () => copy(it.prompt));
+      <div class="pr"><b>지시 예</b><span>${it.prompt}</span></div>`;
+    $('.pr', el).append(copyBtn(() => it.prompt));
     $$('[data-act="dec"]', el).forEach(b => { b.disabled = true; });
     return el;
   }
@@ -114,9 +127,7 @@
     $$('h1,h2,h3', el).forEach(h => { h.id = slug(h.textContent, name); });
     $$('table', el).forEach(t => { const w = document.createElement('div'); w.className = 'table-wrap'; t.replaceWith(w); w.append(t); });
     $$('pre', el).forEach(pre => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn copy-pre'; b.textContent = '복사';
-      b.addEventListener('click', () => copy(pre.innerText.replace(/\n?복사$/, '')));
-      pre.append(b);
+      pre.append(copyBtn(() => (pre.querySelector('code') || pre).innerText.replace(/\n$/, ''), 'copy-pre'));
     });
     $$('a[href^="#"]', el).forEach(a => {
       const t = a.getAttribute('href').slice(1);

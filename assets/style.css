@@ -70,7 +70,7 @@ main { padding: 24px 0 96px; min-width: 0; outline: none; }
 .doc p, .doc li { color: var(--text-2); }
 .doc strong, .doc b { color: var(--text); }
 .doc code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: .9em; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
-.doc pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; overflow: auto; position: relative; }
+.doc pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px 52px 16px 16px; overflow: auto; position: relative; }
 .doc pre code { background: none; padding: 0; font-size: 13px; line-height: 1.7; }
 .doc .copy-pre { position: absolute; top: 8px; right: 8px; font-size: 12px; }
 .doc ul { padding-left: 20px; }
@@ -236,3 +236,6 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
 #doc-platforms table td:first-child { font-weight: 600; white-space: nowrap; }
 /* 글자 프롬프트(```text)는 줄바꿈해서 가로 스크롤 없이 읽히게 */
 .doc pre code.language-text { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+/* 아이콘 복사 버튼 — 크기 고정, 본문은 버튼 폭만큼 오른쪽을 비워 둔다 */
+.btn.btn-ic { width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; line-height: 0; }
+.btn.btn-ic.done { color: var(--accent); border-color: var(--accent); }

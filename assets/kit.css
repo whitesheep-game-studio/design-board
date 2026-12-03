@@ -7,7 +7,7 @@
 .kcard h4 { margin: 0; font-size: 16px; }
 .kcard h4 small { display: block; font-weight: 400; color: var(--text-3); font-size: 12px; margin-top: 2px; }
 .kcard p.d { margin: 0; color: var(--text-2); font-size: 14px; }
-.kcard .pr { background: var(--code-bg); border-radius: var(--r-md); padding: 10px 12px; font-size: 13px; color: var(--text-2); position: relative; padding-right: 64px; }
+.kcard .pr { background: var(--code-bg); border-radius: var(--r-md); padding: 10px 12px; font-size: 13px; color: var(--text-2); position: relative; padding-right: 52px; }
 .kcard .pr b { display: block; font-size: 11px; color: var(--text-3); letter-spacing: .04em; margin-bottom: 2px; }
 .kcard .pr .btn { position: absolute; top: 8px; right: 8px; }
 
