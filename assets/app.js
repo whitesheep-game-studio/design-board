@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const TABS = ['dictionary', 'prompting', 'tokens', 'sources'];
+  const TABS = ['dictionary', 'prompting', 'tokens', 'icons', 'sources'];
   const loaded = {};
 
   /* ---------- 밝기 ---------- */
@@ -460,6 +460,11 @@
       if (name === 'dictionary') await loadDoc('dictionary', 'dictionary.md');
       if (name === 'prompting') await loadDoc('prompting', 'prompting.md');
       if (name === 'sources') await loadDoc('sources', 'sources.md');
+      if (name === 'icons') {
+        window.buildIcons($('#icons'), copy); loaded.icons = true;
+        await loadDoc('icons', 'icons.md');
+        $$('#tab-icons .kit-intro a[href^="#ic-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); scrollToHead(document.getElementById(a.getAttribute('href').slice(1))); }));
+      }
       if (name === 'tokens') {
         window.buildTokens($('#tokens'), copy); loaded.tokens = true;
         await loadDoc('naming', 'naming.md');
