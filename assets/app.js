@@ -399,6 +399,24 @@
     spy();
   }
 
+  /* ---------- 모바일 목차 (900px 이하: 버튼 → 아래에서 올라오는 목록) ---------- */
+  const tocBox = $('#toc-box'), tocFab = $('.toc-fab'), tocDim = $('.toc-dim');
+  function mtoc(open, focusBack) {
+    tocBox.classList.toggle('open', open); tocDim.hidden = !open; document.body.classList.toggle('toc-lock', open);
+    tocFab.setAttribute('aria-expanded', String(open));
+    if (open) { tocBox.setAttribute('role', 'dialog'); tocBox.setAttribute('aria-modal', 'true');
+      const cur = $('#toc a.on') || $('#toc a.cur') || $('#toc a');
+      if (cur) { cur.scrollIntoView({ block: 'center' }); cur.focus(); } }
+    else { tocBox.removeAttribute('role'); tocBox.removeAttribute('aria-modal'); if (focusBack) tocFab.focus(); }
+  }
+  tocFab.addEventListener('click', () => mtoc(!tocBox.classList.contains('open')));
+  $('.toc-x').addEventListener('click', () => mtoc(false, true));
+  tocDim.addEventListener('click', () => mtoc(false, true));
+  // 항목을 누르면 먼저 닫고(스크롤 잠금 해제) 각 링크의 이동을 실행한다
+  $('#toc').addEventListener('click', e => { if (e.target.closest('a') && tocBox.classList.contains('open')) mtoc(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && tocBox.classList.contains('open')) mtoc(false, true); });
+  matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) mtoc(false); });
+
   /* ---------- 스크롤 위치에 맞춰 목차 강조 ---------- */
   let tocItems = [], spyTick = false, spyOn = null;
   function spy() {
