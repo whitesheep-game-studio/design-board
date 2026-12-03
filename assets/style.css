@@ -1,7 +1,7 @@
 :root {
   --bg: #f7f8fa; --surface: #ffffff; --surface-2: #f1f3f6; --line: #e3e6eb;
   --text: #16191f; --text-2: #4b5260; --text-3: #6b7280;
-  --accent: #2f6bff; --accent-soft: #e8efff; --danger: #d93a3a; --ok: #12915a;
+  --accent: #2f6bff; --accent-soft: #e8efff; --on-accent: #ffffff; --danger: #d93a3a; --ok: #12915a;
   --code-bg: #f3f4f7; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.06);
   --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
   color-scheme: light;
@@ -10,7 +10,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0f1115; --surface: #171a20; --surface-2: #1e222a; --line: #2a2f39;
     --text: #eef0f4; --text-2: #b6bcc8; --text-3: #8a91a0;
-    --accent: #6b95ff; --accent-soft: #1d2a4a; --danger: #ff6b6b; --ok: #3ccf8e;
+    --accent: #6b95ff; --accent-soft: #1d2a4a; --on-accent: #0f1115; --danger: #ff6b6b; --ok: #3ccf8e;
     --code-bg: #1e222a; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
     color-scheme: dark;
   }
@@ -18,7 +18,7 @@
 :root[data-theme="dark"] {
   --bg: #0f1115; --surface: #171a20; --surface-2: #1e222a; --line: #2a2f39;
   --text: #eef0f4; --text-2: #b6bcc8; --text-3: #8a91a0;
-  --accent: #6b95ff; --accent-soft: #1d2a4a; --danger: #ff6b6b; --ok: #3ccf8e;
+  --accent: #6b95ff; --accent-soft: #1d2a4a; --on-accent: #0f1115; --danger: #ff6b6b; --ok: #3ccf8e;
   --code-bg: #1e222a; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
   color-scheme: dark;
 }
@@ -60,7 +60,7 @@ main { padding: 24px 0 96px; min-width: 0; outline: none; }
 .search input { flex: 1; border: 0; background: none; color: var(--text); font: inherit; height: 44px; outline: none; min-width: 0; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
-.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .count { margin: 0; font-size: 13px; color: var(--text-3); min-height: 1.4em; }
 
 .doc { max-width: 980px; }
@@ -118,7 +118,7 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
 .doc h2, .doc h3 { scroll-margin-top: 12px; } /* html 의 scroll-padding-top(헤더) 에 더해짐 · 목차 이동은 app.js scrollToHead 가 도구줄까지 계산 */
 .ex-btn { display: inline-block; margin: 4px 0 0 6px; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; vertical-align: 1px; white-space: nowrap; }
 .ex-btn.v { border-color: var(--line); background: var(--surface-2); color: var(--text-2); }
-.ex-btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
+.ex-btn[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
 .ex-btn.v[aria-expanded="true"] { background: var(--text-2); color: var(--surface); }
 .ex-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .doc tr.ex-row > td { padding: 12px; background: var(--surface-2); font-weight: 400; }
@@ -215,3 +215,14 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
 .ic-var { font-size: 11.5px; color: var(--text-3); line-height: 1.2; }
 .ic code { font-size: 11px; color: var(--text-3); background: none; padding: 0; word-break: break-all; line-height: 1.3; }
 @media (max-width: 600px) { .ic-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; } }
+
+/* 예시 화면(모바일 .ph · 웹 .br)은 늘 밝은 목업 — 어두운 화면에서도 사이트 색 변수를 밝은 값으로 고정해
+   목업 안 굵은 글씨·문단·표 글자가 흰 바탕에 묻히지 않게 한다 */
+.ph, .br {
+  --bg: #f7f8fa; --surface: #ffffff; --surface-2: #f1f3f6; --line: #e3e6eb;
+  --text: #16191f; --text-2: #4b5260; --text-3: #6b7280;
+  --accent: #2f6bff; --accent-soft: #e8efff; --on-accent: #ffffff; --danger: #d93a3a; --ok: #12915a;
+  --code-bg: #f3f4f7; color-scheme: light;
+}
+/* 목업 안 글자는 목업이 정한 색을 물려받는다(.doc b·p·li 의 사이트 글자색이 어두운 목업 머리줄 위에서 묻히지 않게) */
+.ph b, .ph strong, .ph p, .ph li, .br b, .br strong, .br p, .br li { color: inherit; }
