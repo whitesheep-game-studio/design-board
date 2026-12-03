@@ -80,6 +80,7 @@
 |---|---|---|
 | [플랫폼 가이드](#platforms) | Apple Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/ (2026-12 확인) | iOS·macOS 항목 요약·비교, 수치는 HIG 본문에 있는 값만 |
 | [플랫폼 가이드](#platforms) | Material Design 3 — https://m3.material.io/ · material-web 토큰 · Jetpack Compose Material3 · Android Developers | M3 Expressive(2025) 포함, 수치는 공식 토큰 기준 |
+| [플랫폼 가이드](#platforms) | Android 디자인 가이드(모바일) — https://developer.android.com/design/ui/mobile (2026-12 확인) · Android Developers 개발 문서(적응형 아이콘·스플래시·앱 바로가기·권한·햅틱·글꼴 확대) | Material 3 와 다른·덧붙는 부분(시스템 바·예측형 뒤로·알림·위젯 등) 요약, 수치는 원문에 있는 값만 |
 | [휴리스틱 평가](#heuristics) | Jakob Nielsen, 10 Usability Heuristics for User Interface Design · Severity Ratings for Usability Problems — https://www.nngroup.com/articles/ten-usability-heuristics/ | 원칙 이름·심각도 단계 참고, 프롬프트는 새로 작성 |
 
 ### 아이콘 출처

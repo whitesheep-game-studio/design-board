@@ -232,6 +232,7 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
 .doc .pf-lab.pf-ios, .doc .pf-lab.pf-iosmacos { border-color: #8e8e93; }
 .doc .pf-lab.pf-macos { border-color: #636366; }
 .doc .pf-lab.pf-material { border-color: #2e7d32; }
+.doc .pf-lab.pf-android { border-color: #3ddc84; }
 #doc-platforms table td:first-child { font-weight: 600; white-space: nowrap; }
 /* 글자 프롬프트(```text)는 줄바꿈해서 가로 스크롤 없이 읽히게 */
 .doc pre code.language-text { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
