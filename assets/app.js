@@ -29,12 +29,17 @@
     .forEach(([p, data, frame, label]) => (data || []).forEach((g, gi) => g.items.forEach((it, ii) => { CARDS[p + gi + '-' + ii] = { it, frame, label }; })));
   const nk = s => s.replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
   const MAP = {}; Object.entries(window.KIT_MAP || {}).forEach(([k, v]) => { MAP[nk(k)] = v; });
+  // 사전 전용 예시(assets/ex/*.js): 카드가 자기 사전 행 key 를 갖고 있다
+  (window.KIT_EX || []).forEach((it, i) => {
+    const id = 'e' + i; CARDS[id] = { it, frame: it.frame, label: it.frame === 'ph' ? '모바일 예시' : '웹 예시' };
+    const k = nk(it.key); (MAP[k] = MAP[k] || []).push(id);
+  });
   function makeCard(id) {
     const c = CARDS[id]; if (!c) return null; const it = c.it;
     const el = document.createElement('article'); el.className = 'kcard' + (c.frame === 'br' ? ' web' : '');
     const vars = (window.KIT_VARS || {})[it.name];
     el.innerHTML = `<h4>${it.name}${it.src ? `<span class="src">${it.src}</span>` : ''}<small>${c.label} · ${it.en}</small></h4>
-      <div class="${c.frame}" aria-label="${it.name} 예시"><div class="scr">${it.html}</div></div>
+      <div class="${c.frame}" aria-label="${it.name} 예시"><div class="scr"${/data-act="(sheet|toast)"/.test(it.html) ? '' : ' data-fit'}>${it.html}</div></div>
       <p class="d">${it.desc}</p>${vars && vars.length ? `<p class="vars"><b>배리에이션</b>${vars.map(x => `<span>${x}</span>`).join('')}</p>` : ''}
       <div class="pr"><b>지시 예</b><span>${it.prompt}</span><button type="button" class="btn">복사</button></div>`;
     $('.pr .btn', el).addEventListener('click', () => copy(it.prompt));
@@ -135,6 +140,7 @@
     if (searching()) return;
     secs.forEach(s => s.classList.toggle('off', s !== curSec));
     $$('.intro', doc).forEach(n => n.classList.toggle('off', curSec !== secs[0]));
+    if (autoOpen) openAll(curSec);
   }
 
   /* ---------- 사전 행 ↔ 예시·배리에이션 ---------- */
@@ -143,6 +149,13 @@
     // 20절(배리에이션) 표에서 이름별 배리에이션을 모은다
     const vsec = secs.find(s => /^배리에이션/.test(s.dataset.title));
     if (vsec) $$('tbody tr', vsec).forEach(tr => { const c = tr.children; VARS[nk(c[0].textContent)] = { v: c[1].innerHTML, alias: c[2] ? c[2].innerHTML : '', warn: c[3] ? c[3].innerHTML : '' }; });
+    // 20절 표 자체도 축마다 줄을 나눠 읽기 쉽게
+    if (vsec) $$('tbody tr', vsec).forEach(tr => {
+      const c = tr.children; const vr = VARS[nk(c[0].textContent)];
+      c[1].innerHTML = `<div class="ex-var in-table">${varHtml({ v: vr.v, alias: '', warn: '' }).replace(/^<h5>배리에이션<\/h5>/, '')}</div>`;
+      if (c[2] && vr.alias.trim()) c[2].innerHTML = `<div class="ex-var in-table"><div class="vi">${chips(vr.alias)}</div></div>`;
+      if (c[3] && vr.warn.trim()) c[3].innerHTML = `<div class="ex-var in-table"><ul>${vr.warn.split(/(?<=[.다])\s+/).filter(x => x.trim()).map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+    });
     secs.forEach(sec => {
       if (sec === vsec) return;
       $$('tbody tr', sec).forEach(tr => {
@@ -151,7 +164,8 @@
         if (!ids.length && !vr) return;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'ex-btn' + (ids.length ? '' : ' v');
         b.textContent = ids.length ? '예시' : '배리에이션'; b.setAttribute('aria-expanded', 'false');
-        b.addEventListener('click', () => toggleEx(tr, b, ids, vr));
+        b._set = force => toggleEx(tr, b, ids, vr, force);
+        b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; b._set(open); if (open) delete tr.dataset.shut; else tr.dataset.shut = '1'; });
         cell.append(b); tr.classList.add('has-ex');
       });
     });
@@ -167,16 +181,65 @@
     if (ids.length) { const g = document.createElement('div'); g.className = 'kit-grid ex-cards'; ids.forEach(id => { const c = makeCard(id); if (c) g.append(c); }); box.append(g); }
     if (vr) {
       const v = document.createElement('div'); v.className = 'ex-var';
-      v.innerHTML = `<p><b>배리에이션</b> ${vr.v}</p>${vr.alias ? `<p><b>다른 이름</b> ${vr.alias}</p>` : ''}${vr.warn ? `<p><b>주의</b> ${vr.warn}</p>` : ''}`;
+      v.innerHTML = varHtml(vr);
       box.append(v);
     }
     tr.after(ex); b.setAttribute('aria-expanded', 'true');
+    setTimeout(() => $$('.scr[data-fit]', ex).forEach(fit), 0);
+  }
+  // 사전 전용 예시가 틀보다 크면 틀에 맞게 줄인다(좁은 화면 포함)
+  function fit(scr) {
+    let box = scr.firstElementChild && scr.firstElementChild.classList.contains('fitbox') ? scr.firstElementChild : null;
+    if (box) box.removeAttribute('style');
+    if (!scr.offsetParent) return;
+    if (!box && scr.scrollHeight <= scr.clientHeight + 2 && scr.scrollWidth <= scr.clientWidth + 2) return;
+    if (!box) { box = document.createElement('div'); box.className = 'fitbox'; while (scr.firstChild) box.append(scr.firstChild); scr.append(box); }
+    const pad = parseFloat(getComputedStyle(scr).paddingTop) || 0;
+    const W = scr.clientWidth, H = scr.clientHeight - pad;
+    // 원래 크기로 재 보고, 넓힌 폭에서 다시 재서 비율을 정한 뒤 transform 으로 줄인다
+    let z = 1;
+    for (let i = 0; i < 3; i++) {
+      box.style.width = (W / z) + 'px';
+      const sh = box.scrollHeight, sw = box.scrollWidth;
+      const nz = Math.max(0.5, Math.min(1, H / sh, (W / z) / sw * z));
+      if (Math.abs(nz - z) < 0.01) { z = nz; break; }
+      z = nz;
+    }
+    if (z >= 0.99) { box.removeAttribute('style'); return; }
+    box.style.width = (W / z) + 'px';
+    Object.assign(box.style, { position: 'absolute', left: '0', top: pad + 'px', height: (H / z) + 'px', transform: `scale(${z.toFixed(3)})`, transformOrigin: '0 0' });
+    box.dataset.z = z.toFixed(3);
+  }
+  let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => $$('.ex .scr[data-fit]').forEach(fit), 150); });
+  // 배리에이션 글 → 축(종류·크기·상태…)마다 한 줄, 항목은 칩, 시스템 이름은 작게
+  const chip = s => { const m = s.trim().match(/^(.*?)\(([^()]*)\)$/); return m ? `<span>${m[1]}<small>${m[2]}</small></span>` : `<span>${s.trim()}</span>`; };
+  const chips = s => s.split(/\s·\s/).filter(x => x.trim()).map(chip).join('');
+  function varHtml(vr) {
+    const groups = vr.v.split(/\s\/\s(?=<strong>)/).map(g => {
+      const m = g.trim().match(/^<strong>(.*?)<\/strong>\s*([\s\S]*)$/);
+      return m ? `<div class="vg"><b>${m[1]}</b><div class="vi">${chips(m[2])}</div></div>` : `<div class="vg"><b></b><div class="vi">${chips(g)}</div></div>`;
+    }).join('');
+    let h = `<h5>배리에이션</h5><div class="vgs">${groups}</div>`;
+    if (vr.alias.trim()) h += `<h5>다른 이름</h5><div class="vi">${chips(vr.alias)}</div>`;
+    if (vr.warn.trim()) h += `<h5>주의</h5><ul>${vr.warn.split(/(?<=[.다])\s+/).filter(x => x.trim()).map(x => `<li>${x}</li>`).join('')}</ul>`;
+    return h;
+  }
+  // 처음엔 예시를 모두 펼쳐 둔다(지금 보는 분류만 그려서 가볍게). 직접 접은 행은 그대로 둔다.
+  let autoOpen = true;
+  function openAll(scope) {
+    $$('tr.has-ex', scope).forEach(tr => {
+      const b = $('.ex-btn', tr); if (!b || b.classList.contains('v') || tr.dataset.shut || tr.classList.contains('hide')) return;
+      if (b.getAttribute('aria-expanded') !== 'true') b._set(true);
+    });
   }
   $('#ex-all').addEventListener('click', ev => {
     const btn = ev.currentTarget; const open = btn.getAttribute('aria-pressed') !== 'true';
     btn.setAttribute('aria-pressed', String(open)); btn.textContent = open ? '예시 모두 접기' : '예시 모두 펼치기';
-    const scope = searching() ? $('#doc-dictionary') : curSec;
-    $$('tr.has-ex', scope).forEach(tr => { const b = $('.ex-btn', tr); if (!b || b.classList.contains('v')) return; const isOpen = b.getAttribute('aria-expanded') === 'true'; if (isOpen !== open) b.click(); });
+    autoOpen = open;
+    const doc = $('#doc-dictionary');
+    $$('tr.has-ex', doc).forEach(tr => { tr.removeAttribute('data-shut'); });
+    if (open) openAll(searching() ? doc : curSec);
+    else $$('.ex-btn[aria-expanded="true"]', doc).forEach(b => b._set(false));
     buildToc('dictionary');
   });
 
@@ -224,6 +287,7 @@
     });
     if (active) secs.forEach(s => s.classList.remove('off')); else showSec(curSec ? curSec.dataset.n : secs[0].dataset.n);
     if (q) markText(doc, q);
+    if (active && autoOpen && total <= 40) openAll(doc); // 찾은 것이 적을 때만 펼침
     $('#count').textContent = active ? (total ? `${total}개 찾음 · 모든 분류에서` : '찾는 이름이 없어요. 영어 이름이나 비슷한 말로 찾아보세요.') : `${rowsOf(doc).length}개 항목`;
     buildToc('dictionary');
   }

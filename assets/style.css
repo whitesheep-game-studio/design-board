@@ -139,3 +139,25 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
   .doc tr.ex-row > td { padding: 8px; }
   .ex { left: 8px; max-width: calc(100vw - 50px); }
 }
+/* 배리에이션 상자 — 축마다 한 줄 */
+.ex-var h5 { margin: 10px 0 6px; font-size: 12px; color: var(--text-3); letter-spacing: .02em; }
+.ex-var h5:first-child { margin-top: 0; }
+.ex-var .vgs { display: flex; flex-direction: column; gap: 6px; }
+.ex-var .vg { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; align-items: start; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+.ex-var .vg:last-child { border-bottom: 0; padding-bottom: 0; }
+.ex-var .vg > b { min-width: 0; padding-top: 3px; font-size: 12.5px; color: var(--text); }
+.ex-var .vi { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.ex-var .vi span { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: 12.5px; line-height: 1.5; }
+.ex-var .vi small { color: var(--text-3); font-size: 11px; }
+.ex-var ul { margin: 0; padding-left: 18px; }
+.ex-var li { margin: 2px 0; }
+@media (max-width: 560px) { .ex-var .vg { grid-template-columns: 1fr; gap: 4px; } }
+.ex-var.in-table { padding: 0; border: 0; background: none; min-width: 260px; }
+.ex-var.in-table .vg { grid-template-columns: 1fr; gap: 4px; }
+.ex-var.in-table .vi { display: block; line-height: 1.75; }
+.ex-var.in-table .vi span { display: inline; padding: 0; border: 0; background: none; font-size: 13px; color: var(--text-2); }
+.ex-var.in-table .vi span:not(:last-child)::after { content: " · "; color: var(--text-3); }
+.ex-var.in-table .vg > b { padding-top: 0; }
+.ex-var.in-table .vi small { margin-left: 3px; }
+/* 예시가 틀보다 클 때 줄여 담는 상자 (zoom 은 app.js 가 정함) */
+.scr > .fitbox { display: flex; flex-direction: column; flex: none; overflow: hidden; }

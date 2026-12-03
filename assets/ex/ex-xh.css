@@ -1,0 +1,107 @@
+/* 사전 예시 카드 xh — 화면 패턴 (탐색·AI·데이터 시각화·문구·플랫폼) */
+.xh-p { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; font-size: 12px; }
+.xh-row { display: flex; align-items: center; gap: 8px; }
+.xh-wrap { flex-wrap: wrap; }
+.xh-sp { justify-content: space-between; }
+.xh-end { justify-content: flex-end; }
+.xh-fl { flex: 1; min-width: 0; }
+.xh-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; min-height: 0; }
+.xh-g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; flex: 1; min-height: 0; }
+.xh-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.xh-box { border: 1px solid var(--l); border-radius: 8px; padding: 7px 9px; background: #fff; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.xh-box.xh-s { background: var(--s); }
+.xh-box.xh-no { border-color: #f0b4a8; background: #fff6f4; }
+.xh-box.xh-ok { border-color: #a9d8b8; background: #f3fbf5; }
+.xh-box.xh-a { border-color: var(--a); background: #f1f6ff; }
+.xh-lab { font-size: 10.5px; font-weight: 700; color: var(--t2); letter-spacing: .02em; }
+.xh-lab.xh-no { color: #c0391b; } .xh-lab.xh-ok { color: #1f8a4c; } .xh-lab.xh-a { color: var(--a); }
+.xh-s { font-size: 11px; color: var(--t2); }
+.xh-xs { font-size: 10px; color: var(--t2); }
+.xh-b { font-weight: 700; }
+.xh-h { margin: 0; font-size: 14px; font-weight: 700; }
+.xh-r { text-align: right; font-variant-numeric: tabular-nums; }
+.xh-btn { border: 1px solid #b9bfc7; background: #fff; border-radius: 6px; height: 28px; padding: 0 11px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; color: var(--t); }
+.xh-btn.xh-p { background: var(--a); border-color: var(--a); color: #fff; }
+.xh-btn.xh-d { background: #d9381e; border-color: #d9381e; color: #fff; }
+.xh-btn.xh-t { border-color: transparent; color: var(--a); text-decoration: underline; padding: 0 4px; }
+.xh-btn.xh-sm { height: 22px; padding: 0 8px; font-size: 10.5px; }
+.xh-btn.xh-ghost { border-color: transparent; background: transparent; color: var(--t2); }
+.xh-chip { border: 1px solid #b9bfc7; border-radius: 999px; padding: 2px 10px; font-size: 11px; background: #fff; color: var(--t); white-space: nowrap; display: inline-block; }
+.xh-chip.xh-on { background: #e8f0ff; border-color: var(--a); color: var(--a); font-weight: 700; }
+.xh-bd { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 10.5px; font-weight: 700; white-space: nowrap; background: #eceff3; color: #45505d; }
+.xh-bd.xh-r { background: #fde7e3; color: #b3321a; } .xh-bd.xh-g { background: #def4e5; color: #17703d; }
+.xh-bd.xh-y { background: #fff1cf; color: #8a5a00; } .xh-bd.xh-b { background: #e0ebff; color: #1a4fc4; }
+.xh-bd.xh-k { background: #22252b; color: #fff; }
+.xh-bd.xh-ai { background: linear-gradient(90deg, #7b4dff, #2f6bff); color: #fff; }
+.xh-tip { position: relative; background: #22252b; color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 10.5px; line-height: 1.4; align-self: flex-start; }
+.xh-note { border-left: 3px solid var(--a); background: #f1f6ff; padding: 5px 8px; font-size: 11px; color: var(--t); border-radius: 0 6px 6px 0; }
+.xh-note.xh-w { border-color: #e0a100; background: #fff8e3; }
+.xh-note.xh-r { border-color: #d9381e; background: #fff1ee; }
+.xh-note.xh-g { border-color: #1f9d55; background: #effaf2; }
+.xh-in { border: 1px solid #b9bfc7; border-radius: 6px; height: 28px; padding: 0 8px; display: flex; align-items: center; font-size: 11.5px; background: #fff; color: var(--t2); min-width: 0; }
+.xh-in.xh-f { border-color: var(--a); box-shadow: 0 0 0 2px #cfe0ff; color: var(--t); }
+.xh-sep { border-top: 1px solid var(--l); margin: 2px 0; }
+.xh-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a); display: inline-block; flex: none; }
+.xh-dot.xh-g { background: #1f9d55; } .xh-dot.xh-r { background: #d9381e; } .xh-dot.xh-y { background: #e0a100; } .xh-dot.xh-n { background: #aeb4bd; }
+.xh-av { width: 22px; height: 22px; border-radius: 50%; background: #cfd8ea; color: #35456b; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.xh-av.xh-ai { background: linear-gradient(135deg, #7b4dff, #2f6bff); color: #fff; }
+.xh-av.xh-m { margin-left: -6px; border: 2px solid #fff; }
+.xh-arrow { color: var(--a); font-weight: 700; text-align: center; font-size: 14px; align-self: center; flex: none; }
+.xh-top { height: 36px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--l); font-size: 12px; }
+.xh-top .xh-on { color: var(--a); font-weight: 700; box-shadow: inset 0 -2px var(--a); line-height: 34px; }
+.xh-top span { color: var(--t2); }
+.xh-top .xh-logo { color: var(--a); font-weight: 700; }
+.xh-side { width: 112px; flex: none; border-right: 1px solid var(--l); padding: 8px 0; display: flex; flex-direction: column; font-size: 11.5px; }
+.xh-side span { padding: 5px 12px; color: var(--t2); }
+.xh-side .xh-on { color: var(--a); font-weight: 700; background: #ecf2fe; box-shadow: inset 3px 0 var(--a); }
+.xh-side .xh-sub { padding-left: 22px; font-size: 11px; }
+.xh-split { display: flex; flex: 1; min-height: 0; }
+.xh-crumb { font-size: 11px; color: var(--t2); }
+.xh-tabs { display: flex; border-bottom: 1px solid var(--l); font-size: 11.5px; flex: none; }
+.xh-tabs span { padding: 6px 12px; color: var(--t2); }
+.xh-tabs .xh-on { color: var(--a); font-weight: 700; box-shadow: inset 0 -2px var(--a); }
+.xh-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+.xh-tbl th, .xh-tbl td { border-bottom: 1px solid var(--l); padding: 3px 6px; text-align: left; font-weight: 400; white-space: nowrap; }
+.xh-tbl th { color: var(--t2); font-weight: 700; background: var(--s); }
+.xh-tbl .xh-r { text-align: right; font-variant-numeric: tabular-nums; }
+.xh-bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; border-bottom: 1px solid #aeb4bd; padding: 0 4px; }
+.xh-bars i { flex: 1; background: #9db8f5; border-radius: 3px 3px 0 0; display: block; }
+.xh-bars i.xh-hi { background: var(--a); }
+.xh-bars i.xh-mu { background: #d5d9df; }
+.xh-bars.xh-sm { height: 44px; }
+.xh-axis { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--t2); padding: 2px 4px 0; }
+.xh-kpi { font-size: 22px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.xh-up { color: #17703d; font-size: 11px; font-weight: 700; } .xh-dn { color: #b3321a; font-size: 11px; font-weight: 700; }
+.xh-spark { height: 18px; display: flex; align-items: flex-end; gap: 2px; }
+.xh-spark i { width: 5px; background: #9db8f5; display: block; border-radius: 1px; }
+.xh-cov { position: absolute; inset: 0; background: rgba(20,24,32,.35); }
+.xh-modal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 78%; background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 8px; }
+.xh-hero { height: 86px; border-radius: 8px; background: linear-gradient(120deg, #3d6a4a, #d9c28a); position: relative; display: flex; align-items: flex-end; padding: 8px; gap: 6px; }
+.xh-hero.xh-l { background: linear-gradient(120deg, #e9eefb, #cfd9f3); }
+.xh-kbd { display: inline-block; border: 1px solid #b9bfc7; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 10.5px; background: #fff; font-family: inherit; color: var(--t); min-width: 16px; text-align: center; }
+.xh-ring { outline: 2px solid var(--a); outline-offset: 2px; }
+.xh-sw { width: 28px; height: 16px; border-radius: 999px; background: #c9ced6; position: relative; flex: none; }
+.xh-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.xh-sw.xh-on { background: var(--a); } .xh-sw.xh-on::after { left: 14px; }
+.xh-menu { border: 1px solid var(--l); border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.12); background: #fff; display: flex; flex-direction: column; padding: 4px 0; font-size: 11.5px; }
+.xh-menu span, .xh-menu b { padding: 4px 12px; font-weight: 400; }
+.xh-menu .xh-on { background: #ecf2fe; color: var(--a); font-weight: 700; }
+.xh-fade { background: linear-gradient(135deg, #dfe6f5, #eef1f7); border-radius: 8px; }
+.xh-scr { position: relative; flex: 1; min-height: 0; }
+.xh-pill { border-radius: 999px; padding: 3px 12px; font-size: 11px; background: #22252b; color: #fff; display: inline-block; }
+.xh-rtl { direction: rtl; text-align: right; }
+.xh-mono { font-family: Consolas, monospace; font-size: 11px; letter-spacing: .04em; }
+.xh-step { display: flex; align-items: center; gap: 4px; font-size: 10.5px; }
+.xh-step i { font-style: normal; width: 16px; height: 16px; border-radius: 50%; background: #dfe3e8; color: var(--t2); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex: none; }
+.xh-step.xh-done i { background: #1f9d55; color: #fff; } .xh-step.xh-now i { background: var(--a); color: #fff; }
+.xh-glass { background: rgba(255,255,255,.7); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.8); border-radius: 8px; }
+.xh-stg { opacity: 0; animation: xh-in 3.6s ease-out infinite; }
+.xh-stg.xh-d1 { animation-delay: .0s; } .xh-stg.xh-d2 { animation-delay: .5s; } .xh-stg.xh-d3 { animation-delay: 1.0s; }
+@keyframes xh-in { 0% { opacity: 0; transform: translateY(10px); } 12% { opacity: 1; transform: none; } 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.xh-ph-tap { border: 0; background: var(--s); border-radius: 8px; padding: 8px 10px; text-align: left; font-size: 12px; width: 100%; }
+.xh-ph-tap.xh-on { background: #e8f0ff; color: var(--a); font-weight: 700; }
+.xh-pv { position: absolute; inset: 0; display: flex; }
+.xh-pv .xh-cur { position: absolute; inset: 0; background: #fff; border-radius: 0 18px 18px 0; transform: translateX(34%) scale(.93); box-shadow: -6px 0 18px rgba(0,0,0,.25); padding: 36px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.xh-pv .xh-prev { position: absolute; inset: 0; background: var(--s); padding: 36px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.xh-edge { position: absolute; left: 0; top: 40%; width: 5px; height: 70px; border-radius: 0 4px 4px 0; background: var(--a); }
+@media (prefers-reduced-motion: reduce) { .xh-stg { animation: none; opacity: 1; } }
