@@ -8,23 +8,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261203n">
-<link rel="stylesheet" href="assets/kit.css?v=20261203n">
-<link rel="stylesheet" href="assets/kit-web.css?v=20261203n">
-<link rel="stylesheet" href="assets/kit-more.css?v=20261203n">
-<link rel="stylesheet" href="assets/tokens.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xa.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xb.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xc.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xd.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xe.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xf.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xg.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xh.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xi.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xj.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xk.css?v=20261203n">
-<link rel="stylesheet" href="assets/ex/ex-xl.css?v=20261203n">
+<link rel="stylesheet" href="assets/style.css?v=20261203o">
+<link rel="stylesheet" href="assets/kit.css?v=20261203o">
+<link rel="stylesheet" href="assets/kit-web.css?v=20261203o">
+<link rel="stylesheet" href="assets/kit-more.css?v=20261203o">
+<link rel="stylesheet" href="assets/tokens.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xa.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xb.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xc.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xd.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xe.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xf.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xg.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xh.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xi.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xj.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xk.css?v=20261203o">
+<link rel="stylesheet" href="assets/ex/ex-xl.css?v=20261203o">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -37,6 +37,35 @@
       <a href="#tokens" data-tab="tokens">토큰 킷</a>
       <a href="#sources" data-tab="sources">출처</a>
     </nav>
+    <div class="util">
+      <div class="pop-wrap">
+        <button class="util-btn" type="button" id="size-btn" aria-expanded="false" aria-controls="size-pop"><span aria-hidden="true">가</span><span class="util-t">글자 크기</span></button>
+        <div class="pop" id="size-pop" hidden>
+          <p class="pop-h" id="size-h">화면 크기 조정</p>
+          <div class="size-list" role="radiogroup" aria-labelledby="size-h">
+            <label><input type="radio" name="db-size" value="0.9"> 작게 <small>90%</small></label>
+            <label><input type="radio" name="db-size" value="1"> 보통 <small>100%</small></label>
+            <label><input type="radio" name="db-size" value="1.1"> 크게 <small>110%</small></label>
+            <label><input type="radio" name="db-size" value="1.25"> 더 크게 <small>125%</small></label>
+            <label><input type="radio" name="db-size" value="1.5"> 가장 크게 <small>150%</small></label>
+          </div>
+          <button type="button" class="btn pop-reset" id="size-reset">초기화</button>
+        </div>
+      </div>
+      <div class="pop-wrap">
+        <button class="util-btn" type="button" id="lang-btn" aria-expanded="false" aria-controls="lang-pop" lang="en"><span aria-hidden="true">🌐</span><span class="util-t">Language</span></button>
+        <div class="pop" id="lang-pop" hidden>
+          <p class="pop-h">언어 변경</p>
+          <ul class="lang-list">
+            <li><a href="./" lang="ko" hreflang="ko" aria-current="true">한국어</a></li>
+            <li><a data-tl="en" lang="en" hreflang="en" target="_blank" rel="noopener">English</a></li>
+            <li><a data-tl="zh-CN" lang="zh-Hans" hreflang="zh-Hans" target="_blank" rel="noopener">简体中文</a></li>
+            <li><a data-tl="vi" lang="vi" hreflang="vi" target="_blank" rel="noopener">Tiếng Việt</a></li>
+          </ul>
+          <p class="pop-note">한국어 외에는 Google 기계 번역으로 새 창에서 열립니다.</p>
+        </div>
+      </div>
+    </div>
     <button class="theme" type="button" aria-label="밝기 전환" title="밝기 전환">◐</button>
   </div>
 </header>
@@ -93,27 +122,27 @@
 <div class="copied" id="copied" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="assets/kit.js?v=20261203n"></script>
-<script src="assets/kit-web.js?v=20261203n"></script>
-<script src="assets/kit-dads.js?v=20261203n"></script>
-<script src="assets/kit-more.js?v=20261203n"></script>
-<script src="assets/kit-vars.js?v=20261203n"></script>
-<script src="assets/kit-map.js?v=20261203n"></script>
-<script src="assets/ex/ex-xa.js?v=20261203n"></script>
-<script src="assets/ex/ex-xb.js?v=20261203n"></script>
-<script src="assets/ex/ex-xc.js?v=20261203n"></script>
-<script src="assets/ex/ex-xd.js?v=20261203n"></script>
-<script src="assets/ex/ex-xe.js?v=20261203n"></script>
-<script src="assets/ex/ex-xf.js?v=20261203n"></script>
-<script src="assets/ex/ex-xg.js?v=20261203n"></script>
-<script src="assets/ex/ex-xh.js?v=20261203n"></script>
-<script src="assets/ex/ex-xi.js?v=20261203n"></script>
-<script src="assets/ex/ex-xj.js?v=20261203n"></script>
-<script src="assets/ex/ex-xk.js?v=20261203n"></script>
-<script src="assets/ex/ex-xl.js?v=20261203n"></script>
-<script src="assets/a11y.js?v=20261203n"></script>
-<script src="assets/tokens-data.js?v=20261203n"></script>
-<script src="assets/tokens.js?v=20261203n"></script>
-<script src="assets/app.js?v=20261203n"></script>
+<script src="assets/kit.js?v=20261203o"></script>
+<script src="assets/kit-web.js?v=20261203o"></script>
+<script src="assets/kit-dads.js?v=20261203o"></script>
+<script src="assets/kit-more.js?v=20261203o"></script>
+<script src="assets/kit-vars.js?v=20261203o"></script>
+<script src="assets/kit-map.js?v=20261203o"></script>
+<script src="assets/ex/ex-xa.js?v=20261203o"></script>
+<script src="assets/ex/ex-xb.js?v=20261203o"></script>
+<script src="assets/ex/ex-xc.js?v=20261203o"></script>
+<script src="assets/ex/ex-xd.js?v=20261203o"></script>
+<script src="assets/ex/ex-xe.js?v=20261203o"></script>
+<script src="assets/ex/ex-xf.js?v=20261203o"></script>
+<script src="assets/ex/ex-xg.js?v=20261203o"></script>
+<script src="assets/ex/ex-xh.js?v=20261203o"></script>
+<script src="assets/ex/ex-xi.js?v=20261203o"></script>
+<script src="assets/ex/ex-xj.js?v=20261203o"></script>
+<script src="assets/ex/ex-xk.js?v=20261203o"></script>
+<script src="assets/ex/ex-xl.js?v=20261203o"></script>
+<script src="assets/a11y.js?v=20261203o"></script>
+<script src="assets/tokens-data.js?v=20261203o"></script>
+<script src="assets/tokens.js?v=20261203o"></script>
+<script src="assets/app.js?v=20261203o"></script>
 </body>
 </html>

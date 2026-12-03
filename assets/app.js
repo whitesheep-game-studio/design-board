@@ -13,6 +13,42 @@
     try { localStorage.setItem('db-theme', root.dataset.theme); } catch (e) {}
   });
 
+  /* ---------- 화면 크기 조정 (KRDS: 5단계 + 초기화, 설정 기억) ---------- */
+  const SIZES = ['0.9', '1', '1.1', '1.25', '1.5'];
+  const setSize = (v, save) => {
+    v = SIZES.includes(String(v)) ? String(v) : '1';
+    root.style.zoom = v === '1' ? '' : v; root.style.setProperty('--z', v);
+    $$('input[name="db-size"]').forEach(i => { i.checked = i.value === v; });
+    if (save) { try { localStorage.setItem('db-size', v); } catch (e) {} }
+    window.dispatchEvent(new Event('resize'));
+  };
+  let size0 = '1'; try { size0 = localStorage.getItem('db-size') || '1'; } catch (e) {}
+  setSize(size0, false);
+  $$('input[name="db-size"]').forEach(i => i.addEventListener('change', () => setSize(i.value, true)));
+  $('#size-reset').addEventListener('click', () => setSize('1', true));
+
+  /* ---------- 언어 변경 (한국어 원문 + 기계 번역 새 창) ---------- */
+  const trHost = location.hostname.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+  const trUrl = tl => /github\.io$/.test(location.hostname)
+    ? `https://${trHost}${location.pathname}?_x_tr_sl=ko&_x_tr_tl=${tl}&_x_tr_hl=${tl}${location.hash}`
+    : `https://translate.google.com/?sl=ko&tl=${tl}&op=websites`;
+  $$('#lang-pop a[data-tl]').forEach(a => {
+    a.href = trUrl(a.dataset.tl);
+    a.addEventListener('click', () => { a.href = trUrl(a.dataset.tl); });
+  });
+
+  /* ---------- 헤더 팝오버 열고 닫기 ---------- */
+  const closePops = focusBtn => $$('.util-btn[aria-expanded="true"]').forEach(b => {
+    b.setAttribute('aria-expanded', 'false'); $('#' + b.getAttribute('aria-controls')).hidden = true; if (focusBtn) b.focus(); });
+  $$('.util-btn').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    closePops(false);
+    if (open) { b.setAttribute('aria-expanded', 'true'); const p = $('#' + b.getAttribute('aria-controls')); p.hidden = false;
+      (p.querySelector('input:checked, a[aria-current]') || p.querySelector('input, a')).focus(); }
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.pop-wrap')) closePops(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.util-btn[aria-expanded="true"]')) closePops(true); });
+
   /* ---------- 복사 ---------- */
   const note = $('#copied');
   let noteTimer;
