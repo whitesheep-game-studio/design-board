@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const TABS = ['dictionary', 'prompting', 'kit', 'tokens', 'sources'];
+  const TABS = ['dictionary', 'prompting', 'tokens', 'sources'];
   const loaded = {};
 
   /* ---------- 밝기 ---------- */
@@ -22,6 +22,39 @@
     note.textContent = text.length <= 40 ? `복사했어요 · ${text}` : '복사했어요'; note.classList.add('show');
     clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove('show'), 1800);
   }
+
+  /* ---------- 예시 카드 (UI 킷) ---------- */
+  const CARDS = {};
+  [['m', window.KIT, 'ph', '모바일 예시'], ['w', window.KIT_WEB, 'br', '웹 예시'], ['d', window.KIT_DADS || [], 'br', '웹 예시 · DADS'], ['x', window.KIT_MORE || [], 'br', '웹 예시 · 여러 시스템']]
+    .forEach(([p, data, frame, label]) => (data || []).forEach((g, gi) => g.items.forEach((it, ii) => { CARDS[p + gi + '-' + ii] = { it, frame, label }; })));
+  const nk = s => s.replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
+  const MAP = {}; Object.entries(window.KIT_MAP || {}).forEach(([k, v]) => { MAP[nk(k)] = v; });
+  function makeCard(id) {
+    const c = CARDS[id]; if (!c) return null; const it = c.it;
+    const el = document.createElement('article'); el.className = 'kcard' + (c.frame === 'br' ? ' web' : '');
+    const vars = (window.KIT_VARS || {})[it.name];
+    el.innerHTML = `<h4>${it.name}${it.src ? `<span class="src">${it.src}</span>` : ''}<small>${c.label} · ${it.en}</small></h4>
+      <div class="${c.frame}" aria-label="${it.name} 예시"><div class="scr">${it.html}</div></div>
+      <p class="d">${it.desc}</p>${vars && vars.length ? `<p class="vars"><b>배리에이션</b>${vars.map(x => `<span>${x}</span>`).join('')}</p>` : ''}
+      <div class="pr"><b>지시 예</b><span>${it.prompt}</span><button type="button" class="btn">복사</button></div>`;
+    $('.pr .btn', el).addEventListener('click', () => copy(it.prompt));
+    $$('[data-act="dec"]', el).forEach(b => { b.disabled = true; });
+    return el;
+  }
+  // 예시 안 눌러 보기
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-act]'); if (!t) return;
+    const ph = t.closest('.ph'); const act = t.dataset.act; if (!ph) return;
+    if (act === 'sheet') ph.classList.add('open');
+    if (act === 'close') ph.classList.remove('open');
+    if (act === 'toast') { ph.classList.add('toast'); clearTimeout(ph._t); ph._t = setTimeout(() => ph.classList.remove('toast'), 2000); }
+    if (act === 'toggle') t.classList.toggle('on');
+    if (act === 'pick') { $$('[data-act="pick"]', t.parentElement).forEach(b => b.classList.toggle('on', b === t)); }
+    if (act === 'inc' || act === 'dec') {
+      const o = $('output', ph); const v = Math.min(10, Math.max(1, +o.value + (act === 'inc' ? 1 : -1)));
+      o.value = v; $('[data-act="dec"]', ph).disabled = v <= 1; $('[data-act="inc"]', ph).disabled = v >= 10;
+    }
+  });
 
   /* ---------- 마크다운 ---------- */
   const slug = (s, p) => p + '-' + s.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
@@ -44,7 +77,7 @@
     });
     $$('a[href^="#"]', el).forEach(a => {
       const t = a.getAttribute('href').slice(1);
-      if (!TABS.includes(t)) a.addEventListener('click', ev => { ev.preventDefault(); const h = document.getElementById(slug(t, name)); h && h.scrollIntoView(); });
+      if (!TABS.includes(t)) a.addEventListener('click', ev => { ev.preventDefault(); goTo(document.getElementById(slug(t, name))); });
     });
     // 플랫폼 칸을 알약으로
     $$('table', el).forEach(t => {
@@ -57,27 +90,104 @@
         td.innerHTML = `<span class="pf${/모바일|iOS|Android/.test(v) ? ' m' : ''}">${v}</span>`;
       });
     });
-    if (name === 'dictionary') sectionize(el);
+    if (name === 'dictionary') { sectionize(el); addExamples(el); }
     loaded[name] = true;
   }
+  // 문서 안 링크: 숨은 구역이면 그 구역으로 바꾼 뒤 이동
+  function goTo(h) {
+    if (!h) return;
+    const sec = h.closest('.sec');
+    if (sec && sec.classList.contains('off')) { location.hash = 'dictionary/' + sec.dataset.n; setTimeout(() => h.scrollIntoView(), 30); return; }
+    h.scrollIntoView();
+  }
 
-  /* ---------- 사전: 구역 나누기·찾기 ---------- */
-  let secs = [];
+  /* ---------- 사전: 큰 분류별 구역 ---------- */
+  let secs = [], curSec = null;
   function sectionize(el) {
-    const kids = [...el.children]; let cur = null; const intro = [];
+    const kids = [...el.children]; let cur = null;
     kids.forEach(k => {
-      if (k.tagName === 'H2') { cur = document.createElement('section'); cur.className = 'sec'; k.before(cur); }
-      if (cur) cur.append(k); else intro.push(k);
+      if (k.tagName === 'H2') {
+        cur = document.createElement('section'); cur.className = 'sec'; k.before(cur);
+        const m = k.textContent.match(/^(\d+)\./); cur.dataset.n = m ? m[1] : String($$('.sec', el).length);
+        cur.dataset.title = k.textContent.replace(/^\d+\.\s*/, '');
+      }
+      if (cur) cur.append(k); else k.classList.add('intro');
     });
     secs = $$('.sec', el);
-    $('#count').textContent = `${$$('tbody tr', el).length}개 항목`;
+    // 구역 고르기 · 이전/다음
+    const sel = $('#sec-sel');
+    sel.innerHTML = secs.map(s => `<option value="${s.dataset.n}">${s.dataset.n}. ${s.dataset.title}</option>`).join('');
+    sel.addEventListener('change', () => { location.hash = 'dictionary/' + sel.value; });
+    secs.forEach((s, i) => {
+      const nav = document.createElement('nav'); nav.className = 'sec-nav'; nav.setAttribute('aria-label', '구역 이동');
+      const prev = secs[i - 1], next = secs[i + 1];
+      nav.innerHTML = (prev ? `<a href="#dictionary/${prev.dataset.n}" class="prev">‹ ${prev.dataset.n}. ${prev.dataset.title}</a>` : '<span></span>')
+        + (next ? `<a href="#dictionary/${next.dataset.n}" class="next">${next.dataset.n}. ${next.dataset.title} ›</a>` : '<span></span>');
+      s.append(nav);
+    });
+    $('#count').textContent = `${rowsOf(el).length}개 항목`;
   }
+  const rowsOf = el => $$('tbody tr:not(.ex-row)', el);
+  function showSec(n) {
+    const doc = $('#doc-dictionary'); if (!secs.length) return;
+    curSec = secs.find(s => s.dataset.n === n) || secs[0];
+    $('#sec-sel').value = curSec.dataset.n;
+    if (searching()) return;
+    secs.forEach(s => s.classList.toggle('off', s !== curSec));
+    $$('.intro', doc).forEach(n => n.classList.toggle('off', curSec !== secs[0]));
+  }
+
+  /* ---------- 사전 행 ↔ 예시·배리에이션 ---------- */
+  let VARS = {};
+  function addExamples(el) {
+    // 20절(배리에이션) 표에서 이름별 배리에이션을 모은다
+    const vsec = secs.find(s => /^배리에이션/.test(s.dataset.title));
+    if (vsec) $$('tbody tr', vsec).forEach(tr => { const c = tr.children; VARS[nk(c[0].textContent)] = { v: c[1].innerHTML, alias: c[2] ? c[2].innerHTML : '', warn: c[3] ? c[3].innerHTML : '' }; });
+    secs.forEach(sec => {
+      if (sec === vsec) return;
+      $$('tbody tr', sec).forEach(tr => {
+        const cell = tr.children[0]; if (!cell) return;
+        const key = nk(cell.textContent); const ids = MAP[key] || []; const vr = VARS[key];
+        if (!ids.length && !vr) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ex-btn' + (ids.length ? '' : ' v');
+        b.textContent = ids.length ? '예시' : '배리에이션'; b.setAttribute('aria-expanded', 'false');
+        b.addEventListener('click', () => toggleEx(tr, b, ids, vr));
+        cell.append(b); tr.classList.add('has-ex');
+      });
+    });
+  }
+  function toggleEx(tr, b, ids, vr, force) {
+    const open = force !== undefined ? force : b.getAttribute('aria-expanded') !== 'true';
+    let ex = tr.nextElementSibling && tr.nextElementSibling.classList.contains('ex-row') ? tr.nextElementSibling : null;
+    if (!open) { if (ex) ex.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+    if (ex) return;
+    ex = document.createElement('tr'); ex.className = 'ex-row';
+    const td = document.createElement('td'); td.colSpan = tr.children.length; ex.append(td);
+    const box = document.createElement('div'); box.className = 'ex'; td.append(box);
+    if (ids.length) { const g = document.createElement('div'); g.className = 'kit-grid ex-cards'; ids.forEach(id => { const c = makeCard(id); if (c) g.append(c); }); box.append(g); }
+    if (vr) {
+      const v = document.createElement('div'); v.className = 'ex-var';
+      v.innerHTML = `<p><b>배리에이션</b> ${vr.v}</p>${vr.alias ? `<p><b>다른 이름</b> ${vr.alias}</p>` : ''}${vr.warn ? `<p><b>주의</b> ${vr.warn}</p>` : ''}`;
+      box.append(v);
+    }
+    tr.after(ex); b.setAttribute('aria-expanded', 'true');
+  }
+  $('#ex-all').addEventListener('click', ev => {
+    const btn = ev.currentTarget; const open = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(open)); btn.textContent = open ? '예시 모두 접기' : '예시 모두 펼치기';
+    const scope = searching() ? $('#doc-dictionary') : curSec;
+    $$('tr.has-ex', scope).forEach(tr => { const b = $('.ex-btn', tr); if (!b || b.classList.contains('v')) return; const isOpen = b.getAttribute('aria-expanded') === 'true'; if (isOpen !== open) b.click(); });
+    buildToc('dictionary');
+  });
+
+  /* ---------- 사전: 찾기 ---------- */
   let pf = '';
   const norm = s => s.toLowerCase().replace(/\s+/g, '');
+  const searching = () => !!(norm($('#q').value) || pf);
   function unmark(el) { $$('mark', el).forEach(m => m.replaceWith(m.textContent)); el.normalize(); }
   function markText(el, q) {
     if (!q) return;
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.ex-row, .sec-nav') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const hits = [];
     while (walker.nextNode()) { const n = walker.currentNode; const i = n.data.toLowerCase().indexOf(q); if (i >= 0) hits.push([n, i]); }
     hits.forEach(([n, i]) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + q.length); const m = document.createElement('mark'); r.surroundContents(m); });
@@ -86,20 +196,23 @@
     const doc = $('#doc-dictionary'); if (!loaded.dictionary) return;
     const raw = $('#q').value.trim(); const q = raw.toLowerCase(); const nq = norm(raw);
     const active = !!(nq || pf);
+    doc.classList.toggle('searching', active);
     unmark(doc);
-    $$(':scope > :not(.sec):not(h1)', doc).forEach(n => n.classList.toggle('hide', active));
+    $$('.intro', doc).forEach(n => n.classList.toggle('hide', active));
     let total = 0;
     secs.forEach(sec => {
       let vis = 0;
       $$(':scope > *', sec).forEach(node => {
-        if (node.tagName === 'H2') return;
+        if (node.tagName === 'H2' || node.classList.contains('sec-nav')) return;
         if (node.classList.contains('table-wrap')) {
           const t = $('table', node); const pIdx = t.dataset.pf;
           let rows = 0;
-          $$('tbody tr', t).forEach(tr => {
-            const okQ = !nq || norm(tr.textContent).includes(nq);
+          rowsOf(t).forEach(tr => {
+            const text = [...tr.children].map(td => td.textContent).join(' ').replace(/(예시|배리에이션)$/, '');
+            const okQ = !nq || norm(text).includes(nq);
             const okP = !pf || (pIdx !== undefined && tr.children[pIdx].textContent.includes(pf));
             const ok = okQ && okP; tr.classList.toggle('hide', !ok); if (ok) rows++;
+            const ex = tr.nextElementSibling; if (ex && ex.classList.contains('ex-row')) ex.classList.toggle('hide', !ok);
           });
           node.classList.toggle('hide', active && !rows); vis += rows; total += rows;
         } else {
@@ -109,20 +222,38 @@
       });
       sec.classList.toggle('hide', active && !vis);
     });
+    if (active) secs.forEach(s => s.classList.remove('off')); else showSec(curSec ? curSec.dataset.n : secs[0].dataset.n);
     if (q) markText(doc, q);
-    $('#count').textContent = active ? (total ? `${total}개 찾음` : '찾는 이름이 없어요. 영어 이름이나 비슷한 말로 찾아보세요.') : `${$$('tbody tr', doc).length}개 항목`;
+    $('#count').textContent = active ? (total ? `${total}개 찾음 · 모든 분류에서` : '찾는 이름이 없어요. 영어 이름이나 비슷한 말로 찾아보세요.') : `${rowsOf(doc).length}개 항목`;
     buildToc('dictionary');
   }
   let ft; $('#q').addEventListener('input', () => { clearTimeout(ft); ft = setTimeout(filter, 120); });
-  $$('.chips .chip').forEach(c => c.addEventListener('click', () => {
-    $$('.chips .chip').forEach(x => x.classList.toggle('on', x === c)); pf = c.dataset.pf; filter();
+  $$('#tab-dictionary .chips .chip').forEach(c => c.addEventListener('click', () => {
+    $$('#tab-dictionary .chips .chip').forEach(x => x.classList.toggle('on', x === c)); pf = c.dataset.pf; filter();
   }));
 
   /* ---------- 목차 ---------- */
   function buildToc(name) {
     const toc = $('#toc'); toc.innerHTML = ''; tocItems = []; spyOn = null;
     const pane = $('#tab-' + name);
-    $$('h2, h3', pane).filter(h => !h.closest('.hide')).forEach(h => {
+    if (name === 'dictionary' && secs.length && !searching()) {
+      // 사전: 모든 큰 분류 + 지금 분류의 하위 절
+      secs.forEach(sec => {
+        const a = document.createElement('a'); a.href = '#dictionary/' + sec.dataset.n; a.textContent = sec.dataset.title;
+        if (sec === curSec) a.classList.add('cur');
+        toc.append(a);
+        if (sec === curSec) {
+          const h2 = $('h2', sec); tocItems.push({ h: h2, a });
+          $$('h3', sec).forEach(h => {
+            const s = document.createElement('a'); s.href = '#'; s.className = 'lv3'; s.textContent = h.textContent.replace(/^\d+(-\d+)?\.\s*/, '');
+            s.addEventListener('click', ev => { ev.preventDefault(); h.scrollIntoView(); });
+            toc.append(s); tocItems.push({ h, a: s });
+          });
+        }
+      });
+      spy(); return;
+    }
+    $$('h2, h3', pane).filter(h => !h.closest('.hide, .off, .ex-row')).forEach(h => {
       const label = (h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.data : h.textContent);
       const a = document.createElement('a'); a.href = '#'; a.textContent = label.replace(/^\d+(-\d+)?\.\s*/, '');
       if (h.tagName === 'H3') a.className = 'lv3';
@@ -136,7 +267,8 @@
   let tocItems = [], spyTick = false, spyOn = null;
   function spy() {
     spyTick = false;
-    const line = 120; // 고정 헤더 아래 기준선
+    const tools = $('.pane:not([hidden]) .tools'); // 고정 헤더·도구줄 아래 기준선
+    const line = tools ? tools.getBoundingClientRect().bottom + 16 : 120;
     let cur = null;
     for (const it of tocItems) {
       if (!it.h.offsetParent) continue; // 검색·필터로 숨은 제목
@@ -163,47 +295,11 @@
   window.addEventListener('scroll', () => { if (!spyTick) { spyTick = true; setTimeout(spy, 50); } }, { passive: true });
   window.addEventListener('resize', () => { spyOn = null; spy(); });
 
-  /* ---------- 모바일 킷 ---------- */
-  function buildKit() {
-    const box = $('#kit');
-    const sets = [['kit-mobile', '모바일 킷', window.KIT, 'ph'], ['kit-web', '웹 킷 (KRDS 기준)', window.KIT_WEB, 'br'], ['kit-dads', '웹 킷 — DADS에서 더한 것', window.KIT_DADS || [], 'br'], ['kit-more', '웹 킷 — 여러 디자인 시스템에서 더한 것', window.KIT_MORE || [], 'br']];
-    sets.forEach(([id, title, data, frame]) => {
-    const top = document.createElement('h2'); top.className = 'kg kset'; top.id = id; top.textContent = title; box.append(top);
-    data.forEach(g => {
-      const h = document.createElement('h3'); h.className = 'kg'; h.textContent = g.group; box.append(h);
-      const grid = document.createElement('div'); grid.className = 'kit-grid'; box.append(grid);
-      g.items.forEach(it => {
-        const c = document.createElement('article'); c.className = 'kcard' + (frame === 'br' ? ' web' : '');
-        c.innerHTML = `<h4>${it.name}${it.src ? `<span class="src">${it.src}</span>` : ''}<small>${it.en}</small></h4>
-          <div class="${frame}" aria-label="${it.name} 예시"><div class="scr">${it.html}</div></div>
-          <p class="d">${it.desc}</p>${(() => { const v = (window.KIT_VARS || {})[it.name]; return v && v.length ? `<p class="vars"><b>배리에이션</b>${v.map(x => `<span>${x}</span>`).join('')}</p>` : ''; })()}
-          <div class="pr"><b>지시 예</b><span>${it.prompt}</span><button type="button" class="btn">복사</button></div>`;
-        $('.pr .btn', c).addEventListener('click', () => copy(it.prompt));
-        grid.append(c);
-      });
-    });
-    });
-    $$('.kit-intro a[href^="#kit-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView(); }));
-    box.addEventListener('click', ev => {
-      const t = ev.target.closest('[data-act]'); if (!t) return;
-      const ph = t.closest('.ph'); const act = t.dataset.act;
-      if (act === 'sheet') ph.classList.add('open');
-      if (act === 'close') ph.classList.remove('open');
-      if (act === 'toast') { ph.classList.add('toast'); clearTimeout(ph._t); ph._t = setTimeout(() => ph.classList.remove('toast'), 2000); }
-      if (act === 'toggle') t.classList.toggle('on');
-      if (act === 'pick') { $$('[data-act="pick"]', t.parentElement).forEach(b => b.classList.toggle('on', b === t)); }
-      if (act === 'inc' || act === 'dec') {
-        const o = $('output', ph); const v = Math.min(10, Math.max(1, +o.value + (act === 'inc' ? 1 : -1)));
-        o.value = v; $('[data-act="dec"]', ph).disabled = v <= 1; $('[data-act="inc"]', ph).disabled = v >= 10;
-      }
-    });
-    $$('[data-act="dec"]', box).forEach(b => { b.disabled = true; });
-    loaded.kit = true;
-  }
-
   /* ---------- 탭 ---------- */
+  let lastSec = null;
   async function show() {
-    const h0 = location.hash.slice(1) === 'mobile-kit' ? 'kit' : location.hash.slice(1);
+    let [h0, sub] = location.hash.slice(1).split('/');
+    if (h0 === 'kit' || h0 === 'mobile-kit' || /^kit-/.test(h0)) { h0 = 'dictionary'; sub = undefined; history.replaceState(null, '', '#dictionary'); }
     const name = TABS.includes(h0) ? h0 : 'dictionary';
     $$('.pane').forEach(p => { p.hidden = p.dataset.pane !== name; });
     $$('.tabs a').forEach(a => { if (a.dataset.tab === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -211,11 +307,19 @@
       if (name === 'dictionary') await loadDoc('dictionary', 'dictionary.md');
       if (name === 'prompting') await loadDoc('prompting', 'prompting.md');
       if (name === 'sources') await loadDoc('sources', 'sources.md');
-      if (name === 'kit') buildKit();
       if (name === 'tokens') {
         window.buildTokens($('#tokens'), copy); loaded.tokens = true;
         $$('#tab-tokens .kit-intro a[href^="#tk-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView(); }));
       }
+    }
+    if (name === 'dictionary' && secs.length) {
+      const n = sub || (curSec ? curSec.dataset.n : secs[0].dataset.n);
+      if (searching() && sub) { $('#q').value = ''; pf = ''; $$('#tab-dictionary .chips .chip').forEach(x => x.classList.toggle('on', x.dataset.pf === '')); showSec(n); filter(); }
+      else showSec(n);
+      const changed = lastSec !== curSec; lastSec = curSec;
+      buildToc(name);
+      if (changed || !sub) window.scrollTo(0, 0);
+      return;
     }
     buildToc(name);
     window.scrollTo(0, 0);
