@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const TABS = ['dictionary', 'prompting', 'tokens', 'icons', 'sources'];
+  const TABS = ['dictionary', 'prompting', 'heuristics', 'platforms', 'tokens', 'icons', 'sources'];
   const loaded = {};
 
   /* ---------- 밝기 ---------- */
@@ -459,6 +459,8 @@
     if (!loaded[name]) {
       if (name === 'dictionary') await loadDoc('dictionary', 'dictionary.md');
       if (name === 'prompting') await loadDoc('prompting', 'prompting.md');
+      if (name === 'platforms') await loadDoc('platforms', 'platforms.md');
+      if (name === 'heuristics') await loadDoc('heuristics', 'heuristics.md');
       if (name === 'sources') await loadDoc('sources', 'sources.md');
       if (name === 'icons') {
         window.buildIcons($('#icons'), copy); loaded.icons = true;

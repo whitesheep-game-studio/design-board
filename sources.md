@@ -74,6 +74,14 @@
 
 모두 https://www.krds.go.kr 의 공개 내용을 Design Board 가 요약·재구성한 것이다(공공누리 제1유형, 출처: 행정안전부).
 
+### 플랫폼 가이드 · 휴리스틱 평가 출처
+
+| 쓴 곳 | 원본 | 비고 |
+|---|---|---|
+| [플랫폼 가이드](#platforms) | Apple Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/ (2026-12 확인) | iOS·macOS 항목 요약·비교, 수치는 HIG 본문에 있는 값만 |
+| [플랫폼 가이드](#platforms) | Material Design 3 — https://m3.material.io/ · material-web 토큰 · Jetpack Compose Material3 · Android Developers | M3 Expressive(2025) 포함, 수치는 공식 토큰 기준 |
+| [휴리스틱 평가](#heuristics) | Jakob Nielsen, 10 Usability Heuristics for User Interface Design · Severity Ratings for Usability Problems — https://www.nngroup.com/articles/ten-usability-heuristics/ | 원칙 이름·심각도 단계 참고, 프롬프트는 새로 작성 |
+
 ### 아이콘 출처
 
 | 아이콘 | 원본 | 이용 조건 |

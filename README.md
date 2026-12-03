@@ -19,6 +19,8 @@
 | `assets/a11y.js` | KRDS 구성 요소·패턴별 접근성 규칙 요약 — 사전 행 이름(`k`)에 붙어 예시 안 「접근성」 칸으로 보임 |
 | `naming.md` | 토큰 이름 짓기(KRDS 네이밍 원칙 요약) — 토큰 킷 탭 아래에 보임 |
 | `assets/icons-data.js` · `icons-dads-data.js` · `icons.js` | 아이콘 탭 — KRDS 시스템 아이콘·DADS 아이콘(Material Symbols) SVG 전체, 눌러 복사 |
+| `heuristics.md` | 휴리스틱 평가 — 스토리보드를 닐슨 10대 원칙으로 AI 에게 점검시키는 프롬프트 |
+| `platforms.md` | 플랫폼 가이드 — Apple HIG(iOS·macOS)와 Material 3 항목별 병렬 비교 + 플랫폼별 프롬프트 |
 | `icons.md` | 아이콘 가이드 요약(KRDS 아이콘 규칙) — 아이콘 탭 아래에 보임 |
 | `assets/kit-dads.js` | 웹 킷 추가분 — KRDS 에 없어 DADS 에서 더한 것 (`src` 로 출처 표시) |
 | `index.html` · `assets/` | 정적 페이지(빌드 없음 — 마크다운을 브라우저에서 그린다) |
