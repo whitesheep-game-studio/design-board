@@ -137,11 +137,29 @@
     loaded[name] = true;
   }
   // 문서 안 링크: 숨은 구역이면 그 구역으로 바꾼 뒤 이동
+  /* 고정 영역(헤더 + 지금 탭의 도구줄)의 바닥 — 제목 이동·목차 강조가 같은 기준을 쓴다 */
+  const GAP = 12;
+  function stickyBottom() {
+    const top = $('.top'), tools = $('.pane:not([hidden]) .tools');
+    let b = top ? top.getBoundingClientRect().bottom : 0;
+    // 도구줄은 붙기 전(맨 위)에도 붙었을 때 높이로 계산한다
+    if (tools) b = Math.max(b, (top ? top.getBoundingClientRect().height : 0) + tools.getBoundingClientRect().height);
+    return b;
+  }
+  function scrollToHead(h) {
+    if (!h) return;
+    // 확대(zoom) 상태에서도 getBoundingClientRect 와 scrollBy 의 단위가 같다
+    const go = () => { window.scrollBy(0, h.getBoundingClientRect().top - stickyBottom() - GAP); spyOn = null; spy(); };
+    spyHold = h; clearTimeout(spyHoldT); spyHoldT = setTimeout(() => { spyHold = null; }, 400);
+    go(); requestAnimationFrame(go); setTimeout(go, 80); // 예시 카드 축소 등으로 위치가 밀리면 한 번 더 맞춘다
+  }
+  let spyHold = null, spyHoldT;
+
   function goTo(h) {
     if (!h) return;
     const sec = h.closest('.sec');
-    if (sec && sec.classList.contains('off')) { location.hash = 'dictionary/' + sec.dataset.n; setTimeout(() => h.scrollIntoView(), 30); return; }
-    h.scrollIntoView();
+    if (sec && sec.classList.contains('off')) { location.hash = 'dictionary/' + sec.dataset.n; setTimeout(() => scrollToHead(h), 30); return; }
+    scrollToHead(h);
   }
 
   /* ---------- 사전: 큰 분류별 구역 ---------- */
@@ -364,7 +382,7 @@
           const h2 = $('h2', sec); tocItems.push({ h: h2, a });
           $$('h3', sec).forEach(h => {
             const s = document.createElement('a'); s.href = '#'; s.className = 'lv3'; s.textContent = h.textContent.replace(/^\d+(-\d+)?\.\s*/, '');
-            s.addEventListener('click', ev => { ev.preventDefault(); h.scrollIntoView(); });
+            s.addEventListener('click', ev => { ev.preventDefault(); scrollToHead(h); });
             toc.append(s); tocItems.push({ h, a: s });
           });
         }
@@ -375,7 +393,7 @@
       const label = (h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.data : h.textContent);
       const a = document.createElement('a'); a.href = '#'; a.textContent = label.replace(/^\d+(-\d+)?\.\s*/, '');
       if (h.tagName === 'H3') a.className = 'lv3';
-      a.addEventListener('click', ev => { ev.preventDefault(); h.scrollIntoView(); });
+      a.addEventListener('click', ev => { ev.preventDefault(); scrollToHead(h); });
       toc.append(a); tocItems.push({ h, a });
     });
     spy();
@@ -385,10 +403,9 @@
   let tocItems = [], spyTick = false, spyOn = null;
   function spy() {
     spyTick = false;
-    const tools = $('.pane:not([hidden]) .tools'); // 고정 헤더·도구줄 아래 기준선
-    const line = tools ? tools.getBoundingClientRect().bottom + 16 : 120;
-    let cur = null;
-    for (const it of tocItems) {
+    const line = stickyBottom() + GAP + 8; // 제목 이동 위치와 같은 기준선
+    let cur = spyHold ? tocItems.find(it => it.h === spyHold) || null : null;
+    if (!cur) for (const it of tocItems) {
       if (!it.h.offsetParent) continue; // 검색·필터로 숨은 제목
       if (it.h.getBoundingClientRect().top <= line) cur = it; else break;
     }
@@ -428,7 +445,7 @@
       if (name === 'tokens') {
         window.buildTokens($('#tokens'), copy); loaded.tokens = true;
         await loadDoc('naming', 'naming.md');
-        $$('#tab-tokens .kit-intro a[href^="#tk-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView(); }));
+        $$('#tab-tokens .kit-intro a[href^="#tk-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); scrollToHead(document.getElementById(a.getAttribute('href').slice(1))); }));
       }
     }
     if (name === 'dictionary' && secs.length) {

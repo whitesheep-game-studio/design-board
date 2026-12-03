@@ -115,7 +115,7 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
 .sec-pick select { max-width: min(calc(62vw / var(--z, 1)), 340px); padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
 .tools:has(+ .doc.searching) .sec-pick { opacity: .45; }
 .hint { margin: 0; font-size: 12.5px; color: var(--text-3); }
-.doc h2, .doc h3 { scroll-margin-top: 200px; }
+.doc h2, .doc h3 { scroll-margin-top: 12px; } /* html 의 scroll-padding-top(헤더) 에 더해짐 · 목차 이동은 app.js scrollToHead 가 도구줄까지 계산 */
 .ex-btn { display: inline-block; margin: 4px 0 0 6px; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; vertical-align: 1px; white-space: nowrap; }
 .ex-btn.v { border-color: var(--line); background: var(--surface-2); color: var(--text-2); }
 .ex-btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
