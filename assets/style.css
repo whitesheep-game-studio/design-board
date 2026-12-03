@@ -161,3 +161,6 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
 .ex-var.in-table .vi small { margin-left: 3px; }
 /* 예시가 틀보다 클 때 줄여 담는 상자 (zoom 은 app.js 가 정함) */
 .scr > .fitbox { display: flex; flex-direction: column; flex: none; overflow: hidden; }
+.ex-a11y { border-color: #b9cdf9; background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+.ex-a11y h5 small { font-weight: 400; color: var(--text-3); margin-left: 4px; }
+.ex-a11y code { margin-left: 4px; padding: 0 5px; border-radius: 4px; background: var(--surface-2); color: var(--text-3); font-size: 11px; white-space: nowrap; }

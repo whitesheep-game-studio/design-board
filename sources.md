@@ -58,6 +58,28 @@
 | WCAG | WCAG 2.2 (W3C) | https://www.w3.org/TR/WCAG22/ | 지시문 규칙(기준 번호 표시) |
 | APG | WAI-ARIA Authoring Practices Guide | https://www.w3.org/WAI/ARIA/apg/patterns/ | 컴포넌트 이름·키보드 규칙 |
 | OpenUI | Open UI | https://open-ui.org/ | 시스템별 별칭 비교 |
+| KWCAG 2.2 | 한국형 웹 콘텐츠 접근성 지침 2.2 (KS X OT0003) | 한국지능정보사회진흥원(NIA) 공개 | 지시문 11절 |
+| WCAG 2.1 | WCAG 2.1 (W3C) | https://www.w3.org/TR/WCAG21/ | 사전 「접근성」 칸의 기준 번호 |
+| W3C WAI | Design and Develop Overview | https://www.w3.org/WAI/design-develop/ | 역할별 접근성 할 일 |
+
+### KRDS 에서 요약해 온 쪽
+
+| 쪽 | 쓴 곳 |
+|---|---|
+| 디자인 원칙 (7가지) | [지시문 작성법](#prompting) 10절 |
+| 네이밍 원칙 | [토큰 킷](#tokens) 아래 「토큰 이름 짓기」 |
+| 디지털 포용 — KRDS 와 웹 접근성, 구성 요소·기본 패턴·서비스 패턴별 접근성 가이드라인 | 지시문 11절 · [사전](#dictionary) 예시 안 「접근성」 칸 |
+| 디지털 취약계층 특화 구성 요소 (선명한 화면 모드·언어 변경·화면 크기 조정·접근 가능한 미디어·숨긴 콘텐츠·음성지원) | 사전 12-7절 |
+
+모두 https://www.krds.go.kr 의 공개 내용을 Design Board 가 요약·재구성한 것이다(공공누리 제1유형, 출처: 행정안전부).
+
+### 접근성 확인 도구
+
+| 도구 | 하는 일 | 주소 |
+|---|---|---|
+| WebAIM Contrast Checker | 글자·바탕 명도 대비 계산 | https://webaim.org/resources/contrastchecker/ |
+| Adobe Color 접근성 도구 | 색 조합의 대비·색각 이상 충돌 확인 | https://color.adobe.com/create/color-accessibility |
+| 센스리더 | 국내에서 많이 쓰는 화면낭독기(실제 읽기 확인) | 엑스비전테크놀로지 배포 |
 
 ### 국제 표준 요약 (공개 요약 수준, 원문 아님)
 

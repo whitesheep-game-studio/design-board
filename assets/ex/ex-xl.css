@@ -1,0 +1,37 @@
+/* 사전 예시 — 디지털 취약계층 특화 구성 요소 (xl-) */
+.xl-hc { display: flex; flex: 1; min-height: 0; }
+.xl-side { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 12px; font-size: 12px; background: #fff; color: var(--t); }
+.xl-side b { font-size: 15px; }
+.xl-side p { margin: 0; color: var(--t2); }
+.xl-tag { align-self: flex-start; padding: 1px 7px; border-radius: 999px; background: var(--s); font-size: 10px; font-weight: 700; color: var(--t2); }
+.xl-ln { color: var(--a); }
+.xl-btn { align-self: flex-start; margin-top: 4px; padding: 6px 12px; border-radius: 6px; background: var(--a); color: #fff; font-weight: 700; }
+.xl-side.xl-dark { background: #131416; color: #fff; }
+.xl-side.xl-dark p { color: #e6e8ea; }
+.xl-side.xl-dark .xl-tag { background: #ffd338; color: #131416; }
+.xl-side.xl-dark .xl-ln { color: #8fb4ff; text-decoration: underline; font-weight: 700; }
+.xl-side.xl-dark .xl-btn { background: #8fb4ff; color: #131416; }
+.xl-side.xl-dark .xl-btn.xl-focus { outline: 3px solid #ffd338; outline-offset: 3px; }
+.xl-note { padding: 6px 12px; border-top: 1px solid var(--l); font-size: 10.5px; color: var(--t2); background: #fff; }
+
+.xl-sr { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; font-size: 12px; }
+.xl-bars { display: flex; align-items: flex-end; gap: 10px; height: 64px; padding: 0 4px; border-bottom: 1px solid var(--l); }
+.xl-bars i { flex: 1; max-width: 34px; background: #b9cdf9; border-radius: 3px 3px 0 0; }
+.xl-bars i.xl-hi { background: var(--a); }
+.xl-code { padding: 6px 8px; border: 1px dashed #8a3ffc; border-radius: 6px; background: #f6f0ff; font: 10.5px ui-monospace, Menlo, Consolas, monospace; color: #3b1a73; }
+.xl-k { color: #8a3ffc; }
+.xl-say { display: flex; gap: 6px; align-items: flex-start; padding: 6px 8px; border-radius: 6px; background: #ecf2fe; color: #0b3f9e; font-size: 11px; }
+.xl-eye { font-size: 10.5px; color: var(--t2); }
+
+.xl-md { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; flex: 1; min-height: 0; }
+.xl-video { position: relative; flex: 1; min-height: 120px; border-radius: 8px; background: linear-gradient(135deg, #3c4a63, #5d6f8e); display: grid; place-items: center; overflow: hidden; }
+.xl-play { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; color: #1e2124; font-size: 16px; }
+.xl-cap { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 3px 8px; border-radius: 4px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; white-space: nowrap; }
+.xl-ctl { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.xl-ic { width: 24px; height: 24px; border: 1px solid var(--l); border-radius: 5px; display: grid; place-items: center; }
+.xl-bar { flex: 1; height: 4px; border-radius: 2px; background: var(--s); overflow: hidden; }
+.xl-bar i { display: block; width: 30%; height: 100%; background: var(--a); }
+.xl-ch { padding: 2px 6px; border: 1px solid var(--l); border-radius: 5px; font-weight: 700; color: var(--t2); white-space: nowrap; }
+.xl-ch.xl-on { border-color: var(--a); color: var(--a); background: #ecf2fe; }
+.xl-tr { font-size: 11.5px; color: var(--a); font-weight: 700; }
+.xl-tr small { color: var(--t2); font-weight: 400; }

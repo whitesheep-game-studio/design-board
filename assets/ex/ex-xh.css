@@ -61,7 +61,7 @@
 .xh-tabs span { padding: 6px 12px; color: var(--t2); }
 .xh-tabs .xh-on { color: var(--a); font-weight: 700; box-shadow: inset 0 -2px var(--a); }
 .xh-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
-.xh-tbl th, .xh-tbl td { border-bottom: 1px solid var(--l); padding: 3px 6px; text-align: left; font-weight: 400; white-space: nowrap; }
+.xh-tbl th, .xh-tbl td { border-bottom: 1px solid var(--l); padding: 3px 6px; text-align: left; font-weight: 400; word-break: keep-all; }
 .xh-tbl th { color: var(--t2); font-weight: 700; background: var(--s); }
 .xh-tbl .xh-r { text-align: right; font-variant-numeric: tabular-nums; }
 .xh-bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; border-bottom: 1px solid #aeb4bd; padding: 0 4px; }
@@ -101,7 +101,8 @@
 .xh-ph-tap { border: 0; background: var(--s); border-radius: 8px; padding: 8px 10px; text-align: left; font-size: 12px; width: 100%; }
 .xh-ph-tap.xh-on { background: #e8f0ff; color: var(--a); font-weight: 700; }
 .xh-pv { position: absolute; inset: 0; display: flex; }
-.xh-pv .xh-cur { position: absolute; inset: 0; background: #fff; border-radius: 0 18px 18px 0; transform: translateX(34%) scale(.93); box-shadow: -6px 0 18px rgba(0,0,0,.25); padding: 36px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.xh-pv .xh-cur { position: absolute; inset: 0; background: #fff; border-radius: 0 18px 18px 0; transform: translateX(4%) scale(.88); box-shadow: -6px 0 18px rgba(0,0,0,.25); padding: 36px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
 .xh-pv .xh-prev { position: absolute; inset: 0; background: var(--s); padding: 36px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
 .xh-edge { position: absolute; left: 0; top: 40%; width: 5px; height: 70px; border-radius: 0 4px 4px 0; background: var(--a); }
 @media (prefers-reduced-motion: reduce) { .xh-stg { animation: none; opacity: 1; } }
+.xh-p .xh-axis { flex-wrap: wrap; gap: 0 6px; } .xh-p .xh-axis span { white-space: nowrap; }

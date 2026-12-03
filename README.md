@@ -16,6 +16,8 @@
 | `assets/kit-vars.js` | 킷 카드 아래 배리에이션 칩 |
 | `assets/kit-map.js` | 사전 행 이름 → 예시 카드 id 대응표 (`m`모바일 · `w`웹 · `d`DADS · `x`여러 시스템 + 묶음번호-순번) |
 | `assets/ex/ex-*.js` · `ex-*.css` | 사전 전용 예시 카드 — 카드마다 `key`(사전 행 첫 칸)로 연결, 클래스는 파일별 접두어(`xa-` 등) |
+| `assets/a11y.js` | KRDS 구성 요소·패턴별 접근성 규칙 요약 — 사전 행 이름(`k`)에 붙어 예시 안 「접근성」 칸으로 보임 |
+| `naming.md` | 토큰 이름 짓기(KRDS 네이밍 원칙 요약) — 토큰 킷 탭 아래에 보임 |
 | `assets/kit-dads.js` | 웹 킷 추가분 — KRDS 에 없어 DADS 에서 더한 것 (`src` 로 출처 표시) |
 | `index.html` · `assets/` | 정적 페이지(빌드 없음 — 마크다운을 브라우저에서 그린다) |
 

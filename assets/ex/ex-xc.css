@@ -196,7 +196,7 @@
 .xc-kb .xc-col h5 { margin: 0; font-size: 11px; display: flex; justify-content: space-between; }
 .xc-kb .xc-col h5 em { font-style: normal; color: var(--t2); font-weight: 400; }
 .xc-kb .xc-tk { background: #fff; border: 1px solid var(--l); border-radius: 6px; padding: 6px 7px; font-size: 11px; line-height: 1.35; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-.xc-kb .xc-tk.xc-drag { transform: rotate(3deg); box-shadow: 0 6px 14px rgba(20,30,50,.28); border-color: var(--a); position: relative; z-index: 3; margin-right: -22px; }
+.xc-kb .xc-tk.xc-drag { transform: rotate(3deg); box-shadow: 0 6px 14px rgba(20,30,50,.28); border-color: var(--a); position: relative; z-index: 3; }
 .xc-kb .xc-gh { border: 1px dashed var(--a); border-radius: 6px; height: 30px; background: #eef3ff; }
 .xc-cal { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 10.5px; flex: 1; min-height: 0; grid-auto-rows: 1fr; }
 .xc-cal .xc-wd { text-align: center; color: var(--t2); padding: 3px 0; background: var(--s); border-bottom: 1px solid var(--l); }

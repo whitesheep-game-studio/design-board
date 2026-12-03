@@ -199,7 +199,7 @@
     prompt: '「차트 제목 아래에 「3월 매출이 가장 높았습니다」 한 문장 요약을 쓰고, 막대마다 값 라벨을 붙이며, 「표로 보기」 버튼을 누르면 같은 데이터가 표로 펼쳐지게 해 줘.」 막대와 배경 대비는 3:1 이상, 색만으로 항목을 구분하지 않는다.',
     html: `<div class="xh-p"><b>월별 매출 (만 원)</b><div class="xh-note">요약: 3월 매출이 가장 높았습니다 (420)</div>
 <div class="xh-row" style="align-items:stretch"><div class="xh-fl"><div class="xh-bars xh-sm" style="height:60px"><i style="height:55%"></i><i style="height:70%"></i><i class="xh-hi" style="height:100%"></i><i style="height:62%"></i></div><div class="xh-axis"><span>1월 230</span><span>2월 290</span><span>3월 420</span><span>4월 260</span></div></div>
-<div class="xh-box xh-s" style="width:98px"><span class="xh-lab">표로 보기 ▾</span><table class="xh-tbl"><tr><td>1월</td><td class="xh-r">230</td></tr><tr><td>2월</td><td class="xh-r">290</td></tr><tr><td>3월</td><td class="xh-r">420</td></tr><tr><td>4월</td><td class="xh-r">260</td></tr></table></div></div></div>` },
+<div class="xh-box xh-s" style="flex:none;min-width:92px"><span class="xh-lab">표로 보기 ▾</span><table class="xh-tbl" style="width:auto"><tr><td>1월</td><td class="xh-r">230</td></tr><tr><td>2월</td><td class="xh-r">290</td></tr><tr><td>3월</td><td class="xh-r">420</td></tr><tr><td>4월</td><td class="xh-r">260</td></tr></table></div></div></div>` },
 
   { key: '한 차트 한 메시지 One message per chart', name: '한 차트 한 메시지', en: 'One message per chart', frame: 'br',
     desc: '차트 하나에는 전하려는 말 하나만 담는다. 말하려는 막대만 진하게 하고 제목에 결론을 적어 읽는 사람이 바로 알게 한다.',

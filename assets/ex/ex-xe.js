@@ -87,7 +87,7 @@
   { key: '홈 인디케이터 Home indicator', name: '홈 인디케이터', en: 'Home indicator', frame: 'ph',
     desc: '화면 맨 아래 가로 막대. 올리면 홈으로 간다. 버튼이나 탭을 막대와 겹치게 두면 안 눌리니 아래 여백을 비워 둔다.',
     prompt: '하단 고정 버튼은 홈 인디케이터 높이(약 34px) 위로 띄운다(safe-area-inset-bottom 적용). 막대와 겹치는 자리에는 누르는 요소를 두지 않는다.',
-    html: `<div class="xe-wrap"><span class="xe-no">✕ 이렇게 말고</span><div class="xe-minicta"><div class="btn">신청하기</div><div class="xe-minihome"></div></div><span class="xe-lab">버튼이 막대에 붙어 있어 올리기와 겹쳐요</span><span class="xe-ok" style="margin-top:6px">○ 이렇게</span></div><div class="xe-ctabar"><button type="button" class="xe-pbtn">신청하기</button></div><div class="xe-safezone">안전 영역 · 비워 두기</div><div class="xe-minihome" style="margin:-24px auto 6px;position:relative"></div>` },
+    html: `<div class="xe-wrap"><span class="xe-no">✕ 이렇게 말고</span><div class="xe-minicta"><div class="btn">신청하기</div><div class="xe-minihome"></div></div><span class="xe-lab">버튼이 막대에 붙어 있어 올리기와 겹쳐요</span><span class="xe-ok" style="margin-top:6px">○ 이렇게</span></div><div class="xe-ctabar"><button type="button" class="xe-pbtn">신청하기</button></div><div class="xe-safezone" style="position:relative;place-items:start center;padding-top:4px">안전 영역 · 비워 두기<div class="xe-minihome" style="position:absolute;left:50%;bottom:5px;margin:0;transform:translateX(-50%)"></div></div>` },
   { key: '메가 메뉴 Mega menu', name: '메가 메뉴', en: 'Mega menu', frame: 'br',
     desc: '메인 메뉴에 올리면 아래로 넓은 판이 펼쳐지며 여러 열의 하위 메뉴를 한눈에 보여 준다. 한 줄 목록인 드롭다운과 다르다.',
     prompt: '헤더 메인 메뉴 「민원」에 마우스를 올리거나 포커스하면 아래로 4열 메가 메뉴(열 제목+링크 3~5개)가 펼쳐진다. Esc 로 닫고, 키보드로 열마다 이동할 수 있게 한다.',

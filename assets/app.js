@@ -29,6 +29,8 @@
     .forEach(([p, data, frame, label]) => (data || []).forEach((g, gi) => g.items.forEach((it, ii) => { CARDS[p + gi + '-' + ii] = { it, frame, label }; })));
   const nk = s => s.replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
   const MAP = {}; Object.entries(window.KIT_MAP || {}).forEach(([k, v]) => { MAP[nk(k)] = v; });
+  // 구성 요소별 접근성(assets/a11y.js): 사전 행 → 규칙 묶음
+  const A11Y = {}; (window.A11Y || []).forEach(e => e.k.forEach(k => { (A11Y[nk(k)] = A11Y[nk(k)] || []).push(e); }));
   // 사전 전용 예시(assets/ex/*.js): 카드가 자기 사전 행 key 를 갖고 있다
   (window.KIT_EX || []).forEach((it, i) => {
     const id = 'e' + i; CARDS[id] = { it, frame: it.frame, label: it.frame === 'ph' ? '모바일 예시' : '웹 예시' };
@@ -184,6 +186,12 @@
       v.innerHTML = varHtml(vr);
       box.append(v);
     }
+    const ax = A11Y[nk(tr.children[0].firstChild ? tr.children[0].textContent.replace(/(예시|배리에이션)$/, '') : '')];
+    if (ax) {
+      const a = document.createElement('div'); a.className = 'ex-var ex-a11y';
+      a.innerHTML = `<h5>접근성 <small>KRDS 구성 요소별 접근성 가이드라인 요약 · 숫자는 WCAG 2.1 성공 기준</small></h5><ul>${ax.flatMap(e => e.r).map(([t, s]) => `<li>${t} <code>${s}</code></li>`).join('')}</ul>`;
+      box.append(a);
+    }
     tr.after(ex); b.setAttribute('aria-expanded', 'true');
     setTimeout(() => $$('.scr[data-fit]', ex).forEach(fit), 0);
   }
@@ -198,14 +206,24 @@
     const W = scr.clientWidth, H = scr.clientHeight - pad;
     // 원래 크기로 재 보고, 넓힌 폭에서 다시 재서 비율을 정한 뒤 transform 으로 줄인다
     let z = 1;
+    box.style.position = 'relative'; // 겹쳐 뜨는 층(absolute)도 재기에 넣는다
     for (let i = 0; i < 3; i++) {
-      box.style.width = (W / z) + 'px';
+      box.style.width = (W / z) + 'px'; box.style.height = (H / z) + 'px';
       const sh = box.scrollHeight, sw = box.scrollWidth;
       const nz = Math.max(0.5, Math.min(1, H / sh, (W / z) / sw * z));
       if (Math.abs(nz - z) < 0.01) { z = nz; break; }
       z = nz;
     }
+    // 마지막 확인: 그 크기에서 실제로 넘치면 더 줄인다(표처럼 폭 따라 커지는 내용 대비)
+    for (let i = 0; i < 10; i++) {
+      box.style.width = (W / z) + 'px'; box.style.height = (H / z) + 'px';
+      const ow = box.scrollWidth / box.clientWidth, oh = box.scrollHeight / box.clientHeight;
+      if (ow <= 1.005 && oh <= 1.005) break;
+      z = Math.max(0.5, z / Math.max(ow, oh, 1.02));
+      if (z === 0.5) { box.style.width = (W / z) + 'px'; box.style.height = (H / z) + 'px'; break; }
+    }
     if (z >= 0.99) { box.removeAttribute('style'); return; }
+    z = Math.max(0.5, z * 0.98); // 반올림 여유
     box.style.width = (W / z) + 'px';
     Object.assign(box.style, { position: 'absolute', left: '0', top: pad + 'px', height: (H / z) + 'px', transform: `scale(${z.toFixed(3)})`, transformOrigin: '0 0' });
     box.dataset.z = z.toFixed(3);
@@ -373,6 +391,7 @@
       if (name === 'sources') await loadDoc('sources', 'sources.md');
       if (name === 'tokens') {
         window.buildTokens($('#tokens'), copy); loaded.tokens = true;
+        await loadDoc('naming', 'naming.md');
         $$('#tab-tokens .kit-intro a[href^="#tk-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView(); }));
       }
     }
