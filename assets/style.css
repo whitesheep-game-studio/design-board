@@ -239,3 +239,17 @@ mark { background: #ffe58a; color: #16191f; border-radius: 2px; padding: 0 1px; 
 /* 아이콘 복사 버튼 — 크기 고정, 본문은 버튼 폭만큼 오른쪽을 비워 둔다 */
 .btn.btn-ic { width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; line-height: 0; }
 .btn.btn-ic.done { color: var(--accent); border-color: var(--accent); }
+/* 사전 — 결과 없음 · 용어 링크 · 링크로 들어온 줄 강조 */
+.dict-empty { margin: 24px 0; padding: 24px; border: 1px dashed var(--line); border-radius: var(--r-md); background: var(--surface); }
+.dict-empty.hide { display: none; }
+.dict-empty .de-t { font-size: 17px; font-weight: 700; margin: 0 0 6px; color: var(--text); }
+.dict-empty .de-d { margin: 0 0 14px; color: var(--text-2); }
+.dict-empty .de-s { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 14px; }
+.dict-empty .de-s > span { font-size: 13px; color: var(--text-3); margin-right: 4px; }
+.dict-empty .de-a { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.dict-empty .de-a a.btn { text-decoration: none; }
+.term-link { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: 2px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-3); cursor: pointer; vertical-align: middle; }
+.term-link:hover, .term-link:focus-visible { color: var(--accent); background: var(--surface-2); }
+tr.flash > td { animation: tflash 2s ease-out; }
+@keyframes tflash { 0%, 40% { background: color-mix(in srgb, var(--accent) 18%, transparent); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { tr.flash > td { animation: none; outline: 2px solid var(--accent); } }

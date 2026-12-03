@@ -144,7 +144,7 @@
         td.innerHTML = `<span class="pf${/모바일|iOS|Android/.test(v) ? ' m' : ''}">${v}</span>`;
       });
     });
-    if (name === 'dictionary') { sectionize(el); addExamples(el); }
+    if (name === 'dictionary') { sectionize(el); indexTerms(el); addExamples(el); addLinks(); }
     loaded[name] = true;
   }
   // 문서 안 링크: 숨은 구역이면 그 구역으로 바꾼 뒤 이동
@@ -189,7 +189,7 @@
     // 구역 고르기 · 이전/다음
     const sel = $('#sec-sel');
     sel.innerHTML = secs.map(s => `<option value="${s.dataset.n}">${s.dataset.n}. ${s.dataset.title}</option>`).join('');
-    sel.addEventListener('change', () => { location.hash = 'dictionary/' + sel.value; });
+    sel.addEventListener('change', () => { location.hash = 'dictionary/' + sel.value + (pf ? '?pf=' + encodeURIComponent(pf) : ''); });
     secs.forEach((s, i) => {
       const nav = document.createElement('nav'); nav.className = 'sec-nav'; nav.setAttribute('aria-label', '구역 이동');
       const prev = secs[i - 1], next = secs[i + 1];
@@ -198,8 +198,9 @@
       s.append(nav);
     });
     $('#count').textContent = `${rowsOf(el).length}개 항목`;
+    const em = document.createElement('div'); em.className = 'dict-empty hide'; em.setAttribute('role', 'status'); el.prepend(em);
   }
-  const rowsOf = el => $$('tbody tr:not(.ex-row)', el);
+  const rowsOf = el => $$('tbody tr', el).filter(tr => !tr.closest('.ex-row'));
   function showSec(n) {
     const doc = $('#doc-dictionary'); if (!secs.length) return;
     curSec = secs.find(s => s.dataset.n === n) || secs[0];
@@ -231,6 +232,7 @@
         if (!ids.length && !vr) return;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'ex-btn' + (ids.length ? '' : ' v');
         b.textContent = ids.length ? '예시' : '배리에이션'; b.setAttribute('aria-expanded', 'false');
+        if (tr.dataset.name) b.setAttribute('aria-label', `${tr.dataset.name.replace(/\s*\(.*$/, '')} ${b.textContent}`);
         b._set = force => toggleEx(tr, b, ids, vr, force);
         b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; b._set(open); if (open) delete tr.dataset.shut; else tr.dataset.shut = '1'; });
         cell.append(b); tr.classList.add('has-ex');
@@ -307,8 +309,19 @@
     if (vr.warn.trim()) h += `<h5>주의</h5><ul>${vr.warn.split(/(?<=[.다])\s+/).filter(x => x.trim()).map(x => `<li>${x}</li>`).join('')}</ul>`;
     return h;
   }
-  // 처음엔 예시를 모두 펼쳐 둔다(지금 보는 분류만 그려서 가볍게). 직접 접은 행은 그대로 둔다.
-  let autoOpen = true;
+  // 처음엔 예시를 접어 두고 이름만 보인다(긴 스크롤 방지). 「예시 모두 펼치기」를 고르면 기억한다. 직접 접은 행은 그대로 둔다.
+  let autoOpen = false; try { autoOpen = localStorage.getItem('db-ex') === '1'; } catch (e) {}
+  { const b = $('#ex-all'); b.setAttribute('aria-pressed', String(autoOpen)); b.textContent = autoOpen ? '예시 모두 접기' : '예시 모두 펼치기'; }
+  // 용어마다 고정 링크 복사 버튼
+  function addLinks() {
+    NAMES.forEach(tr => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'term-link';
+      const nm = tr.dataset.name.replace(/\s*\(.*$/, '');
+      b.setAttribute('aria-label', `${nm} 링크 복사`); b.title = '이 용어 링크 복사'; b.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+      b.addEventListener('click', () => { const sec = tr.closest('.sec'); copy(location.href.split('#')[0] + '#dictionary/' + sec.dataset.n + '/' + tr.id.slice(2)); });
+      tr.children[0].append(b);
+    });
+  }
   function openAll(scope) {
     $$('tr.has-ex', scope).forEach(tr => {
       const b = $('.ex-btn', tr); if (!b || b.classList.contains('v') || tr.dataset.shut || tr.classList.contains('hide')) return;
@@ -318,7 +331,7 @@
   $('#ex-all').addEventListener('click', ev => {
     const btn = ev.currentTarget; const open = btn.getAttribute('aria-pressed') !== 'true';
     btn.setAttribute('aria-pressed', String(open)); btn.textContent = open ? '예시 모두 접기' : '예시 모두 펼치기';
-    autoOpen = open;
+    autoOpen = open; try { localStorage.setItem('db-ex', open ? '1' : '0'); } catch (e) {}
     const doc = $('#doc-dictionary');
     $$('tr.has-ex', doc).forEach(tr => { tr.removeAttribute('data-shut'); });
     if (open) openAll(searching() ? doc : curSec);
@@ -327,26 +340,75 @@
   });
 
   /* ---------- 사전: 찾기 ---------- */
-  let pf = '';
+  let pf = '', userScope = null; // userScope: null = 자동(글자로 찾으면 모든 분류, 칩만 고르면 지금 분류)
   const norm = s => s.toLowerCase().replace(/\s+/g, '');
   const searching = () => !!(norm($('#q').value) || pf);
+  const scopeAll = () => userScope !== null ? userScope : !!norm($('#q').value);
+  // 한·영 이름 묶음: 「바텀시트 Bottom sheet」 → [바텀시트, bottomsheet]. 한쪽으로 찾으면 다른 쪽도 찾는다.
+  let GROUPS = [], NAMES = [];
+  function indexTerms(el) {
+    const seen = {};
+    rowsOf(el).forEach(tr => {
+      const cell = tr.children[0]; if (!cell) return;
+      const name = cell.textContent.replace(/\s+/g, ' ').trim(); if (!name) return;
+      tr.dataset.name = name;
+      const terms = new Set();
+      (name.match(/[가-힣][가-힣0-9·]*(?:\s[가-힣][가-힣0-9·]*)*/g) || []).forEach(t => terms.add(norm(t)));
+      (name.match(/[A-Za-z][A-Za-z0-9\-]*(?:\s[A-Za-z0-9][A-Za-z0-9\-]*)*/g) || []).forEach(t => terms.add(norm(t)));
+      const list = [...terms].filter(t => t.length >= 2);
+      if (list.length >= 2) GROUPS.push(list);
+      const th = tr.closest('table').querySelector('thead th');
+      if (!th || !/^이름/.test(th.textContent.trim())) return;
+      NAMES.push(tr);
+      let id = name.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'term';
+      if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
+      tr.id = 't-' + id;
+    });
+  }
+  function expand(nq) {
+    if (!nq) return [];
+    const out = new Set();
+    GROUPS.forEach(g => { if (g.some(t => t === nq || (nq.length >= 4 && t.includes(nq)))) g.forEach(t => out.add(t)); });
+    out.delete(nq); return [...out];
+  }
+  function suggest(nq) {
+    if (nq.length < 2) return [];
+    const bi = []; for (let i = 0; i < nq.length - 1; i++) bi.push(nq.slice(i, i + 2));
+    return NAMES.map(tr => { const n = norm(tr.dataset.name); return [tr.dataset.name, bi.filter(b => n.includes(b)).length]; })
+      .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0].replace(/\s*\(.*$/, ''))
+      .filter((n, i, arr) => arr.indexOf(n) === i).slice(0, 4);
+  }
   function unmark(el) { $$('mark', el).forEach(m => m.replaceWith(m.textContent)); el.normalize(); }
   function markText(el, q) {
     if (!q) return;
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.ex-row, .sec-nav') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.ex-row, .sec-nav, .dict-empty') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const hits = [];
     while (walker.nextNode()) { const n = walker.currentNode; const i = n.data.toLowerCase().indexOf(q); if (i >= 0) hits.push([n, i]); }
     hits.forEach(([n, i]) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + q.length); const m = document.createElement('mark'); r.surroundContents(m); });
   }
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function syncUrl() {
+    if ($('#tab-dictionary').hidden || !curSec) return;
+    const raw = $('#q').value.trim(), all = scopeAll(), p = new URLSearchParams();
+    if (raw) p.set('q', raw); if (pf) p.set('pf', pf);
+    if (searching() && userScope !== null) p.set('scope', all ? 'all' : 'sec');
+    const qs = p.toString();
+    const path = searching() && all ? 'dictionary' : 'dictionary/' + curSec.dataset.n;
+    if (!qs && new RegExp('^#dictionary/' + curSec.dataset.n + '(/|$)').test(location.hash)) return; // 용어 링크(/이름)는 그대로
+    const h = '#' + path + (qs ? '?' + qs : '');
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
   function filter() {
     const doc = $('#doc-dictionary'); if (!loaded.dictionary) return;
     const raw = $('#q').value.trim(); const q = raw.toLowerCase(); const nq = norm(raw);
-    const active = !!(nq || pf);
+    const active = !!(nq || pf); const all = scopeAll();
+    const alt = expand(nq);
     doc.classList.toggle('searching', active);
     unmark(doc);
     $$('.intro', doc).forEach(n => n.classList.toggle('hide', active));
     let total = 0;
     secs.forEach(sec => {
+      const inScope = !active || all || sec === curSec;
       let vis = 0;
       $$(':scope > *', sec).forEach(node => {
         if (node.tagName === 'H2' || node.classList.contains('sec-nav')) return;
@@ -354,30 +416,58 @@
           const t = $('table', node); const pIdx = t.dataset.pf;
           let rows = 0;
           rowsOf(t).forEach(tr => {
-            const text = [...tr.children].map(td => td.textContent).join(' ').replace(/(예시|배리에이션)$/, '');
-            const okQ = !nq || norm(text).includes(nq);
+            const text = norm([...tr.children].map(td => td.textContent).join(' ').replace(/(예시|배리에이션)$/, ''));
+            const okQ = !nq || text.includes(nq) || alt.some(a => text.includes(a));
             const okP = !pf || (pIdx !== undefined && tr.children[pIdx].textContent.includes(pf));
             const ok = okQ && okP; tr.classList.toggle('hide', !ok); if (ok) rows++;
             const ex = tr.nextElementSibling; if (ex && ex.classList.contains('ex-row')) ex.classList.toggle('hide', !ok);
           });
-          node.classList.toggle('hide', active && !rows); vis += rows; total += rows;
+          node.classList.toggle('hide', active && !rows); vis += rows; if (inScope) total += rows;
         } else {
-          const ok = !active || (!pf && nq && norm(node.textContent).includes(nq));
+          const ok = !active || (!pf && nq && (norm(node.textContent).includes(nq) || alt.some(a => norm(node.textContent).includes(a))));
           node.classList.toggle('hide', !ok); if (active && ok) vis++;
         }
       });
       sec.classList.toggle('hide', active && !vis);
+      if (active) sec.classList.toggle('off', !inScope);
     });
-    if (active) secs.forEach(s => s.classList.remove('off')); else showSec(curSec ? curSec.dataset.n : secs[0].dataset.n);
+    if (!active) showSec(curSec ? curSec.dataset.n : secs[0].dataset.n);
+    else $$('.intro', doc).forEach(n => n.classList.add('hide'));
     if (q) markText(doc, q);
-    if (active && autoOpen && total <= 40) openAll(doc); // 찾은 것이 적을 때만 펼침
-    $('#count').textContent = active ? (total ? `${total}개 찾음 · 모든 분류에서` : '찾는 이름이 없어요. 영어 이름이나 비슷한 말로 찾아보세요.') : `${rowsOf(doc).length}개 항목`;
+    if (active && (autoOpen ? total <= 40 : total <= 3)) openAll(doc); // 찾은 것이 적을 때만 펼침
+    const where = all ? '모든 분류에서' : `「${curSec.dataset.n}. ${curSec.dataset.title}」 안에서`;
+    $('#count').textContent = active ? (total ? `${total}개 찾음 · ${where}` : `찾는 이름이 없어요 · ${where}`) : `${rowsOf(doc).length}개 항목`;
+    // 범위 바꾸기 · 필터 지우기
+    const sb = $('#scope-btn'), fc = $('#f-clear');
+    sb.hidden = !active; fc.hidden = !active;
+    sb.textContent = all ? `「${curSec.dataset.n}. ${curSec.dataset.title}」에서만` : '모든 분류에서 찾기';
+    sb.setAttribute('aria-pressed', String(all));
+    // 결과 없음 화면
+    const em = $('.dict-empty', doc); const none = active && !total;
+    em.classList.toggle('hide', !none);
+    if (none) {
+      const sug = suggest(nq);
+      em.innerHTML = `<p class="de-t">${raw ? `「${esc(raw)}」` : ''}${raw && pf ? ' · ' : ''}${pf ? `${esc(pf)} 플랫폼` : ''}에 맞는 이름이 없어요</p>
+        <p class="de-d">${all ? '모든 분류에서 찾았습니다. 영어 이름(예: toast, bottom sheet)이나 비슷한 말로 다시 찾아보세요.' : '지금 분류 안에서만 찾았습니다. 범위를 넓혀 보세요.'}</p>
+        ${sug.length ? `<p class="de-s"><span>비슷한 이름</span>${sug.map(n => `<button type="button" class="chip" data-sug="${esc(n)}">${esc(n)}</button>`).join('')}</p>` : ''}
+        <p class="de-a">${all ? '' : '<button type="button" class="btn" data-de="all">모든 분류에서 찾기</button>'}<button type="button" class="btn" data-de="clear">필터 지우기</button><a class="btn" href="#prompting">지시문 작성법 보기</a></p>`;
+    }
+    syncUrl();
     buildToc('dictionary');
   }
-  let ft; $('#q').addEventListener('input', () => { clearTimeout(ft); ft = setTimeout(filter, 120); });
-  $$('#tab-dictionary .chips .chip').forEach(c => c.addEventListener('click', () => {
-    $$('#tab-dictionary .chips .chip').forEach(x => x.classList.toggle('on', x === c)); pf = c.dataset.pf; filter();
-  }));
+  function setPf(v) { pf = v; $$('#tab-dictionary .chips .chip').forEach(x => { const on = x.dataset.pf === v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); }
+  function clearFilters() { $('#q').value = ''; setPf(''); userScope = null; filter(); $('#q').focus(); }
+  let ft; $('#q').addEventListener('input', () => { userScope = null; clearTimeout(ft); ft = setTimeout(filter, 120); });
+  $$('#tab-dictionary .chips .chip').forEach(c => c.addEventListener('click', () => { setPf(c.dataset.pf); filter(); }));
+  setPf('');
+  $('#scope-btn').addEventListener('click', () => { userScope = !scopeAll(); filter(); });
+  $('#f-clear').addEventListener('click', clearFilters);
+  $('#doc-dictionary').addEventListener('click', ev => {
+    const s = ev.target.closest('[data-sug]'); if (s) { $('#q').value = s.dataset.sug; userScope = null; filter(); return; }
+    const d = ev.target.closest('[data-de]'); if (!d) return;
+    if (d.dataset.de === 'clear') clearFilters();
+    if (d.dataset.de === 'all') { userScope = true; filter(); }
+  });
 
   /* ---------- 목차 ---------- */
   function buildToc(name) {
@@ -462,7 +552,8 @@
   /* ---------- 탭 ---------- */
   let lastSec = null;
   async function show() {
-    let [h0, sub] = location.hash.slice(1).split('/');
+    const [hp, qs] = location.hash.slice(1).split('?');
+    let [h0, sub, term] = hp.split('/');
     if (h0 === 'kit' || h0 === 'mobile-kit' || /^kit-/.test(h0)) { h0 = 'dictionary'; sub = undefined; history.replaceState(null, '', '#dictionary'); }
     const name = TABS.includes(h0) ? h0 : 'dictionary';
     $$('.pane').forEach(p => { p.hidden = p.dataset.pane !== name; });
@@ -486,10 +577,17 @@
     }
     if (name === 'dictionary' && secs.length) {
       const n = sub || (curSec ? curSec.dataset.n : secs[0].dataset.n);
-      if (searching() && sub) { $('#q').value = ''; pf = ''; $$('#tab-dictionary .chips .chip').forEach(x => x.classList.toggle('on', x.dataset.pf === '')); showSec(n); filter(); }
+      if (term) { if (searching()) { $('#q').value = ''; setPf(''); userScope = null; showSec(n); filter(); } else showSec(n); } // 용어 링크는 필터 없이 연다
+      else if (qs !== undefined) { // 주소에 찾기 상태가 있으면 그대로 되살린다(공유 링크)
+        const st = new URLSearchParams(qs); $('#q').value = st.get('q') || ''; setPf(st.get('pf') || '');
+        userScope = st.get('scope') === 'all' ? true : st.get('scope') === 'sec' ? false : null;
+        showSec(n); filter();
+      } else if (sub && searching()) { $('#q').value = ''; userScope = null; showSec(n); filter(); } // 분류를 옮기면 검색어만 지우고 칩은 유지
       else showSec(n);
       const changed = lastSec !== curSec; lastSec = curSec;
       buildToc(name);
+      const tr = term && document.getElementById('t-' + decodeURIComponent(term));
+      if (tr) { tr.classList.add('flash'); setTimeout(() => tr.classList.remove('flash'), 2000); window.scrollTo(0, 0); setTimeout(() => scrollToHead(tr), 50); return; }
       if (changed || !sub) window.scrollTo(0, 0);
       return;
     }
