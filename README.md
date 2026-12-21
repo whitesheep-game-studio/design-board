@@ -45,3 +45,11 @@
 - 전체 목록과 이용 조건: `sources.md`
 - 사전의 웹 예시와 사전 일부: 행정안전부 「범정부 UI/UX 디자인시스템(KRDS)」, 공공누리 제1유형 — https://www.krds.go.kr
 - DADS 표시 부분: 디지털청 디자인 시스템 웹사이트 https://design.digital.go.jp/dads/ 및 디지털청 가이드라인(공공데이터 이용규약 제1.0판·CC BY 4.0)의 콘텐츠를 가공하여 작성. 디지털청이 작성한 것이 아니다.
+
+## WSDS 섹션 갱신
+
+토큰·아이콘 탭 맨 앞 WSDS 섹션은 손으로 고치지 않습니다. WSDS 새 버전이 나오면 design-system·design-components를 옆에 체크아웃하고 다음을 실행한 뒤 커밋합니다(캐시 무효화용 `?v=`도 함께 바뀝니다).
+
+```
+python3 tools/build_wsds_data.py --design-system ../design-system --components ../design-components
+```

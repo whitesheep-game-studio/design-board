@@ -105,8 +105,14 @@
     o += `<div class="tk-2col"><div>${bars(w.icon)}</div><div>${p('기본 24. 글자 안 16, 촘촘한 목록 20, 빈 상태 32·40. 누름 영역은 아이콘 크기와 무관하게 48 이상.')}</div></div>`;
     o += h3('서체 단계');
     o += `<div class="tk-tablewrap"><table class="tk-table tk-type"><thead><tr><th>이름</th><th class="r">크기</th><th class="r">굵기</th><th class="r">행간</th><th>보기</th><th>토큰</th></tr></thead><tbody>${w.type.map(x => `<tr><td>${esc(x.n)}</td><td class="r">${x.px}</td><td class="r">${x.w}</td><td class="r">${x.lh}</td><td><span style="font-size:${x.px}px;font-weight:${x.w};line-height:${x.lh}">다람쥐 헌 쳇바퀴</span></td><td>${varBtn(x.v)}</td></tr>`).join('')}</tbody></table></div>`;
+    if (w.counts) o += p(`지금 버전: 토큰 <b>${w.counts.tokens}</b>개 · 컴포넌트 명세 <b>${w.counts.components}</b>종. 이 섹션은 design-system 토큰 원본에서 <code>tools/build_wsds_data.py</code>로 다시 만듭니다.`);
     o += h3('모서리');
     o += `<div class="tk-radius">${w.radius.map(x => `<div class="tk-rad"><span class="box" style="border-radius:${Math.min(+x.px || 0, 40)}px"></span><b>${esc(x.n)}</b><small>${x.px}px</small>${varBtn(x.v)}</div>`).join('')}</div>`;
+    if (w.material && w.material.length) {
+      o += h3('머티리얼 — 반투명·흐림');
+      o += p('기능 층(앱 바·탐색 막대·사이드바)과 콘텐츠 층의 반투명 정도입니다. 불투명 테마(E Ink·High Contrast·Terminal)와 OS의 투명도 줄이기에서는 값이 1·0이 되어 불투명해집니다.');
+      o += `<div class="tk-tablewrap"><table class="tk-table"><thead><tr><th>토큰</th>${w.themes.map(t => `<th class="r">${esc(t.name)}</th>`).join('')}</tr></thead><tbody>${w.material.map(x => `<tr><td>${varBtn(x.v)}</td>${w.themes.map(t => `<td class="r">${esc(x.by[t.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
     return o;
   }
 
