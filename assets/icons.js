@@ -57,7 +57,7 @@
     'visibility=false': '숨김', 'visibility=true': '보임', 'Size=Large': '큼', 'Size=Small': '작음' };
   const varKo = v => v.split(/,\s*/).map(p => { const w = p.match(/^Weight=(\d+)$/); return w ? '굵기 ' + w[1] : (VAR[p.replace(/=(True|False)$/, (m, b) => '=' + b.toLowerCase())] || p); }).join(' · ');
 
-  const svgOf = (inner, px, vb = 24) => `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${vb} ${vb}" fill="none" aria-hidden="true">${inner}</svg>`;
+  const svgOf = (inner, px, vb = 24) => `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${typeof vb === 'string' ? vb : `0 0 ${vb} ${vb}`}" fill="none" aria-hidden="true">${inner}</svg>`;
   const grouped = (items, groups) => {
     const gs = groups.map(([t]) => ({ t, items: [] }));
     items.forEach(it => { gs[groups.findIndex(([, re]) => re.test(it.n))].items.push(it); });
@@ -73,6 +73,11 @@
       const it = { i: all.length, n, v, s, vb: vb || 24, ko: DKO[n] || n, vk: varKo(v) };
       it.k = (it.ko + ' ' + n + ' ' + it.vk + ' dads material').toLowerCase(); all.push(it); return it;
     });
+    const wsds = (window.WSDS_ICONS || []).flatMap(([g, list]) => list.map(([n, o, , ko]) => {
+      const it = { i: all.length, n, g, s: `<path fill="currentColor" d="${o}"/>`, vb: '0 -960 960 960', ko: ko || n };
+      it.k = ((ko || '') + ' ' + n.replace(/_/g, ' ') + ' ' + n + ' ' + g + ' wsds material').toLowerCase(); all.push(it); return it;
+    }));
+    const wsdsGroups = (window.WSDS_ICONS || []).map(([t]) => ({ t, items: wsds.filter(x => x.g === t) }));
     let size = 24;
     root.innerHTML = `
       <div class="tools ic-bar">
@@ -81,13 +86,16 @@
         <p class="count" id="ic-count" aria-live="polite"></p>
       </div>
       <p class="hint">아이콘을 누르면 고른 크기의 <b>SVG 코드</b>가 복사됩니다. 색은 글자색을 따르는 <code>currentColor</code> 라서 부모의 <code>color</code> 만 바꾸면 됩니다.</p>
+      <h2 id="ic-wsds">WSDS 기본 아이콘 <small>${wsds.length}</small></h2>
+      <p>우리 앱의 기본 아이콘 어휘입니다. Google <b>Material Symbols Outlined</b> 굵기 400(Apache License 2.0)에서 뜻별로 골랐고, 같은 뜻에는 늘 같은 아이콘을 씁니다. 크기는 16·20·24·32·40 다섯 단계, 채운 모양은 선택·켜진 상태에만 씁니다. KRDS 이름·SF Symbols 대응표와 규칙은 design-system <code>docs/04-patterns/iconography.md</code>에 있습니다.</p>
+      ${wsdsGroups.map(sec).join('')}
       <h2 id="ic-krds">KRDS 시스템 아이콘 <small>${krds.length}</small></h2>
       <p>「KRDS v1.0.0」 피그마 스타일가이드의 아이콘 컴포넌트 전부입니다(정부 상징은 사용 제한이라 제외). 아래 이름은 피그마 컴포넌트 이름 그대로이고, 소셜 로고는 각 회사의 상표입니다.</p>
       ${grouped(krds, GROUPS).map(sec).join('')}
       <h2 id="ic-dads">DADS 아이콘 (Material Symbols) <small>${dads.length}</small></h2>
       <p>디지털청 디자인 데이터에 들어 있는 아이콘 컴포넌트 전부를 굵기·채움 변형까지 담았습니다. 원형은 Google <b>Material Symbols</b>(Apache License 2.0)이고, 이름은 디자인 데이터의 컴포넌트 이름입니다. 같은 이름을 Material Symbols 웹 글꼴에서 찾아 쓸 수도 있습니다(일부는 이름이 다름 — 예: attention → error, complete → check_circle).</p>
       ${grouped(dads, DGROUPS).map(sec).join('')}`;
-    const count = () => { const v = root.querySelectorAll('li:not([hidden]) .ic').length; root.querySelector('#ic-count').textContent = v === all.length ? `${all.length}개 (KRDS ${krds.length} · DADS ${dads.length})` : `${v}개 찾음 / ${all.length}개`; };
+    const count = () => { const v = root.querySelectorAll('li:not([hidden]) .ic').length; root.querySelector('#ic-count').textContent = v === all.length ? `${all.length}개 (WSDS ${wsds.length} · KRDS ${krds.length} · DADS ${dads.length})` : `${v}개 찾음 / ${all.length}개`; };
     root.addEventListener('click', e => {
       const b = e.target.closest('.ic'); if (b) { const it = all[+b.dataset.i]; copy(svgOf(it.s, size, it.vb).replace(' aria-hidden="true"', '')); return; }
       const c = e.target.closest('.chip[data-s]'); if (!c) return;

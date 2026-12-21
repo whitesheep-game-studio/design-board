@@ -79,3 +79,7 @@ KRDS 의 **시스템 아이콘** 규칙을 짧게 정리했습니다. 시스템 
 ---
 
 <small>이 쪽의 아이콘 규칙과 KRDS 아이콘은 행정안전부에서 작성하여 공공누리 제1유형으로 개방한 「범정부 UI/UX 디자인시스템(KRDS)」(<a href="https://www.krds.go.kr" target="_blank" rel="noopener">www.krds.go.kr</a>, KRDS v1.0.0 Figma)을 요약·이용했습니다. DADS 아이콘은 디지털청 디자인 시스템 웹사이트 <a href="https://design.digital.go.jp/dads/" target="_blank" rel="noopener">https://design.digital.go.jp/dads/</a> 의 디자인 데이터(CC BY 4.0)의 콘텐츠를 가공하여 작성한 것으로 디지털청이 작성한 것이 아니며, 아이콘 원형은 Google Material Symbols(Apache License 2.0)입니다.</small>
+
+## WSDS 기본 아이콘 (0.2.0)
+
+우리 앱은 Material Symbols Outlined 400에서 뜻별로 고른 102개를 기본 어휘로 쓴다(아이콘 탭 맨 앞). 크기 16·20·24·32·40, 채움은 선택·켜진 상태만, 아이콘 3:1 대비, 아이콘만 있는 버튼은 이름 필수, 누름 영역 48 이상. 자세한 규칙과 KRDS·SF Symbols 대응표는 design-system `docs/04-patterns/iconography.md`.

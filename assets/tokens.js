@@ -85,14 +85,45 @@
     return o;
   }
 
+  /* WSDS — 우리 디자인 시스템. 데이터는 tokens-wsds-data.js (design-system tokens/ 에서 생성) */
+  const WSDS_GROUPS = [['배경·표면', /^(background|surface)\./], ['글자', /^text\./], ['아이콘', /^icon\./], ['링크', /^link\./], ['테두리·구분선', /^(border|divider)\./], ['입력', /^input\./], ['동작', /^action\./], ['상태', /^feedback\./], ['비활성·가림막·포커스', /^(disabled|overlay|focus)\./]];
+  function wsdsColors(t) {
+    const keys = Object.keys(t.c);
+    return WSDS_GROUPS.map(([g, re]) => { const ks = keys.filter(k => re.test(k)); return ks.length ? `<div class="tk-pal"><div class="tk-pal-h"><b>${g}</b><small>${ks.length}</small></div><div class="tk-row wrap">${ks.map(k => swatch(k, t.c[k], 'semantic.color.' + k, { wide: 1 })).join('')}</div></div>` : ''; }).join('');
+  }
+  function wsds(w) {
+    let o = h2('tk-wsds', `WSDS — 화이트쉽 디자인 시스템 <small>${esc(w.version)}</small>`);
+    o += p('우리 앱이 실제로 쓰는 토큰입니다. 위 KRDS·DADS처럼 표면·글자·아이콘·링크·테두리·입력·상태로 나눈 <b>역할(semantic) 토큰</b>만 화면에 씁니다. 테마 8종이 같은 이름을 모두 채우고, 링크·글자 4.5:1, 아이콘·테두리 3:1 대비를 자동 검사합니다. 색 칸을 누르면 색 코드를 복사합니다.');
+    o += h3('색상 — 역할 토큰');
+    o += `<div class="tk-mode" role="group" aria-label="WSDS 테마">${w.themes.map((t, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-wtheme="${i}">${esc(t.name)}</button>`).join('')}</div>`;
+    o += `<div class="tk-pals" id="tk-wsds-pal">${wsdsColors(w.themes[0])}</div>`;
+    o += h3('간격 — gap · padding');
+    o += `<div class="tk-2col"><div><b class="tk-sub">gap (요소 사이)</b>${bars(w.gap)}</div><div><b class="tk-sub">padding (안쪽 여백)</b>${bars(w.padding)}</div></div>`;
+    o += h3('레이아웃 · 크기');
+    o += `<div class="tk-tablewrap"><table class="tk-table"><thead><tr><th>이름</th><th class="r">값</th><th>토큰</th></tr></thead><tbody>${w.layout.map(x => `<tr><td>${esc(x.n)}</td><td class="r">${x.px}px</td><td>${varBtn(x.v)}</td></tr>`).join('')}</tbody></table></div>`;
+    o += h3('아이콘 크기');
+    o += `<div class="tk-2col"><div>${bars(w.icon)}</div><div>${p('기본 24. 글자 안 16, 촘촘한 목록 20, 빈 상태 32·40. 누름 영역은 아이콘 크기와 무관하게 48 이상.')}</div></div>`;
+    o += h3('서체 단계');
+    o += `<div class="tk-tablewrap"><table class="tk-table tk-type"><thead><tr><th>이름</th><th class="r">크기</th><th class="r">굵기</th><th class="r">행간</th><th>보기</th><th>토큰</th></tr></thead><tbody>${w.type.map(x => `<tr><td>${esc(x.n)}</td><td class="r">${x.px}</td><td class="r">${x.w}</td><td class="r">${x.lh}</td><td><span style="font-size:${x.px}px;font-weight:${x.w};line-height:${x.lh}">다람쥐 헌 쳇바퀴</span></td><td>${varBtn(x.v)}</td></tr>`).join('')}</tbody></table></div>`;
+    o += h3('모서리');
+    o += `<div class="tk-radius">${w.radius.map(x => `<div class="tk-rad"><span class="box" style="border-radius:${Math.min(+x.px || 0, 40)}px"></span><b>${esc(x.n)}</b><small>${x.px}px</small>${varBtn(x.v)}</div>`).join('')}</div>`;
+    return o;
+  }
+
   window.buildTokens = function (box, copy) {
     const T = window.TOKENS; if (!T) { box.innerHTML = '<p>토큰 데이터를 불러오지 못했어요.</p>'; return; }
-    box.innerHTML = krds(T.krds) + dads(T.dads);
+    box.innerHTML = (window.TOKENS_WSDS ? wsds(window.TOKENS_WSDS) : '') + krds(T.krds) + dads(T.dads);
     box.addEventListener('click', ev => {
       const m = ev.target.closest('[data-kmode]');
       if (m) {
         $$('[data-kmode]', box).forEach(b => b.classList.toggle('on', b === m));
         box.querySelector('#tk-krds-pal').innerHTML = palettes(T.krds.palettes, m.dataset.kmode);
+        return;
+      }
+      const wt = ev.target.closest('[data-wtheme]');
+      if (wt) {
+        $$('[data-wtheme]', box).forEach(b => b.classList.toggle('on', b === wt));
+        box.querySelector('#tk-wsds-pal').innerHTML = wsdsColors(window.TOKENS_WSDS.themes[+wt.dataset.wtheme]);
         return;
       }
       const c = ev.target.closest('[data-copy]'); if (c) copy(c.dataset.copy);
