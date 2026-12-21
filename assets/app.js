@@ -507,10 +507,15 @@
     tocFab.setAttribute('aria-expanded', String(open));
     if (open) { tocBox.setAttribute('role', 'dialog'); tocBox.setAttribute('aria-modal', 'true');
       const cur = $('#toc a.on') || $('#toc a.cur') || $('#toc a');
-      if (cur) { cur.scrollIntoView({ block: 'center' }); cur.focus(); } }
-    else { tocBox.removeAttribute('role'); tocBox.removeAttribute('aria-modal'); if (focusBack) tocFab.focus(); }
+      const q = $('.toc-q'), many = $$('#toc a').length >= 12; /* WSDS 목차: 항목 12개 이상이면 검색 */
+      if (q) q.hidden = !many;
+      if (cur) cur.scrollIntoView({ block: 'center' });
+      if (many && q) q.querySelector('input').focus(); else if (cur) cur.focus(); }
+    else { tocBox.removeAttribute('role'); tocBox.removeAttribute('aria-modal'); const qi = $('.toc-q input'); if (qi && qi.value) { qi.value = ''; $$('#toc a').forEach(x => { x.hidden = false; }); } if (focusBack) tocFab.focus(); }
   }
   tocFab.addEventListener('click', () => mtoc(!tocBox.classList.contains('open')));
+  const tocQ = $('.toc-q input');
+  if (tocQ) tocQ.addEventListener('input', () => { const q = tocQ.value.trim().toLowerCase(); $$('#toc a').forEach(x => { x.hidden = !!q && !x.textContent.toLowerCase().includes(q); }); });
   $('.toc-x').addEventListener('click', () => mtoc(false, true));
   tocDim.addEventListener('click', () => mtoc(false, true));
   // 항목을 누르면 먼저 닫고(스크롤 잠금 해제) 각 링크의 이동을 실행한다
