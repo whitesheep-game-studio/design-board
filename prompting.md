@@ -621,6 +621,41 @@ KRDS(범정부 UI/UX 디자인 시스템)가 모든 화면의 상위 기준으�
 - 디자인 스킬(apple-design 등)을 함께 쓰면 「색·글꼴·간격은 WSDS, 움직임과 구성 판단만 스킬」이라고 적는다. 기준은 [참고 정책](https://github.com/whitesheep-game-studio/design-system/blob/main/docs/04-patterns/apple-design-skills-policy.md).
 - 동작 줄이기에서는 이동 없이 바로 바뀌게 한다.
 
+### 12-4-14. 장소·예약·배송
+
+| 상황 | 고를 것 |
+|---|---|
+| 장소 하나의 여는 시간과 거리를 보고 바로 움직임 | 장소 카드(Place card). 여러 장소의 위치는 Map view |
+| 받을 곳을 찾아 고르고 나머지만 씀 | 주소 입력(Address form). 저장한 주소만 고르면 Choice card |
+| 가는 길을 차례로 보임 | 길 안내(Route steps). 배송 진행은 Order tracker |
+| 버스·지하철이 언제 오는지 | 도착 정보(Transit arrivals) |
+| 날짜와 인원에 맞는 빈 시간을 고름 | 예약 시간 고르기(Booking slots). 회의실·장비는 Resource booking |
+| 표를 보이고 바로 확인받음 | 탑승권·입장권(Ticket pass). 할인은 Coupon |
+| 내 차례까지 얼마나 남았는지 | 대기 번호(Queue ticket) |
+| 언제 어떻게 받을지 고름 | 배송 방법 고르기(Delivery options) |
+
+- 여는지 모르면 모른다고 쓴다. 실시간 값과 시간표 값을 줄마다 구분한다.
+- 위치 권한 없이도 찾아서 쓸 수 있게 한다. 지도 옆에는 늘 목록을 둔다.
+- 마감된 시간과 고를 수 없는 방법은 숨기지 말고 까닭을 쓴다.
+
+### 12-4-15. 결제·구독·계정
+
+| 상황 | 고를 것 |
+|---|---|
+| 저장한 카드·계좌에서 고르거나 더함 | 결제 수단(Payment method) |
+| 내기 전에 얼마를 왜 내는지 | 결제 금액 요약(Order summary). 낸 뒤에는 Receipt |
+| 쓰는 구독의 다음 결제와 할 일 | 구독 관리(Subscription card). 요금제 비교는 Plan picker |
+| 구독을 그만둠 | 해지하기(Cancel flow) |
+| 지난 결제와 영수증을 찾음 | 청구 내역(Billing history) |
+| 사람을 부르고 역할을 정함 | 구성원 초대(Member invite). 역할마다 할 수 있는 일은 Permission matrix |
+| 무엇을 어디로 언제 받을지 | 알림 설정(Notification settings) |
+| 로그인한 기기를 보고 끊음 | 로그인한 기기(Device sessions). 한 일의 기록은 Audit log |
+
+- 꼭 내야 하는 돈은 처음부터 보이고 버튼에 금액을 쓴다.
+- 해지는 가입만큼 쉽게 한다. 까닭을 꼭 묻지 않고, 두 버튼의 크기와 무게를 같게 한다.
+- 카드 번호는 앱이 받지 않고 결제 회사의 화면에 맡긴다. 화면에는 끝 네 자리만 보인다.
+- 광고 알림은 처음에 꺼 둔다. 끌 수 없는 알림은 까닭을 쓴다.
+
 ### 12-5. 폴더블·듀얼 화면
 
 기기마다 화면을 따로 그리지 말고 폭 등급으로 지시한다. 기준은 WSDS [폴더블·듀얼 화면 레이아웃](https://github.com/whitesheep-game-studio/design-system/blob/main/docs/04-patterns/foldable-layout.md), 예제는 카탈로그 모바일 「폴더블 · 듀얼 화면」 묶음.
