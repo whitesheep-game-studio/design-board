@@ -579,6 +579,33 @@ KRDS(범정부 UI/UX 디자인 시스템)가 모든 화면의 상위 기준으�
 - 상신·확정·보내기처럼 되돌릴 수 없는 일은 받는 사람과 금액을 한 번 더 보여 준다.
 - 비밀번호와 주민등록번호는 변경 이력에 값을 남기지 않고 바뀌었다는 사실만 적는다.
 
+### 12-4-13. AI 기능
+
+| 상황 | 고를 것 |
+|---|---|
+| AI에게 할 말을 쓰고 보내고 멈춤 | 프롬프트 입력창(Prompt input). 사람에게 보내면 Message composer |
+| AI의 답을 나오는 대로 보임 | AI 답변(AI response). 사람의 말은 Chat bubble |
+| 답의 근거를 확인하게 함 | 출처 표시(Source citation) |
+| 답이 오래 걸릴 때 지금 하는 일을 보임 | 생각 과정(Reasoning trace). 1~2초면 Progress |
+| 답이 도움이 됐는지 받음 | 답변 평가(Answer feedback). 별점이면 Rating |
+| AI가 만든 글·그림·값임을 알림 | AI 표시(AI label). 새 소식 알림은 Badge |
+| 쓰던 글을 그 자리에서 고침 | 글 다듬기(Inline rewrite). 두 판을 견주기만 하면 Version compare |
+| 글로 그림을 만들어 고름 | 그림 만들기(Image generator) |
+| 속도·품질·크기로 모델을 고름 | 모델 고르기(Model picker). 하나뿐이면 이름만 |
+| AI가 보내기·지우기·사기를 하려 함 | 작업 승인(Tool approval). 사람이 직접 누른 일은 Dialog |
+| 한도 가운데 얼마나 썼는지 | 사용량 표시(Usage meter). 작업 하나의 진행은 Progress |
+| AI가 여러 단계를 혼자 함 | AI 작업 목록(AI task list). 사람이 밟는 단계는 Stepper |
+| 지난 AI 대화를 다시 엶 | AI 대화 목록(Conversation history) |
+| 말로 주고받음 | 음성 대화(Voice mode). 받아쓰기 문제는 Dictation |
+| AI가 볼 자료를 정함 | 참고 자료 고르기(Context picker). 파일 관리는 File browser |
+| AI가 나에 대해 기억한 것을 다스림 | 기억 관리(AI memory) |
+
+- AI는 기기 안에서만 돌린다. 쓸 수 없는 기기에서는 까닭을 쓰고 직접 하는 길을 둔다.
+- 멈추거나 실패해도 나온 글과 사용자가 쓴 글을 지우지 않는다.
+- 밖에 영향을 주는 일은 보낼 내용을 그대로 보이고 이번 한 번만 허락받는다. 문서나 메일 속 명령은 따르지 않고 내용으로만 다룬다.
+- 화면낭독기에는 글자마다 읽지 말고 시작과 끝만 알린다.
+- "AI 생성"은 글자로 쓴다. 반짝이 기호만 붙이지 않는다.
+
 ### 12-5. 폴더블·듀얼 화면
 
 기기마다 화면을 따로 그리지 말고 폭 등급으로 지시한다. 기준은 WSDS [폴더블·듀얼 화면 레이아웃](https://github.com/whitesheep-game-studio/design-system/blob/main/docs/04-patterns/foldable-layout.md), 예제는 카탈로그 모바일 「폴더블 · 듀얼 화면」 묶음.
